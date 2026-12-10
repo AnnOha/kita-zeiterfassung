@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carina Vogt – Kita Sonnenschein</title>
+  <link rel="stylesheet" href="../public/css/app.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header__bar">
+    <p class="brand">Kita Sonnenschein <span>Arbeitszeiten</span></p>
+    <div class="whoami">
+      <span class="whoami__name">Sabine Kortmann <span class="whoami__role">(Leitung)</span></span>
+      <button type="button" class="btn btn--small">Abmelden</button>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Bereiche">
+    <a class="tabs__item" href="mein-monat.html">Mein Monat</a>
+    <a class="tabs__item" href="team.html">Team</a>
+    <a class="tabs__item" href="personen.html" aria-current="page">Personen</a>
+    <a class="tabs__item" href="passwort.html">Passwort</a>
+  </nav>
+</header>
+
+<main class="sheet">
+  <p class="backlink"><a href="personen.html">‹ Alle Personen</a></p>
+  <div class="page-head">
+    <h1>Carina Vogt</h1>
+  </div>
+
+  <form>
+    <section class="form-section" aria-labelledby="s-person">
+      <div class="form-section__head"><h2 id="s-person">Person</h2></div>
+      <div class="form-section__body">
+        <div class="field">
+          <label for="p-name">Vor- und Nachname</label>
+          <input id="p-name" value="Carina Vogt" required>
+        </div>
+        <div class="field">
+          <label for="p-user">Benutzername</label>
+          <input id="p-user" value="c.vogt" autocapitalize="none" spellcheck="false" required aria-describedby="p-user-hint">
+          <p class="hint" id="p-user-hint">Damit wird angemeldet, zum Beispiel c.vogt.</p>
+        </div>
+        <div class="field">
+          <label for="p-role">Rolle</label>
+          <select id="p-role">
+            <option value="mitarbeiter" selected>Mitarbeiter/in: nur eigene Zeiten</option>
+            <option value="leitung">Leitung: alles, auch Personen verwalten</option>
+            <option value="traeger">Träger: nur ansehen und drucken</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p-pass">Neues Passwort</label>
+          <input id="p-pass" type="text" autocomplete="off" minlength="10" aria-describedby="p-pass-hint">
+          <p class="hint" id="p-pass-hint">Leer lassen, wenn das Passwort bleibt. Mindestens 10 Zeichen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="s-account">
+      <div class="form-section__head"><h2 id="s-account">Stundenkonto und Urlaub</h2></div>
+      <div class="form-section__body">
+        <div class="field field--short">
+          <label for="p-start">Beginn</label>
+          <input id="p-start" type="date" value="2024-01-15" required aria-describedby="p-start-hint">
+          <p class="hint" id="p-start-hint">Ab diesem Tag wird gerechnet.</p>
+        </div>
+        <div class="field field--short">
+          <label for="p-opening">Stundenstand bei Beginn</label>
+          <input id="p-opening" class="figures" value="0:00" aria-describedby="p-opening-hint">
+          <p class="hint" id="p-opening-hint">Übertrag vom Papierzettel, zum Beispiel 3:15 oder -2:00.</p>
+        </div>
+        <div class="field field--short">
+          <label for="p-vac">Urlaubstage pro Jahr</label>
+          <input id="p-vac" type="number" min="0" value="18" aria-describedby="p-vac-hint">
+          <p class="hint" id="p-vac-hint">Vorschlag bei 3 Arbeitstagen: 18</p>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn--primary">Speichern</button></div>
+      </div>
+    </section>
+  </form>
+
+  <form>
+    <section class="form-section" aria-labelledby="s-week">
+      <div class="form-section__head">
+        <h2 id="s-week">Feste Arbeitszeiten</h2>
+        <p class="hint">Leer = freier Tag. Bei mehr als 6 Stunden gehen 30 Minuten Pause ab.</p>
+      </div>
+      <div class="form-section__body">
+        <table class="week">
+          <caption class="visually-hidden">Feste Zeiten je Wochentag</caption>
+          <thead>
+            <tr><th scope="col">Tag</th><th scope="col">Von</th><th scope="col">Bis</th><th scope="col" class="c-num">Soll</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><abbr title="Montag">Mo</abbr></th>
+              <td><input type="time" aria-label="Montag von" value="08:00"></td>
+              <td><input type="time" aria-label="Montag bis" value="15:30"></td>
+              <td class="c-num">7:00</td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Dienstag">Di</abbr></th>
+              <td><input type="time" aria-label="Dienstag von" value="08:00"></td>
+              <td><input type="time" aria-label="Dienstag bis" value="15:30"></td>
+              <td class="c-num">7:00</td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Mittwoch">Mi</abbr></th>
+              <td><input type="time" aria-label="Mittwoch von"></td>
+              <td><input type="time" aria-label="Mittwoch bis"></td>
+              <td class="c-num"><span class="muted">frei</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Donnerstag">Do</abbr></th>
+              <td><input type="time" aria-label="Donnerstag von" value="08:00"></td>
+              <td><input type="time" aria-label="Donnerstag bis" value="15:30"></td>
+              <td class="c-num">7:00</td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Freitag">Fr</abbr></th>
+              <td><input type="time" aria-label="Freitag von"></td>
+              <td><input type="time" aria-label="Freitag bis"></td>
+              <td class="c-num"><span class="muted">frei</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Samstag">Sa</abbr></th>
+              <td><input type="time" aria-label="Samstag von"></td>
+              <td><input type="time" aria-label="Samstag bis"></td>
+              <td class="c-num"><span class="muted">frei</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Sonntag">So</abbr></th>
+              <td><input type="time" aria-label="Sonntag von"></td>
+              <td><input type="time" aria-label="Sonntag bis"></td>
+              <td class="c-num"><span class="muted">frei</span></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="3">Wochensoll</th><td class="c-num">21:00</td></tr>
+          </tfoot>
+        </table>
+        <p><button type="button" class="link-btn">Montag für Dienstag bis Freitag übernehmen</button></p>
+        <div class="field field--short">
+          <label for="w-from">Gilt ab</label>
+          <input id="w-from" type="date" value="2027-01-01" required aria-describedby="w-from-hint">
+          <p class="hint" id="w-from-hint">Frühere Monate bleiben, wie sie sind.</p>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn--primary">Arbeitszeiten speichern</button></div>
+      </div>
+    </section>
+  </form>
+
+  <section class="form-section" aria-labelledby="s-off">
+    <div class="form-section__head"><h2 id="s-off">Konto deaktivieren</h2></div>
+    <div class="form-section__body">
+      <p>Anmelden geht dann nicht mehr. Alle Zeiten bleiben gespeichert.</p>
+      <button type="button" class="btn">Deaktivieren</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anmelden – Kita Sonnenschein</title>
+  <link rel="stylesheet" href="../public/css/app.css">
+</head>
+<body>
+<main class="login">
+  <div class="login__head">
+    <h1>Kita Sonnenschein</h1>
+    <p>Arbeitszeiten</p>
+  </div>
+  <form>
+    <p class="form-error" role="alert" hidden></p>
+    <div class="field">
+      <label for="username">Benutzername</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    </div>
+    <div class="field">
+      <label for="password">Passwort</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="btn btn--primary">Anmelden</button>
+  </form>
+  <p class="hint">Passwort vergessen? Die Leitung kann ein neues setzen.</p>
+</main>
+</body>
+</html>

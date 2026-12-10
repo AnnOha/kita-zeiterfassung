@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team, Dezember 2026 – Kita Sonnenschein</title>
+  <link rel="stylesheet" href="../public/css/app.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header__bar">
+    <p class="brand">Kita Sonnenschein <span>Arbeitszeiten</span></p>
+    <div class="whoami">
+      <span class="whoami__name">Sabine Kortmann <span class="whoami__role">(Leitung)</span></span>
+      <button type="button" class="btn btn--small">Abmelden</button>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Bereiche">
+    <a class="tabs__item" href="mein-monat.html">Mein Monat</a>
+    <a class="tabs__item" href="team.html" aria-current="page">Team</a>
+    <a class="tabs__item" href="personen.html">Personen</a>
+    <a class="tabs__item" href="passwort.html">Passwort</a>
+  </nav>
+</header>
+
+<main class="sheet">
+  <p class="print-only">Kita Sonnenschein, Stand 10.12.2026</p>
+  <div class="page-head">
+    <div>
+      <h1>Team, Dezember 2026</h1>
+      <p class="page-head__note">Heute zählt erst mit Eintrag. Fehlende Tage zählen als Minus.</p>
+      <nav class="monthnav" aria-label="Monat wechseln">
+        <a class="btn btn--small" href="#">‹ November</a>
+        <a class="btn btn--small" href="#">Januar ›</a>
+      </nav>
+    </div>
+    <button type="button" class="btn">Drucken</button>
+  </div>
+
+  <table class="list list--stack">
+    <caption class="visually-hidden">Stunden und Resturlaub je Person im Dezember 2026</caption>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col" class="c-num">Ist</th>
+        <th scope="col" class="c-num">Soll</th>
+        <th scope="col" class="c-num">Dezember +/−</th>
+        <th scope="col" class="c-num">Stand gesamt</th>
+        <th scope="col" class="c-num">Resturlaub</th>
+        <th scope="col" class="c-num">Fehlt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="monat-ansehen.html">Aylin Demir</a></th>
+        <td class="c-num" data-label="Ist">54:00</td>
+        <td class="c-num" data-label="Soll">54:00</td>
+        <td class="c-num zero" data-label="Dezember">0:00</td>
+        <td class="c-num" data-label="Stand">+1:05</td>
+        <td class="c-num" data-label="Resturlaub">6 Tage</td>
+        <td class="c-num" data-label="Fehlt"><span class="muted">nichts</span></td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="monat-ansehen.html">Carina Vogt</a></th>
+        <td class="c-num" data-label="Ist">28:45</td>
+        <td class="c-num" data-label="Soll">28:00</td>
+        <td class="c-num" data-label="Dezember">+0:45</td>
+        <td class="c-num negative" data-label="Stand">−1:30</td>
+        <td class="c-num" data-label="Resturlaub">3 Tage</td>
+        <td class="c-num" data-label="Fehlt"><span class="muted">nichts</span></td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="monat-ansehen.html">Heike Sundermann</a></th>
+        <td class="c-num" data-label="Ist">27:00</td>
+        <td class="c-num" data-label="Soll">42:00</td>
+        <td class="c-num negative" data-label="Dezember">−15:00</td>
+        <td class="c-num negative" data-label="Stand">−8:15</td>
+        <td class="c-num" data-label="Resturlaub">1 Tag</td>
+        <td class="c-num" data-label="Fehlt"><span class="flag">2 Tage</span></td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="monat-ansehen.html">Miriam Brandt</a></th>
+        <td class="c-num" data-label="Ist">45:22</td>
+        <td class="c-num" data-label="Soll">51:00</td>
+        <td class="c-num negative" data-label="Dezember">−5:38</td>
+        <td class="c-num negative" data-label="Stand">−2:23</td>
+        <td class="c-num" data-label="Resturlaub">2 Tage</td>
+        <td class="c-num" data-label="Fehlt"><span class="flag">1 Tag</span></td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="monat-ansehen.html">Sabine Kortmann</a></th>
+        <td class="c-num" data-label="Ist">57:15</td>
+        <td class="c-num" data-label="Soll">55:00</td>
+        <td class="c-num" data-label="Dezember">+2:15</td>
+        <td class="c-num" data-label="Stand">+12:40</td>
+        <td class="c-num" data-label="Resturlaub">4 Tage</td>
+        <td class="c-num" data-label="Fehlt"><span class="muted">nichts</span></td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="monat-ansehen.html">Tobias Rehm</a></th>
+        <td class="c-num" data-label="Ist">51:30</td>
+        <td class="c-num" data-label="Soll">51:00</td>
+        <td class="c-num" data-label="Dezember">+0:30</td>
+        <td class="c-num" data-label="Stand">+4:50</td>
+        <td class="c-num" data-label="Resturlaub">7 Tage</td>
+        <td class="c-num" data-label="Fehlt"><span class="muted">nichts</span></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

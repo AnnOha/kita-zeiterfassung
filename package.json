@@ -1,0 +1,17 @@
+{
+  "name": "kita-zeiterfassung",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Arbeitszeiterfassung für die Kita Sonnenschein",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "start:lan": "node server/server.js --lan",
+    "seed": "node server/seed.js",
+    "setup": "node server/setup.js",
+    "test": "node --test"
+  }
+}

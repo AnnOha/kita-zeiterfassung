@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passwort ändern – Kita Sonnenschein</title>
+  <link rel="stylesheet" href="../public/css/app.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header__bar">
+    <p class="brand">Kita Sonnenschein <span>Arbeitszeiten</span></p>
+    <div class="whoami">
+      <span class="whoami__name">Miriam Brandt</span>
+      <button type="button" class="btn btn--small">Abmelden</button>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Bereiche">
+    <a class="tabs__item" href="mein-monat.html">Mein Monat</a>
+    <a class="tabs__item" href="passwort.html" aria-current="page">Passwort</a>
+  </nav>
+</header>
+
+<main class="sheet">
+  <div class="page-head">
+    <h1>Passwort ändern</h1>
+  </div>
+  <form class="form">
+    <p class="form-error" role="alert" hidden></p>
+    <div class="field">
+      <label for="pw-old">Bisheriges Passwort</label>
+      <input id="pw-old" type="password" autocomplete="current-password" required>
+    </div>
+    <div class="field">
+      <label for="pw-new">Neues Passwort</label>
+      <input id="pw-new" type="password" autocomplete="new-password" minlength="10" required aria-describedby="pw-new-hint">
+      <p class="hint" id="pw-new-hint">Mindestens 10 Zeichen. Ein kurzer Satz lässt sich gut merken.</p>
+    </div>
+    <div class="field">
+      <label for="pw-repeat">Neues Passwort noch einmal</label>
+      <input id="pw-repeat" type="password" autocomplete="new-password" minlength="10" required>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary">Passwort ändern</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>

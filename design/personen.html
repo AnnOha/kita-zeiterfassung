@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personen – Kita Sonnenschein</title>
+  <link rel="stylesheet" href="../public/css/app.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header__bar">
+    <p class="brand">Kita Sonnenschein <span>Arbeitszeiten</span></p>
+    <div class="whoami">
+      <span class="whoami__name">Sabine Kortmann <span class="whoami__role">(Leitung)</span></span>
+      <button type="button" class="btn btn--small">Abmelden</button>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Bereiche">
+    <a class="tabs__item" href="mein-monat.html">Mein Monat</a>
+    <a class="tabs__item" href="team.html">Team</a>
+    <a class="tabs__item" href="personen.html" aria-current="page">Personen</a>
+    <a class="tabs__item" href="passwort.html">Passwort</a>
+  </nav>
+</header>
+
+<main class="sheet">
+  <div class="page-head">
+    <h1>Personen</h1>
+    <a class="btn btn--primary" href="person-neu.html">Person anlegen</a>
+  </div>
+
+  <table class="list list--stack">
+    <caption class="visually-hidden">Alle Konten</caption>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Benutzername</th>
+        <th scope="col">Rolle</th>
+        <th scope="col" class="c-num">Urlaub pro Jahr</th>
+        <th scope="col" class="c-num">Beginn</th>
+        <th scope="col" class="c-action"><span class="visually-hidden">Aktion</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Aylin Demir</th>
+        <td data-label="Benutzername">a.demir</td>
+        <td data-label="Rolle">Mitarbeiter/in</td>
+        <td class="c-num" data-label="Urlaub pro Jahr">30 Tage</td>
+        <td class="c-num" data-label="Beginn">01.08.2023</td>
+        <td class="c-action"><a class="link-btn" href="person-bearbeiten.html" aria-label="Aylin Demir bearbeiten">Bearbeiten</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Carina Vogt</th>
+        <td data-label="Benutzername">c.vogt</td>
+        <td data-label="Rolle">Mitarbeiter/in</td>
+        <td class="c-num" data-label="Urlaub pro Jahr">18 Tage</td>
+        <td class="c-num" data-label="Beginn">15.01.2024</td>
+        <td class="c-action"><a class="link-btn" href="person-bearbeiten.html" aria-label="Carina Vogt bearbeiten">Bearbeiten</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Heike Sundermann</th>
+        <td data-label="Benutzername">h.sundermann</td>
+        <td data-label="Rolle">Mitarbeiter/in</td>
+        <td class="c-num" data-label="Urlaub pro Jahr">24 Tage</td>
+        <td class="c-num" data-label="Beginn">01.05.2021</td>
+        <td class="c-action"><a class="link-btn" href="person-bearbeiten.html" aria-label="Heike Sundermann bearbeiten">Bearbeiten</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Miriam Brandt</th>
+        <td data-label="Benutzername">m.brandt</td>
+        <td data-label="Rolle">Mitarbeiter/in</td>
+        <td class="c-num" data-label="Urlaub pro Jahr">30 Tage</td>
+        <td class="c-num" data-label="Beginn">01.02.2022</td>
+        <td class="c-action"><a class="link-btn" href="person-bearbeiten.html" aria-label="Miriam Brandt bearbeiten">Bearbeiten</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Sabine Kortmann</th>
+        <td data-label="Benutzername">s.kortmann</td>
+        <td data-label="Rolle">Leitung</td>
+        <td class="c-num" data-label="Urlaub pro Jahr">30 Tage</td>
+        <td class="c-num" data-label="Beginn">01.08.2019</td>
+        <td class="c-action"><a class="link-btn" href="person-bearbeiten.html" aria-label="Sabine Kortmann bearbeiten">Bearbeiten</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Tobias Rehm</th>
+        <td data-label="Benutzername">t.rehm</td>
+        <td data-label="Rolle">Mitarbeiter/in</td>
+        <td class="c-num" data-label="Urlaub pro Jahr">30 Tage</td>
+        <td class="c-num" data-label="Beginn">01.09.2026</td>
+        <td class="c-action"><a class="link-btn" href="person-bearbeiten.html" aria-label="Tobias Rehm bearbeiten">Bearbeiten</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Ulrich Pfeffer</th>
+        <td data-label="Benutzername">u.pfeffer</td>
+        <td data-label="Rolle">Träger</td>
+        <td class="c-num" data-label="Urlaub pro Jahr"></td>
+        <td class="c-num" data-label="Beginn"></td>
+        <td class="c-action"><a class="link-btn" href="person-bearbeiten.html" aria-label="Ulrich Pfeffer bearbeiten">Bearbeiten</a></td>
+      </tr>
+      <tr class="is-inactive">
+        <th scope="row">Nina Seidel <span class="tag">deaktiviert</span></th>
+        <td data-label="Benutzername">n.seidel</td>
+        <td data-label="Rolle">Mitarbeiter/in</td>
+        <td class="c-num" data-label="Urlaub pro Jahr">30 Tage</td>
+        <td class="c-num" data-label="Beginn">01.08.2022</td>
+        <td class="c-action"><a class="link-btn" href="person-bearbeiten.html" aria-label="Nina Seidel bearbeiten">Bearbeiten</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="section" aria-labelledby="closure-title">
+    <h2 id="closure-title">Sommerschließzeit</h2>
+    <form class="form">
+      <p>Trägt für alle aktiven Personen Urlaub ein. Wochenenden, freie Tage und Feiertage bleiben leer.</p>
+      <div class="field-row">
+        <div class="field">
+          <label for="closure-from">Von</label>
+          <input id="closure-from" type="date" value="2027-08-02" required>
+        </div>
+        <div class="field">
+          <label for="closure-to">Bis</label>
+          <input id="closure-to" type="date" value="2027-08-20" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="closure-note">Notiz</label>
+        <input id="closure-note" value="Sommerschließzeit" maxlength="200">
+      </div>
+      <button type="submit" class="btn">Für alle eintragen</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

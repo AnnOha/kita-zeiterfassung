@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mein Monat, Dezember 2026 – Kita Sonnenschein</title>
+  <link rel="stylesheet" href="../public/css/app.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header__bar">
+    <p class="brand">Kita Sonnenschein <span>Arbeitszeiten</span></p>
+    <div class="whoami">
+      <span class="whoami__name">Miriam Brandt</span>
+      <button type="button" class="btn btn--small">Abmelden</button>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Bereiche">
+    <a class="tabs__item" href="mein-monat.html" aria-current="page">Mein Monat</a>
+    <a class="tabs__item" href="passwort.html">Passwort</a>
+  </nav>
+</header>
+
+<main class="sheet no-print">
+  <div class="page-head">
+    <div>
+      <p class="page-head__who">Miriam Brandt</p>
+      <h1>Dezember 2026</h1>
+      <nav class="monthnav" aria-label="Monat wechseln">
+        <a class="btn btn--small" href="monat-ansehen.html">‹ November</a>
+        <a class="btn btn--small" href="#">Januar ›</a>
+      </nav>
+    </div>
+    <dl class="ledger">
+      <div><dt>Übertrag aus November</dt><dd>+3:15</dd></div>
+      <div><dt>Dezember bisher</dt><dd class="negative">−5:38</dd></div>
+      <div class="ledger__total"><dt>Neuer Stand</dt><dd class="negative">−2:23</dd></div>
+      <div class="ledger__vacation"><dt>Resturlaub 2026</dt><dd>2 Tage</dd></div>
+      <div class="ledger__detail"><dt class="visually-hidden">Aufteilung</dt><dd>Anspruch 30, genommen 23, geplant 5</dd></div>
+    </dl>
+  </div>
+
+  <section class="today" aria-label="Heute">
+    <p class="today__text"><span class="today__date">Heute, Donnerstag, 10. Dezember</span> Geplant 08:00–16:00</p>
+    <div class="today__actions">
+      <button type="button" class="btn btn--primary">Wie geplant</button>
+      <button type="button" class="btn">Andere Zeit</button>
+    </div>
+  </section>
+
+  <p class="notice notice--missing"><a href="#d-2026-12-08">Di 08.12.</a> fehlt noch. Der Tag zählt als Minus, bis er eingetragen ist.</p>
+
+  <div class="toolbar">
+    <button type="button" class="btn">Urlaub oder Krank eintragen</button>
+    <button type="button" class="btn">Drucken</button>
+    <a class="toolbar__end" href="verlauf.html">Änderungsverlauf</a>
+  </div>
+
+  <table class="days">
+    <caption class="visually-hidden">Arbeitszeiten im Dezember 2026</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="c-date">Tag</th>
+        <th scope="col" class="c-plan">Geplant</th>
+        <th scope="col" class="c-entry">Eingetragen</th>
+        <th scope="col" class="c-num c-break">Pause</th>
+        <th scope="col" class="c-num c-actual">Ist</th>
+        <th scope="col" class="c-num c-target">Soll</th>
+        <th scope="col" class="c-num c-balance">+/−</th>
+        <th scope="col" class="c-add"><span class="visually-hidden">Weitere Zeit</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="day day--worked" id="d-2026-12-01">
+        <th scope="row" class="c-date"><span class="day__wd">Di</span> <span class="day__num">01.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="block__time">07:58–16:05</span>
+              <button type="button" class="link-btn" aria-label="07:58–16:05 am 01.12. ändern">Ändern</button>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause">0:30 <span class="auto">autom.</span></td>
+        <td class="c-num c-actual" data-label="Ist">7:37</td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance">+0:07</td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 01.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--worked" id="d-2026-12-02">
+        <th scope="row" class="c-date"><span class="day__wd">Mi</span> <span class="day__num">02.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="block__time">08:00–16:00</span>
+              <button type="button" class="link-btn" aria-label="08:00–16:00 am 02.12. ändern">Ändern</button>
+            </li>
+            <li class="block">
+              <span class="block__time">18:00–19:30</span>
+              <button type="button" class="link-btn" aria-label="18:00–19:30 am 02.12. ändern">Ändern</button>
+              <span class="block__note">Elternabend</span>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause">0:30</td>
+        <td class="c-num c-actual" data-label="Ist">9:00</td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance">+1:30</td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 02.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--sick" id="d-2026-12-03">
+        <th scope="row" class="c-date"><span class="day__wd">Do</span> <span class="day__num">03.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="stamp">Krank</span>
+              <button type="button" class="link-btn" aria-label="Krank am 03.12. löschen">Löschen</button>
+            </li>
+            <li class="block">
+              <span class="block__time">08:00–10:30</span>
+              <button type="button" class="link-btn" aria-label="08:00–10:30 am 03.12. ändern">Ändern</button>
+              <span class="block__note">Mit Fieber nach Hause</span>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist">7:30</td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance zero">0:00</td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 03.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--vacation" id="d-2026-12-04">
+        <th scope="row" class="c-date"><span class="day__wd">Fr</span> <span class="day__num">04.</span></th>
+        <td class="c-plan">08:00–14:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="stamp">Urlaub</span>
+              <button type="button" class="link-btn" aria-label="Urlaub am 04.12. löschen">Löschen</button>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist">6:00</td>
+        <td class="c-num c-target" data-label="Soll">6:00</td>
+        <td class="c-num c-balance zero">0:00</td>
+        <td class="c-add"></td>
+      </tr>
+      <tr class="day day--free is-weekend" id="d-2026-12-05">
+        <th scope="row" class="c-date"><span class="day__wd">Sa</span> <span class="day__num">05.</span></th>
+        <td class="c-plan"></td>
+        <td class="c-entry"><span class="muted">frei</span></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll"></td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 05.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--free is-weekend" id="d-2026-12-06">
+        <th scope="row" class="c-date"><span class="day__wd">So</span> <span class="day__num">06.</span></th>
+        <td class="c-plan"></td>
+        <td class="c-entry"><span class="muted">frei</span></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll"></td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 06.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--worked is-week-start" id="d-2026-12-07">
+        <th scope="row" class="c-date"><span class="day__wd">Mo</span> <span class="day__num">07.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="block__time">08:00–16:00</span>
+              <button type="button" class="link-btn" aria-label="08:00–16:00 am 07.12. ändern">Ändern</button>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause">0:30 <span class="auto">autom.</span></td>
+        <td class="c-num c-actual" data-label="Ist">7:30</td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance zero">0:00</td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 07.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--missing" id="d-2026-12-08">
+        <th scope="row" class="c-date"><span class="day__wd">Di</span> <span class="day__num">08.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <div class="quick">
+            <span class="day__missing">fehlt</span>
+            <button type="button" class="btn btn--small" aria-label="Wie geplant am 08.12. eintragen">Wie geplant</button>
+            <button type="button" class="link-btn" aria-label="Andere Zeit am 08.12. eintragen">Andere Zeit</button>
+          </div>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist">0:00</td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance negative">−7:30</td>
+        <td class="c-add"></td>
+      </tr>
+      <tr class="day day--worked" id="d-2026-12-09">
+        <th scope="row" class="c-date"><span class="day__wd">Mi</span> <span class="day__num">09.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="block__time">07:30–15:45</span>
+              <button type="button" class="link-btn" aria-label="07:30–15:45 am 09.12. ändern">Ändern</button>
+              <span class="block__note">Frühdienst übernommen</span>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause">0:30 <span class="auto">autom.</span></td>
+        <td class="c-num c-actual" data-label="Ist">7:45</td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance">+0:15</td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 09.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--open is-today" id="d-2026-12-10">
+        <th scope="row" class="c-date"><span class="day__wd">Do</span> <span class="day__num">10.</span> <span class="day__tag">heute</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <div class="quick">
+            <button type="button" class="btn btn--small" aria-label="Wie geplant am 10.12. eintragen">Wie geplant</button>
+            <button type="button" class="link-btn" aria-label="Andere Zeit am 10.12. eintragen">Andere Zeit</button>
+          </div>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"></td>
+      </tr>
+      <tr class="day day--open" id="d-2026-12-11">
+        <th scope="row" class="c-date"><span class="day__wd">Fr</span> <span class="day__num">11.</span></th>
+        <td class="c-plan">08:00–14:00</td>
+        <td class="c-entry"></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">6:00</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 11.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--free is-weekend" id="d-2026-12-12">
+        <th scope="row" class="c-date"><span class="day__wd">Sa</span> <span class="day__num">12.</span></th>
+        <td class="c-plan"></td>
+        <td class="c-entry"><span class="muted">frei</span></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll"></td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 12.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--free is-weekend" id="d-2026-12-13">
+        <th scope="row" class="c-date"><span class="day__wd">So</span> <span class="day__num">13.</span></th>
+        <td class="c-plan"></td>
+        <td class="c-entry"><span class="muted">frei</span></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll"></td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 13.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--open is-week-start" id="d-2026-12-14">
+        <th scope="row" class="c-date"><span class="day__wd">Mo</span> <span class="day__num">14.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry"></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 14.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--open" id="d-2026-12-15">
+        <th scope="row" class="c-date"><span class="day__wd">Di</span> <span class="day__num">15.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry"></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 15.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--open" id="d-2026-12-16">
+        <th scope="row" class="c-date"><span class="day__wd">Mi</span> <span class="day__num">16.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry"></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 16.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--open" id="d-2026-12-17">
+        <th scope="row" class="c-date"><span class="day__wd">Do</span> <span class="day__num">17.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry"></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 17.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--open" id="d-2026-12-18">
+        <th scope="row" class="c-date"><span class="day__wd">Fr</span> <span class="day__num">18.</span></th>
+        <td class="c-plan">08:00–14:00</td>
+        <td class="c-entry"></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">6:00</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 18.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--free is-weekend" id="d-2026-12-19">
+        <th scope="row" class="c-date"><span class="day__wd">Sa</span> <span class="day__num">19.</span></th>
+        <td class="c-plan"></td>
+        <td class="c-entry"><span class="muted">frei</span></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll"></td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 19.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--free is-weekend" id="d-2026-12-20">
+        <th scope="row" class="c-date"><span class="day__wd">So</span> <span class="day__num">20.</span></th>
+        <td class="c-plan"></td>
+        <td class="c-entry"><span class="muted">frei</span></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll"></td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 20.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--open is-week-start" id="d-2026-12-21">
+        <th scope="row" class="c-date"><span class="day__wd">Mo</span> <span class="day__num">21.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry"></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 21.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--open" id="d-2026-12-22">
+        <th scope="row" class="c-date"><span class="day__wd">Di</span> <span class="day__num">22.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry"></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 22.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--open" id="d-2026-12-23">
+        <th scope="row" class="c-date"><span class="day__wd">Mi</span> <span class="day__num">23.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry"></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 23.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--vacation" id="d-2026-12-24">
+        <th scope="row" class="c-date"><span class="day__wd">Do</span> <span class="day__num">24.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="stamp">Urlaub</span>
+              <button type="button" class="link-btn" aria-label="Urlaub am 24.12. löschen">Löschen</button>
+              <span class="block__note">Kita geschlossen</span>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"></td>
+      </tr>
+      <tr class="day day--holiday" id="d-2026-12-25">
+        <th scope="row" class="c-date"><span class="day__wd">Fr</span> <span class="day__num">25.</span></th>
+        <td class="c-plan">08:00–14:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="stamp">Feiertag</span>
+              <span>1. Weihnachtstag</span>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">6:00</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 25.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--holiday is-weekend" id="d-2026-12-26">
+        <th scope="row" class="c-date"><span class="day__wd">Sa</span> <span class="day__num">26.</span></th>
+        <td class="c-plan"></td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="stamp">Feiertag</span>
+              <span>2. Weihnachtstag</span>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll"></td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 26.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--free is-weekend" id="d-2026-12-27">
+        <th scope="row" class="c-date"><span class="day__wd">So</span> <span class="day__num">27.</span></th>
+        <td class="c-plan"></td>
+        <td class="c-entry"><span class="muted">frei</span></td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll"></td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 27.12. eintragen">+ Zeit</button></td>
+      </tr>
+      <tr class="day day--vacation is-week-start" id="d-2026-12-28">
+        <th scope="row" class="c-date"><span class="day__wd">Mo</span> <span class="day__num">28.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="stamp">Urlaub</span>
+              <button type="button" class="link-btn" aria-label="Urlaub am 28.12. löschen">Löschen</button>
+              <span class="block__note">Kita geschlossen</span>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"></td>
+      </tr>
+      <tr class="day day--vacation" id="d-2026-12-29">
+        <th scope="row" class="c-date"><span class="day__wd">Di</span> <span class="day__num">29.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="stamp">Urlaub</span>
+              <button type="button" class="link-btn" aria-label="Urlaub am 29.12. löschen">Löschen</button>
+              <span class="block__note">Kita geschlossen</span>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"></td>
+      </tr>
+      <tr class="day day--vacation" id="d-2026-12-30">
+        <th scope="row" class="c-date"><span class="day__wd">Mi</span> <span class="day__num">30.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="stamp">Urlaub</span>
+              <button type="button" class="link-btn" aria-label="Urlaub am 30.12. löschen">Löschen</button>
+              <span class="block__note">Kita geschlossen</span>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"></td>
+      </tr>
+      <tr class="day day--vacation" id="d-2026-12-31">
+        <th scope="row" class="c-date"><span class="day__wd">Do</span> <span class="day__num">31.</span></th>
+        <td class="c-plan">08:00–16:00</td>
+        <td class="c-entry">
+          <ul class="blocks">
+            <li class="block">
+              <span class="stamp">Urlaub</span>
+              <button type="button" class="link-btn" aria-label="Urlaub am 31.12. löschen">Löschen</button>
+              <span class="block__note">Kita geschlossen</span>
+            </li>
+          </ul>
+        </td>
+        <td class="c-num c-break" data-label="Pause"></td>
+        <td class="c-num c-actual" data-label="Ist"></td>
+        <td class="c-num c-target" data-label="Soll">7:30</td>
+        <td class="c-num c-balance"></td>
+        <td class="c-add"></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr class="days__total">
+        <th scope="row" colspan="4">Summe bisher</th>
+        <td class="c-num" data-label="Ist">45:22</td>
+        <td class="c-num" data-label="Soll">51:00</td>
+        <td class="c-num negative">−5:38</td>
+        <td></td>
+      </tr>
+      <tr class="days__planned">
+        <th scope="row" colspan="5">Soll für den ganzen Monat</th>
+        <td class="c-num">166:30</td>
+        <td colspan="2"></td>
+      </tr>
+    </tfoot>
+  </table>
+  <p class="legend">autom. = Pause automatisch abgezogen, weil mehr als 6 Stunden.</p>
+</main>
+
+<section class="timesheet" aria-label="Arbeitszeitnachweis">
+  <header class="timesheet__head">
+    <div>
+      <h1>Arbeitszeitnachweis</h1>
+      <p>Kita Sonnenschein</p>
+    </div>
+    <dl class="timesheet__fields">
+      <dt>Name</dt><dd>Miriam Brandt</dd>
+      <dt>Monat</dt><dd>Dezember 2026</dd>
+    </dl>
+  </header>
+  <p class="timesheet__open">Zwischenstand vom 10.12.2026. Der Monat ist noch nicht abgeschlossen.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Tag</th><th scope="col">Arbeitszeit</th><th scope="col" class="c-num">Pause</th><th scope="col" class="c-num">Ist</th><th scope="col" class="c-num">Soll</th><th scope="col" class="c-num">+/−</th><th scope="col" class="c-note">Anmerkung</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Di 01.12.</th><td>07:58–16:05</td><td class="c-num">0:30</td><td class="c-num">7:37</td><td class="c-num">7:30</td><td class="c-num">+0:07</td><td class="c-note"></td></tr>
+      <tr><th scope="row">Mi 02.12.</th><td>08:00–16:00, 18:00–19:30</td><td class="c-num">0:30</td><td class="c-num">9:00</td><td class="c-num">7:30</td><td class="c-num">+1:30</td><td class="c-note">Elternabend</td></tr>
+      <tr><th scope="row">Do 03.12.</th><td>08:00–10:30, krank</td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note">Mit Fieber nach Hause</td></tr>
+      <tr><th scope="row">Fr 04.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num">6:00</td><td class="c-num">6:00</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">Sa 05.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">So 06.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-week-start"><th scope="row">Mo 07.12.</th><td>08:00–16:00</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
+      <tr><th scope="row">Di 08.12.</th><td>fehlt</td><td class="c-num"></td><td class="c-num">0:00</td><td class="c-num">7:30</td><td class="c-num">−7:30</td><td class="c-note"></td></tr>
+      <tr><th scope="row">Mi 09.12.</th><td>07:30–15:45</td><td class="c-num">0:30</td><td class="c-num">7:45</td><td class="c-num">7:30</td><td class="c-num">+0:15</td><td class="c-note">Frühdienst übernommen</td></tr>
+      <tr><th scope="row">Do 10.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Fr 11.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">6:00</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">Sa 12.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">So 13.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-week-start"><th scope="row">Mo 14.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Di 15.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Mi 16.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Do 17.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Fr 18.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">6:00</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">Sa 19.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">So 20.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-week-start"><th scope="row">Mo 21.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Di 22.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Mi 23.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Do 24.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note">Kita geschlossen</td></tr>
+      <tr class="is-off"><th scope="row">Fr 25.12.</th><td>Feiertag</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">6:00</td><td class="c-num"></td><td class="c-note">1. Weihnachtstag</td></tr>
+      <tr class="is-off"><th scope="row">Sa 26.12.</th><td>Feiertag</td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note">2. Weihnachtstag</td></tr>
+      <tr class="is-off"><th scope="row">So 27.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-week-start"><th scope="row">Mo 28.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note">Kita geschlossen</td></tr>
+      <tr><th scope="row">Di 29.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note">Kita geschlossen</td></tr>
+      <tr><th scope="row">Mi 30.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note">Kita geschlossen</td></tr>
+      <tr><th scope="row">Do 31.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note">Kita geschlossen</td></tr>
+    </tbody>
+  </table>
+  <div class="timesheet__totals">
+    <dl>
+      <div><dt>Ist bisher</dt><dd>45:22</dd></div>
+      <div><dt>Soll bisher</dt><dd>51:00</dd></div>
+      <div><dt>Saldo bisher</dt><dd>−5:38</dd></div>
+      <div><dt>Übertrag aus November</dt><dd>+3:15</dd></div>
+      <div class="timesheet__result"><dt>Neuer Stand</dt><dd>−2:23</dd></div>
+    </dl>
+    <dl>
+      <div><dt>Urlaubstage im Dezember</dt><dd>6</dd></div>
+      <div><dt>Krankheitstage im Dezember</dt><dd>1</dd></div>
+      <div class="timesheet__result"><dt>Resturlaub 2026 (Stand 10.12.)</dt><dd>2 Tage</dd></div>
+    </dl>
+  </div>
+  <div class="timesheet__signatures">
+    <p>Datum, Unterschrift Mitarbeiter/in</p>
+    <p>Datum, Unterschrift Leitung</p>
+  </div>
+  <p class="timesheet__foot">Ausgedruckt am 10.12.2026</p>
+</section>
+</body>
+</html>
