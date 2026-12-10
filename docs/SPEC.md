@@ -5,10 +5,10 @@ Dieses Dokument ist die gemeinsame Grundlage für Server und Oberfläche.
 ## 1. Rahmen
 
 - Läuft auf einem PC in der Kita, Zugriff über Browser im Kita-WLAN. Keine Cloud, keine laufenden Kosten.
-- Node.js ab Version 24, nur eingebaute Module (`node:http`, `node:sqlite`, `node:crypto`, `node:test`).
-  Keine npm-Abhängigkeiten, kein Build-Schritt.
-- Oberfläche: HTML, CSS, JavaScript (ES-Module). Keine externen Ressourcen (kein CDN, keine Web-Fonts),
-  die App muss ohne Internet funktionieren.
+- Server: Node.js ab Version 24, nur eingebaute Module (`node:http`, `node:sqlite`, `node:crypto`,
+  `node:test`).
+- Oberfläche: React, gebaut mit Vite. Außer `react` und `react-dom` keine Laufzeit-Abhängigkeiten.
+  Keine externen Ressourcen (kein CDN, keine Web-Fonts), die App muss ohne Internet funktionieren.
 - Sprache der Oberfläche und aller Fehlermeldungen: Deutsch. Bezeichner im Code: Englisch.
 
 ## 2. Ordner
@@ -17,14 +17,17 @@ Dieses Dokument ist die gemeinsame Grundlage für Server und Oberfläche.
 config.json          Einstellungen (Bundesland, Port)
 server/              HTTP-Server, Datenbank, Anmeldung, Berechnung
 test/                Tests (node --test)
-public/index.html    einzige Seite der App
-public/js/           Oberflächenlogik
-public/css/app.css   Gestaltung inkl. Druckansicht
+web/index.html       einzige Seite der App
+web/src/             React-Oberfläche
+web/src/styles/      Gestaltung inkl. Druckansicht
+dist/                gebaute Oberfläche, wird vom Server ausgeliefert (nicht im Git)
 design/              statische Entwürfe der Ansichten
 data/                SQLite-Datei (nicht im Git)
 ```
 
-Befehle: `npm start` (nur dieser PC), `npm run start:lan` (ganzes WLAN), `npm run seed`
+Befehle: `npm install` und `npm run build` (einmalig bzw. nach Änderungen), `npm run dev` (Entwicklung,
+leitet `/api` an Port 3000 bzw. `API_PORT` weiter), `npm start` (nur dieser PC),
+`npm run start:lan` (ganzes WLAN), `npm run seed`
 (erfundene Testdaten), `npm run setup` (erstes Leitungs-Konto für den echten Betrieb), `npm test`.
 Der Server hört standardmäßig auf `127.0.0.1`, mit `--lan` auf `0.0.0.0`. Port aus `PORT` oder `config.json`.
 Datenbankpfad aus `KITA_DB`, sonst `data/kita.db`.
@@ -64,6 +67,7 @@ Entscheidungen aus dem Arbeitsplan:
 3. Mehrere Arbeitsblöcke pro Tag sind erlaubt (z. B. Dienstbesprechung am Abend). Blöcke dürfen sich
    nicht überschneiden. Keine automatische Buchung der Dienstbesprechung.
    - `present` = Summe der Blockdauern minus eingetragene Pausen
+   - Blöcke, zwischen denen weniger als 15 Minuten liegen, gelten dafür als ein Block.
    - Ist ein einzelner Block (abzüglich seiner Pause) länger als 6 Stunden, muss die Pause in diesem
      Block liegen: `autoBreak` = für jeden solchen Block max(0, 30 − Pause des Blocks). Die Lücke vor
      einem Abendtermin ersetzt sie nicht.
@@ -95,7 +99,9 @@ kleiner als die Blockdauer; Notiz höchstens 200 Zeichen; Zeiträume höchstens 
 
 ## 7. API
 
-JSON. Fehler: `{ "error": "Text für die Nutzerin" }` mit 400, 401, 403, 404, 409 oder 429.
+JSON. Fehler: `{ "error": "Text für die Nutzerin", "field": "end" }` mit 400, 401, 403, 404, 409 oder
+429. `field` (optional) nennt das Feld der Anfrage, auf das sich der Fehler bezieht, genau wie es im
+Anfrage-JSON heißt; die Oberfläche markiert damit das Eingabefeld.
 
 | Methode und Pfad | Wer | Inhalt |
 |---|---|---|
@@ -106,7 +112,7 @@ JSON. Fehler: `{ "error": "Text für die Nutzerin" }` mit 400, 401, 403, 404, 40
 | `GET /api/users` | leitung, traeger | `{users:[User]}` |
 | `POST /api/users` `{username,displayName,role,password,vacationDays,startDate,openingBalanceMin,days}` | leitung | `{user}` |
 | `PATCH /api/users/:id` (Teilmenge, auch `active`, `password`) | leitung | `{user}` |
-| `GET /api/users/:id/schedule` | selbst, leitung, traeger | `{validFrom,days:[ScheduleDay]}` (aktuell gültig) |
+| `GET /api/users/:id/schedule` | selbst, leitung, traeger | `{validFrom,days:[ScheduleDay],upcoming:{validFrom,days}\|null}`: heute gültige Regelung und die nächste künftige |
 | `PUT /api/users/:id/schedule` `{validFrom,days}` | leitung | `{validFrom,days}` |
 | `GET /api/users/:id/month/:month` (`YYYY-MM`) | selbst, leitung, traeger | `Month` |
 | `POST /api/users/:id/entries` `{date,start,end,breakMin,note}` | selbst, leitung | `{entry}` (Typ `work`) |
@@ -153,6 +159,6 @@ Vergessenes Passwort der Leitung: `npm run setup -- --reset-password <benutzerna
 - Nach 5 Fehlversuchen ist die Anmeldung für diesen Benutzernamen 60 Sekunden gesperrt (429).
 - Ändernde Anfragen nur mit `Content-Type: application/json` und passendem `Origin`, falls gesendet.
 - Content-Security-Policy `default-src 'self'` (keine Inline-Skripte, keine Inline-Styles im HTML),
-  `X-Content-Type-Options: nosniff`, kein Zugriff auf Dateien außerhalb von `public/`.
+  `X-Content-Type-Options: nosniff`, kein Zugriff auf Dateien außerhalb von `dist/`.
 - Nutzereingaben in der Oberfläche nur als Text einsetzen, nie als HTML.
 - Bekannte Grenze der ersten Version: HTTP ohne TLS im WLAN.
