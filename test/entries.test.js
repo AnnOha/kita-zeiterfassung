@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addWorkEntry } from '../server/services/bookings.js';
-import { startKita, weekdays, workBody } from './helpers.js';
+import { PASSWORD, startKita, weekdays, workBody } from './support/helpers.js';
 
 async function setup(t) {
   const app = await startKita(t);
@@ -148,13 +148,67 @@ test('moving an entry to another month shows in both histories', async (t) => {
   await anna('PUT', `/api/entries/${entry.id}`, workBody({ date: '2026-03-02' }));
   assert.deepEqual((await history('2026-02')).map((change) => change.action), ['update', 'create']);
   assert.deepEqual((await history('2026-03')).map((change) => change.action), ['update']);
-  assert.equal((await anna('GET', '/api/users/3/history')).status, 400);
 });
 
-test('absence bookings are logged as well', async (t) => {
-  const { absent, history } = await setup(t);
-  await absent('sick', '2026-03-02', '2026-03-04');
-  assert.equal((await history()).length, 3);
+test('the history needs a month', async (t) => {
+  const { anna, users } = await setup(t);
+  assert.equal((await anna('GET', `/api/users/${users.anna.id}/history`)).status, 400);
+});
+
+// The parts of a change these tests are about.
+const entryChange = ({ kind, actorName, action, date, before, after }) =>
+  ({ kind, actorName, action, date, before, after });
+
+test('absence bookings are logged with their content', async (t) => {
+  const { anna, users, month, history } = await setup(t);
+  const response = await anna('POST', `/api/users/${users.anna.id}/absences`,
+    { type: 'sick', from: '2026-03-02', to: '2026-03-04', note: 'Attest liegt vor' });
+  assert.deepEqual(response.body, { created: 3, skipped: [] });
+  const booked = (await month()).days.flatMap((day) => day.entries);
+  assert.deepEqual(booked.map(({ id, ...entry }) => entry), ['02', '03', '04'].map((day) => ({
+    date: `2026-03-${day}`, type: 'sick', start: null, end: null, breakMin: 0,
+    note: 'Attest liegt vor',
+  })));
+  assert.deepEqual((await history()).map(entryChange), booked.toReversed().map((entry) => ({
+    kind: 'entry', actorName: 'anna', action: 'create', date: entry.date,
+    before: null, after: entry,
+  })));
+});
+
+test('the history names the Leitung when she books for someone else', async (t) => {
+  const { login, users, month, history } = await setup(t);
+  const leitung = await login('leitung');
+  const annaPath = `/api/users/${users.anna.id}`;
+  const { entry } = (await leitung('POST', `${annaPath}/entries`,
+    workBody({ note: 'nachgetragen' }))).body;
+  await leitung('POST', `${annaPath}/absences`,
+    { type: 'sick', from: '2026-03-17', to: '2026-03-17', note: 'telefonisch gemeldet' });
+  await leitung('POST', '/api/closures',
+    { from: '2026-08-03', to: '2026-08-03', note: 'Sommerschließzeit' });
+
+  const [sick] = dayOf(await month(), '2026-03-17').entries;
+  assert.equal(sick.note, 'telefonisch gemeldet');
+  assert.deepEqual((await history()).map(entryChange), [
+    {
+      kind: 'entry', actorName: 'leitung', action: 'create', date: '2026-03-17',
+      before: null, after: sick,
+    },
+    {
+      kind: 'entry', actorName: 'leitung', action: 'create', date: '2026-03-16',
+      before: null, after: entry,
+    },
+  ]);
+  const [closure] = dayOf(await month('2026-08'), '2026-08-03').entries;
+  assert.deepEqual(closure, {
+    id: closure.id, date: '2026-08-03', type: 'vacation', start: null, end: null, breakMin: 0,
+    note: 'Sommerschließzeit',
+  });
+  assert.deepEqual((await history('2026-08')).map(entryChange), [
+    {
+      kind: 'entry', actorName: 'leitung', action: 'create', date: '2026-08-03',
+      before: null, after: closure,
+    },
+  ]);
 });
 
 test('an entry is not saved if its log record cannot be written', async (t) => {
@@ -293,6 +347,24 @@ test('creating and changing accounts is validated', async (t) => {
   assert.equal((await leitung('PATCH', path, { active: 'nein' })).status, 400);
 });
 
+test('usernames are stored in composed Unicode form, so umlauts match however typed', async (t) => {
+  const { login, client } = await setup(t);
+  const leitung = await login('leitung');
+  const decomposed = 'Jörg';
+  const composed = 'jörg';
+  const account = (username) => leitung('POST', '/api/users', {
+    username, displayName: 'Jörg', role: 'mitarbeiter', password: PASSWORD,
+    vacationDays: 30, startDate: '2026-03-01', openingBalanceMin: 0, days: weekdays,
+  });
+  const created = await account(decomposed);
+  assert.equal(created.status, 200, created.body.error);
+  assert.equal(created.body.user.username, composed);
+  assert.equal((await account(composed)).status, 409);
+  const signIn = await client()('POST', '/api/login', { username: composed, password: PASSWORD });
+  assert.equal(signIn.status, 200);
+  assert.equal(signIn.body.user.id, created.body.user.id);
+});
+
 test('a Träger account needs no start date, vacation or working hours', async (t) => {
   const { login } = await setup(t);
   const leitung = await login('leitung');
@@ -323,9 +395,133 @@ test('a new schedule applies from its date; the current one is returned', async 
   assert.equal(saved.body.days.length, 7);
   assert.deepEqual(saved.body.days[1], { weekday: 2, start: null, end: null });
 
-  assert.equal((await leitung('GET', path)).body.validFrom, '2026-01-01');
+  const read = (await leitung('GET', path)).body;
+  assert.equal(read.validFrom, '2026-01-01');
+  assert.deepEqual(read.upcoming, { validFrom: '2026-04-01', days: saved.body.days });
   assert.equal((await month('2026-03')).totals.plannedTargetMin, 22 * 480);
   assert.equal((await month('2026-04')).totals.plannedTargetMin, 4 * 180);
+});
+
+test('the schedule names the next future rule, if any', async (t) => {
+  const { login, users, advanceMinutes } = await setup(t);
+  const leitung = await login('leitung');
+  const path = `/api/users/${users.anna.id}/schedule`;
+  const rule = (validFrom) => ({ validFrom, days: weekdays });
+  assert.equal((await leitung('GET', path)).body.upcoming, null);
+
+  await leitung('PUT', path, rule('2026-03-18'));
+  await leitung('PUT', path, rule('2026-06-01'));
+  await leitung('PUT', path, rule('2026-04-01'));
+  // A fresh login each time, as the clock moves past the session timeout.
+  const validFroms = async () => {
+    const { body } = await (await login('leitung'))('GET', path);
+    return [body.validFrom, body.upcoming.validFrom];
+  };
+  assert.deepEqual(await validFroms(), ['2026-03-18', '2026-04-01']);
+  advanceMinutes(13 * 24 * 60);
+  assert.deepEqual(await validFroms(), ['2026-03-18', '2026-04-01']);
+  advanceMinutes(24 * 60);
+  assert.deepEqual(await validFroms(), ['2026-04-01', '2026-06-01']);
+});
+
+test('before the first rule starts, upcoming is the rule after it', async (t) => {
+  const { login, createUser } = await setup(t);
+  const leitung = await login('leitung');
+  const { id } = createUser('neu', { startDate: '2026-05-01' });
+  const path = `/api/users/${id}/schedule`;
+  const before = (await leitung('GET', path)).body;
+  assert.deepEqual([before.validFrom, before.upcoming], ['2026-05-01', null]);
+  await leitung('PUT', path, { validFrom: '2026-07-01', days: weekdays });
+  assert.equal((await leitung('GET', path)).body.upcoming.validFrom, '2026-07-01');
+});
+
+test('errors name the request field they are about', async (t) => {
+  const { add, absent, anna, client, login, users } = await setup(t);
+  const field = async (response) => (await response).body.field;
+  assert.equal(await field(client()('POST', '/api/login', { username: 'anna' })), 'password');
+  assert.equal(await field(add({ date: '2026-02-30' })), 'date');
+  assert.equal(await field(add({ start: '8:00' })), 'start');
+  assert.equal(await field(add({ end: '07:00' })), 'end');
+  assert.equal(await field(add({ breakMin: 7.5 })), 'breakMin');
+  assert.equal(await field(add({ note: 'x'.repeat(201) })), 'note');
+  assert.equal(await field(absent('sick', '2026-03-10', '2026-03-09')), 'to');
+  assert.equal(await field(absent('vacation', 'gestern')), 'from');
+
+  await absent('vacation', '2026-03-09');
+  assert.equal(await field(add({ date: '2026-03-09' })), 'date');
+  await add({});
+  const overlap = await add({});
+  assert.deepEqual([overlap.status, overlap.body.field], [409, undefined]);
+
+  const password = (body) => anna('POST', '/api/password', body);
+  assert.equal(await field(password({ currentPassword: 'falsch', newPassword: 'x'.repeat(12) })),
+    'currentPassword');
+  assert.equal(await field(password({ currentPassword: PASSWORD, newPassword: 'kurz' })),
+    'newPassword');
+
+  const leitung = await login('leitung');
+  const schedule = `/api/users/${users.anna.id}/schedule`;
+  assert.equal(await field(leitung('PUT', schedule, { validFrom: '', days: [] })), 'validFrom');
+  assert.equal(await field(leitung('PUT', schedule, { validFrom: '2026-04-01', days: {} })),
+    'days');
+  assert.equal(await field(leitung('POST', '/api/users', { username: 'anna' })), 'displayName');
+  const patch = (body) => leitung('PATCH', `/api/users/${users.anna.id}`, body);
+  assert.equal(await field(patch({ username: 'ben' })), 'username');
+  assert.equal(await field(patch({ password: 'kurz' })), 'password');
+  assert.equal(await field(patch({ vacationDays: -1 })), 'vacationDays');
+});
+
+test('holidays are those of Lower Saxony, as configured', async (t) => {
+  const { month } = await setup(t);
+  const october = await month('2026-10');
+  assert.equal(dayOf(october, '2026-10-31').holiday, 'Reformationstag');
+  assert.equal(dayOf(october, '2026-10-31').status, 'holiday');
+  // Fronleichnam is a holiday in North Rhine-Westphalia, but a working day in Lower Saxony.
+  const corpusChristi = dayOf(await month('2026-06'), '2026-06-04');
+  assert.deepEqual([corpusChristi.holiday, corpusChristi.targetMin], [null, 480]);
+});
+
+test('carry-over and vacation continue correctly across the turn of the year', async (t) => {
+  const { createUser, login } = await setup(t);
+  const { id } = createUser('jahr', { startDate: '2025-12-01' });
+  const jahr = await login('jahr');
+  const path = `/api/users/${id}`;
+  const report = async (month) => (await jahr('GET', `${path}/month/${month}`)).body;
+
+  // 22 December 2025: one hour more than scheduled.
+  const worked = await jahr('POST', `${path}/entries`,
+    workBody({ date: '2025-12-22', end: '17:30' }));
+  assert.equal(worked.status, 200, worked.body.error);
+  const vacation = await jahr('POST', `${path}/absences`,
+    { type: 'vacation', from: '2025-12-29', to: '2026-01-02' });
+  assert.deepEqual(vacation.body, {
+    created: 4, skipped: [{ date: '2026-01-01', reason: 'Feiertag: Neujahr' }],
+  });
+  // Planned for the next year, seen from March 2026.
+  await jahr('POST', `${path}/absences`,
+    { type: 'vacation', from: '2027-01-04', to: '2027-01-05' });
+
+  // December 2025: 23 weekdays, two of them holidays, three on vacation, one worked (+60),
+  // the remaining 17 missing.
+  const december = await report('2025-12');
+  assert.equal(december.carryInMin, 0);
+  assert.equal(december.totals.balanceMin, 60 - 17 * 480);
+  assert.equal(december.carryOutMin, 60 - 17 * 480);
+  assert.deepEqual(december.vacation, { entitlement: 30, taken: 3, planned: 0, remaining: 27 });
+
+  // January 2026: 22 weekdays, New Year's Day, one day of vacation, 20 missing.
+  const january = await report('2026-01');
+  assert.equal(january.carryInMin, december.carryOutMin);
+  assert.equal(january.totals.balanceMin, -20 * 480);
+  assert.equal(january.carryOutMin, 60 - 37 * 480);
+  // The days in December belong to the vacation of 2025.
+  assert.deepEqual(january.vacation, { entitlement: 30, taken: 1, planned: 0, remaining: 29 });
+  assert.equal((await report('2026-02')).carryInMin, january.carryOutMin);
+
+  const nextYear = await report('2027-01');
+  assert.deepEqual(nextYear.vacation, { entitlement: 30, taken: 0, planned: 2, remaining: 28 });
+  assert.deepEqual((await report('2026-03')).vacation,
+    { entitlement: 30, taken: 1, planned: 0, remaining: 29 });
 });
 
 test('moving the start date earlier takes the first schedule along', async (t) => {

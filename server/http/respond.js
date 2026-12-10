@@ -16,6 +16,8 @@ export function sendError(res, error) {
   const expected = error instanceof HttpError;
   if (!expected) console.error(error);
   if (res.headersSent) res.destroy();
-  else if (expected) sendJson(res, error.status, { error: error.message });
+  else if (expected) {
+    sendJson(res, error.status, { error: error.message, field: error.field, ...error.details });
+  }
   else sendJson(res, 500, { error: 'Im Server ist ein Fehler aufgetreten.' });
 }

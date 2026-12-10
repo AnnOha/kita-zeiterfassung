@@ -1,4 +1,5 @@
 import { canEdit, leitung, timeKeepers } from '../auth/access.js';
+import { employmentGap } from '../calc/schedule.js';
 import { HttpError } from '../http/errors.js';
 import { route } from '../http/router.js';
 import { loadPerson, requireUser } from '../services/accounts.js';
@@ -24,10 +25,26 @@ function requireEditableEntry(db, actor, entryId) {
   return found;
 }
 
-function createEntry({ db, params, body, actor, now }) {
-  const { id: userId } = requireTimeKeeper(db, params.id);
+const GAP_MESSAGES = {
+  'vor Beginn': 'Datum: Der Tag liegt vor dem Beginn.',
+  'nach Ende': 'Datum: Der Tag liegt nach dem letzten Arbeitstag.',
+};
+
+// Work can only be recorded for days that have begun and on which the person is employed.
+function assertWorkDay(db, user, date, today) {
+  if (date > today) {
+    throw new HttpError(400, 'Datum: Arbeitszeiten erst ab dem Tag selbst eintragen.', 'date');
+  }
+  const gap = employmentGap(loadPerson(db, user), date);
+  if (gap) throw new HttpError(400, GAP_MESSAGES[gap], 'date');
+}
+
+function createEntry({ db, params, body, actor, now, today }) {
+  const user = requireTimeKeeper(db, params.id);
   const fields = workEntry(body);
-  return { body: { entry: addWorkEntry(db, { actorId: actor.id, userId, fields, now }) } };
+  assertWorkDay(db, user, fields.date, today);
+  const entry = addWorkEntry(db, { actorId: actor.id, userId: user.id, fields, now });
+  return { body: { entry } };
 }
 
 function createAbsences({ db, params, body, actor, now, state }) {
@@ -48,12 +65,17 @@ function createClosure({ db, body, actor, now, state }) {
   return { body: result };
 }
 
-function update({ db, params, body, actor, now }) {
+const unchanged = (before, fields) =>
+  Object.keys(fields).every((key) => fields[key] === before[key]);
+
+function update({ db, params, body, actor, now, today }) {
   const { userId, entry: before } = requireEditableEntry(db, actor, params.entryId);
   if (before.type !== 'work') {
     throw new HttpError(400, 'Nur Arbeitszeiten können bearbeitet werden.');
   }
   const fields = workEntry(body);
+  if (unchanged(before, fields)) return { body: { entry: before } };
+  assertWorkDay(db, requireUser(db, userId), fields.date, today);
   const entry = changeWorkEntry(db, { actorId: actor.id, userId, before, fields, now });
   return { body: { entry } };
 }

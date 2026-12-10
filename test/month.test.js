@@ -26,7 +26,7 @@ const absence = (date, type) => ({ date, type, start: null, end: null, breakMin:
 const TODAY = '2026-03-18';
 const days = (who, month, entries = [], today = TODAY) => {
   const { first, last } = monthRange(month);
-  return calculateDays({ person: who, entries, from: first, to: last, today, state: 'NW' });
+  return calculateDays({ person: who, entries, from: first, to: last, today, state: 'NI' });
 };
 
 test('the monthly target covers exactly the days inside the month', () => {
@@ -69,7 +69,7 @@ test('carry-over is the opening balance plus all counted days before the month',
     //                       27 February missing: -480
   ];
   const carryIn = (month) => carryInMinutes({
-    person: who, entries, monthStart: `${month}-01`, today: TODAY, state: 'NW',
+    person: who, entries, monthStart: `${month}-01`, today: TODAY, state: 'NI',
   });
   assert.equal(carryIn('2026-01'), 100);
   assert.equal(carryIn('2026-02'), 100);
@@ -93,7 +93,20 @@ test('vacation is counted on working days that are not holidays', () => {
   ].map((date) => absence(date, 'vacation'));
   entries.push(absence('2026-02-03', 'sick'));
   const summary = vacationSummary({
-    person: who, entries, year: '2026', today: TODAY, state: 'NW',
+    person: who, entries, year: '2026', today: TODAY, state: 'NI',
   });
   assert.deepEqual(summary, { entitlement: 24, taken: 2, planned: 2, remaining: 20 });
+});
+
+test('vacation of the previous year does not count for this year', () => {
+  // Employed since December 2025, so 29 December 2025 is a working day after the start date.
+  const who = person({
+    startDate: '2025-12-01', rules: [{ ...FULL_TIME, validFrom: '2025-12-01' }],
+  });
+  const entries = ['2025-12-29', '2025-12-30', '2026-01-02']
+    .map((date) => absence(date, 'vacation'));
+  const summary = (year) =>
+    vacationSummary({ person: who, entries, year, today: TODAY, state: 'NI' });
+  assert.deepEqual(summary('2025'), { entitlement: 30, taken: 2, planned: 0, remaining: 28 });
+  assert.deepEqual(summary('2026'), { entitlement: 30, taken: 1, planned: 0, remaining: 29 });
 });

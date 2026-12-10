@@ -1,0 +1,112 @@
+/* Screens with their own parts: login, account, history, people, weekly hours. */
+
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-content: start; }
+.stack--tight { gap: var(--space-4); }
+
+/* ---------- Login ---------- */
+
+.login {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-content: center;
+  justify-items: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+.login__panel { width: 100%; max-width: 22rem; display: grid; gap: var(--space-6); }
+
+.login__brand { display: grid; justify-items: center; gap: var(--space-2); text-align: center; }
+.login__brand .icon { width: 3.5rem; height: 3.5rem; color: #e58a00; margin-bottom: var(--space-2); }
+.login__name { font-size: var(--text-title-1); font-weight: 700; letter-spacing: -0.024em; line-height: 1.1; }
+.login__sub { color: var(--label-2); }
+.login__hint { text-align: center; font-size: var(--text-callout); color: var(--label-2); }
+
+/* ---------- Account ---------- */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+.profile__name { font-size: var(--text-title-3); font-weight: 650; font-family: var(--font-display); line-height: 1.2; }
+.profile__meta { color: var(--label-2); font-size: var(--text-callout); }
+
+/* ---------- Change history ---------- */
+
+.change {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.change__time { font-size: var(--text-callout); color: var(--label-2); padding-top: 1px; }
+.change__body { display: grid; gap: 2px; min-width: 0; }
+.change__title { font-weight: 500; }
+.change__title b { font-weight: 600; }
+.change__what { color: var(--label-2); font-weight: 400; }
+.change__what--delete { color: var(--danger); font-weight: 500; }
+.change__diff { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); font-size: var(--text-callout); }
+.change__before { color: var(--label-3); text-decoration: line-through; text-decoration-color: var(--glyph-3); }
+.change__after { text-decoration: none; }
+.change__arrow { width: 0.875rem; height: 0.875rem; align-self: center; color: var(--glyph-3); }
+.change__diff strong { font-weight: 650; }
+.change__note { font-size: var(--text-footnote); color: var(--label-2); }
+.change__by { font-size: var(--text-footnote); color: var(--label-3); margin-top: 2px; }
+
+/* ---------- People ---------- */
+
+.people-layout { display: grid; gap: var(--space-6); }
+
+.note-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+.note-card__title { font-size: var(--text-title-3); font-weight: 650; }
+.note-card p { color: var(--label-2); font-size: var(--text-callout); }
+
+@media screen and (min-width: 72.5em) {
+  .people-layout { grid-template-columns: minmax(0, 1fr) 19rem; column-gap: var(--space-8); align-items: start; }
+}
+
+/* ---------- Weekly hours editor ---------- */
+
+.plan__row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 3.75rem;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: var(--space-2) var(--space-4);
+}
+
+.plan__day { font-weight: 600; }
+.plan__times { display: flex; align-items: center; gap: var(--space-2); }
+.plan__times .input { min-width: 0; width: 100%; text-align: center; padding-inline: var(--space-2); }
+.plan__times .input::-webkit-calendar-picker-indicator { display: none; }
+.plan__dash { color: var(--label-3); }
+.plan__target { text-align: right; font-weight: 500; }
+.plan__target.is-free { color: var(--label-3); font-weight: 400; }
+.plan__total { background: transparent; }
+.plan__total .plan__target { font-weight: 650; }
+
+.upcoming {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-m);
+  background: var(--accent-tint);
+  font-size: var(--text-callout);
+}
+.upcoming .icon { width: 1.25rem; height: 1.25rem; color: var(--accent); margin-top: 1px; }
+
+.role-help { padding: var(--space-3) var(--space-4) 0; }
+
+/* ---------- Static mockup helpers (not used in the app) ---------- */
+
+.mock-frame { min-height: 100vh; }

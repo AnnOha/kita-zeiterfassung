@@ -1,0 +1,197 @@
+/*
+  Sheets (<dialog class="sheet">) and toasts.
+  Phone: a bottom sheet that slides up. Wide: a centred panel that fades in.
+  Open with dialog.showModal(); ::backdrop is the scrim. Static mockups use .mock-scrim instead.
+*/
+
+.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 60;
+  width: 100%;
+  max-width: none;
+  max-height: calc(100dvh - env(safe-area-inset-top) - var(--space-6));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--sheet-bg);
+  color: var(--label);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+
+.sheet:not([open]) { display: none; }
+
+.sheet[open] { animation: sheet-up var(--duration-sheet) var(--ease-sheet); }
+.sheet::backdrop { background: var(--scrim); animation: fade var(--duration) var(--ease-out); }
+
+.sheet__form {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.sheet__grabber {
+  width: 2.25rem;
+  height: 5px;
+  margin: var(--space-2) auto 0;
+  border-radius: var(--radius-full);
+  background: var(--fill-2);
+}
+
+.sheet__header {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-4) calc(var(--touch) + var(--space-4)) var(--space-3) var(--space-5);
+}
+
+.sheet__title {
+  font-size: var(--text-title-3);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.sheet__subtitle { font-size: var(--text-callout); color: var(--label-2); }
+
+.sheet__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  background: var(--fill);
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0.25rem;
+}
+.sheet__close::after { content: ""; position: absolute; inset: -0.25rem; }
+.sheet__close .icon { width: 1.125rem; height: 1.125rem; }
+
+.sheet__body {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet__body p { font-size: var(--text-callout); }
+.sheet__body .fields__footer { padding-top: 0; }
+
+.sheet__result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+  font-size: var(--text-callout);
+  color: var(--label-2);
+}
+.sheet__result b { color: var(--label); font-weight: 600; }
+
+.sheet__footer {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+.sheet__cancel { display: none; }
+.sheet__delete { order: 3; }
+
+/* Question sheets ("Zeit löschen?"): text, then stacked buttons. */
+.sheet--alert .sheet__body { padding-bottom: var(--space-2); }
+.sheet__list { display: grid; gap: var(--space-2); font-size: var(--text-callout); }
+.sheet__list li { padding-left: var(--space-4); position: relative; }
+.sheet__list li::before { content: ""; position: absolute; left: 0.25rem; top: 0.6em; width: 4px; height: 4px; border-radius: 50%; background: var(--label-3); }
+
+@media screen and (min-width: 47.5em) {
+  .sheet {
+    inset: 50% auto auto 50%;
+    width: 27.5rem;
+    max-height: calc(100dvh - var(--space-12));
+    border-radius: var(--radius-xl);
+    transform: translate(-50%, -50%);
+  }
+
+  .sheet--alert { width: 23.75rem; }
+  .sheet--wide { width: 33rem; }
+  .sheet[open] { animation: sheet-pop var(--duration) var(--ease-out); }
+  .sheet__grabber { display: none; }
+  .sheet__header { padding-top: var(--space-6); padding-left: var(--space-6); }
+  .sheet__body { padding-inline: var(--space-6); padding-bottom: var(--space-5); }
+  .sheet__result { padding-inline: var(--space-4); }
+  .sheet__close { top: var(--space-4); right: var(--space-4); }
+
+  .sheet__footer {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-6) var(--space-6);
+  }
+
+  .sheet__footer .btn { min-width: 6.5rem; }
+  .sheet__cancel { display: inline-flex; }
+  .sheet__delete { margin-right: auto; order: 0; }
+  .sheet--alert .sheet__footer { flex-direction: column-reverse; align-items: stretch; }
+  .sheet--alert .sheet__footer .sheet__cancel { display: inline-flex; }
+}
+
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheet-pop {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------- Toast ---------- */
+
+.toast-region {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + var(--space-3));
+  z-index: 80;
+  display: grid;
+  justify-items: center;
+  padding: 0 var(--space-4);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 30rem;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-l);
+  background: var(--toast-bg);
+  color: var(--toast-label);
+  box-shadow: var(--shadow-float);
+  font-size: var(--text-callout);
+  pointer-events: auto;
+  animation: toast-in var(--duration) var(--ease-out);
+}
+
+.toast > .icon { width: 1.25rem; height: 1.25rem; color: #5fd481; }
+.toast__text { flex: 1; }
+
+.toast__action {
+  min-height: 2.25rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-s);
+  color: #7db8ff;
+  font-weight: 600;
+}
+.toast__action:hover { background: rgba(255, 255, 255, 0.1); }
+.toast--error > .icon { color: #ff8a82; }
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+
+@media screen and (min-width: 47.5em) {
+  .toast-region { bottom: var(--space-6); left: var(--sidebar-width); }
+}
+
+/* Static mockups only: stands in for ::backdrop. */
+.mock-scrim { position: fixed; inset: 0; z-index: 50; background: var(--scrim); }

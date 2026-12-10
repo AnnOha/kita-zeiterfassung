@@ -2,111 +2,104 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <title>Team, Dezember 2026 – Kita Sonnenschein</title>
-  <link rel="stylesheet" href="../public/css/app.css">
+  <link rel="stylesheet" href="../web/src/styles/index.css">
 </head>
 <body>
-<header class="app-header">
-  <div class="app-header__bar">
-    <p class="brand">Kita Sonnenschein <span>Arbeitszeiten</span></p>
-    <div class="whoami">
-      <span class="whoami__name">Sabine Kortmann <span class="whoami__role">(Leitung)</span></span>
-      <button type="button" class="btn btn--small">Abmelden</button>
+<div class="app">
+  <nav class="nav" aria-label="Bereiche">
+    <div class="nav__brand">
+      <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 16a5 5 0 0 1 10 0M3.5 16h17M7 19.5h10M12 5.5v2.2M5.7 9.2l1.6 1.6M18.3 9.2l-1.6 1.6" /></svg>
+      <div class="nav__brand-text"><span class="nav__brand-name">Kita Sonnenschein</span><span class="nav__brand-sub">Arbeitszeiten</span></div>
     </div>
-  </div>
-  <nav class="tabs" aria-label="Bereiche">
-    <a class="tabs__item" href="mein-monat.html">Mein Monat</a>
-    <a class="tabs__item" href="team.html" aria-current="page">Team</a>
-    <a class="tabs__item" href="personen.html">Personen</a>
-    <a class="tabs__item" href="passwort.html">Passwort</a>
+    <ul class="nav__list">
+        <li><a class="nav__item" href="mein-monat.html"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="icon-fill" x="3.5" y="5" width="17" height="15.5" rx="3.2" /> <path d="M3.5 10h17M8 3.5v3M16 3.5v3" /></svg><span>Mein Monat</span></a></li>
+        <li><a class="nav__item" href="team.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle class="icon-fill" cx="9" cy="8.8" r="3.3" /> <path d="M3.2 19.2c.6-3.1 2.8-4.8 5.8-4.8s5.2 1.7 5.8 4.8" /> <path d="M15.6 5.7a3 3 0 0 1 0 5.8M17.4 14.7c1.8.5 3 2 3.4 4.2" /></svg><span>Team</span></a></li>
+        <li><a class="nav__item" href="personen.html"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="icon-fill" x="3" y="5" width="18" height="14" rx="3.2" /> <circle cx="8.5" cy="10.6" r="1.9" /> <path d="M5.6 15.6c.5-1.3 1.6-1.9 2.9-1.9s2.4.6 2.9 1.9M14 10h4M14 13.5h3" /></svg><span>Personen</span></a></li>
+        <li class="nav__tab-only"><a class="nav__item" href="konto.html"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle class="icon-fill" cx="12" cy="12" r="8.8" /> <circle cx="12" cy="10" r="2.9" /> <path d="M6.3 18.2c1.2-2.1 3.3-3.2 5.7-3.2s4.5 1.1 5.7 3.2" /></svg><span>Konto</span></a></li>
+    </ul>
+    <div class="nav__user">
+      <a class="nav__account" href="konto.html">
+        <span class="avatar">SB</span>
+        <span class="nav__account-text"><span class="nav__account-name">Sabine Berger</span><span class="nav__account-role">Leitung</span></span>
+      </a>
+      <button type="button" class="nav__logout"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14M10 12h10M16.5 8.5 20 12l-3.5 3.5" /></svg> Abmelden</button>
+    </div>
   </nav>
-</header>
-
-<main class="sheet">
-  <p class="print-only">Kita Sonnenschein, Stand 10.12.2026</p>
-  <div class="page-head">
-    <div>
-      <h1>Team, Dezember 2026</h1>
-      <p class="page-head__note">Heute zählt erst mit Eintrag. Fehlende Tage zählen als Minus.</p>
-      <nav class="monthnav" aria-label="Monat wechseln">
-        <a class="btn btn--small" href="#">‹ November</a>
-        <a class="btn btn--small" href="#">Januar ›</a>
+  <main class="main">
+    <div class="page page--medium">
+      <p class="print-only">Kita Sonnenschein, Stand 10.12.2026</p>
+      <header class="page-header">
+        <div class="page-header__row">
+          <h1 class="title">Team <span class="title__aside">Dezember 2026</span></h1>
+          <nav class="stepper" aria-label="Monat wechseln">
+        <a class="stepper__btn" href="#" aria-label="November 2026"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg></a>
+        <a class="stepper__btn" href="#" aria-label="Januar 2027"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a>
       </nav>
+          <button type="button" class="btn page-header__action"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 9V4.5h9V9" /> <path d="M7.5 17H6a2.5 2.5 0 0 1-2.5-2.5v-3A2.5 2.5 0 0 1 6 9h12a2.5 2.5 0 0 1 2.5 2.5v3A2.5 2.5 0 0 1 18 17h-1.5" /> <rect x="7.5" y="13.5" width="9" height="6" rx="1" /></svg> Drucken</button>
+        </div>
+        <p class="page-header__note">Heute zählt erst mit Eintrag. Fehlende Tage zählen als Minus.</p>
+      </header>
+      <div class="group">
+        <table class="table">
+          <caption class="visually-hidden">Stunden und Resturlaub je Person im Dezember 2026</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col" class="c-num">Ist</th><th scope="col" class="c-num">Soll</th><th scope="col" class="c-num">Dezember</th><th scope="col" class="c-num">Stand</th><th scope="col" class="c-num">Resturlaub</th><th scope="col" class="c-num">Fehlt</th></tr></thead>
+          <tbody>
+          <tr>
+            <th scope="row"><a class="person-cell" href="monat-leitung.html"><span class="avatar">AL</span><span>Anna Lindner</span></a></th>
+            <td class="c-num" data-label="Ist">45:22</td>
+            <td class="c-num" data-label="Soll">51:00</td>
+            <td class="c-num" data-label="Dezember">−5:38</td>
+            <td class="c-num" data-label="Stand">−2:23</td>
+            <td class="c-num" data-label="Resturlaub">2&nbsp;Tage</td>
+            <td class="c-num" data-label="Fehlt"><span class="flag">1&nbsp;Tag</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="person-cell" href="monat-leitung.html"><span class="avatar">CV</span><span>Carina Vogt</span></a></th>
+            <td class="c-num" data-label="Ist">35:35</td>
+            <td class="c-num" data-label="Soll">35:00</td>
+            <td class="c-num" data-label="Dezember">+0:35</td>
+            <td class="c-num" data-label="Stand">+4:35</td>
+            <td class="c-num" data-label="Resturlaub">12&nbsp;Tage</td>
+            <td class="c-num" data-label="Fehlt"><span class="muted">–</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="person-cell" href="monat-leitung.html"><span class="avatar">JS</span><span>Julia Sommer</span></a></th>
+            <td class="c-num" data-label="Ist">35:35</td>
+            <td class="c-num" data-label="Soll">42:00</td>
+            <td class="c-num" data-label="Dezember">−6:25</td>
+            <td class="c-num" data-label="Stand">−2:35</td>
+            <td class="c-num" data-label="Resturlaub">12&nbsp;Tage</td>
+            <td class="c-num" data-label="Fehlt"><span class="flag">1&nbsp;Tag</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="person-cell" href="monat-leitung.html"><span class="avatar">MK</span><span>Mehmet Kaya</span></a></th>
+            <td class="c-num" data-label="Ist">45:35</td>
+            <td class="c-num" data-label="Soll">60:00</td>
+            <td class="c-num" data-label="Dezember">−14:25</td>
+            <td class="c-num" data-label="Stand">+1:50</td>
+            <td class="c-num" data-label="Resturlaub">10&nbsp;Tage</td>
+            <td class="c-num" data-label="Fehlt"><span class="flag">2&nbsp;Tage</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="person-cell" href="monat-leitung.html"><span class="avatar">SB</span><span>Sabine Berger</span></a></th>
+            <td class="c-num" data-label="Ist">63:50</td>
+            <td class="c-num" data-label="Soll">64:00</td>
+            <td class="c-num" data-label="Dezember">−0:10</td>
+            <td class="c-num" data-label="Stand">+7:45</td>
+            <td class="c-num" data-label="Resturlaub">11&nbsp;Tage</td>
+            <td class="c-num" data-label="Fehlt"><span class="muted">–</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section__footer">Stand = Übertrag plus Saldo des Monats. Ein Tipp auf den Namen öffnet den Monat.</p>
     </div>
-    <button type="button" class="btn">Drucken</button>
-  </div>
+  </main>
+</div>
+<div class="toast-region" role="status" aria-live="polite"></div>
 
-  <table class="list list--stack">
-    <caption class="visually-hidden">Stunden und Resturlaub je Person im Dezember 2026</caption>
-    <thead>
-      <tr>
-        <th scope="col">Name</th>
-        <th scope="col" class="c-num">Ist</th>
-        <th scope="col" class="c-num">Soll</th>
-        <th scope="col" class="c-num">Dezember +/−</th>
-        <th scope="col" class="c-num">Stand gesamt</th>
-        <th scope="col" class="c-num">Resturlaub</th>
-        <th scope="col" class="c-num">Fehlt</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row"><a href="monat-ansehen.html">Aylin Demir</a></th>
-        <td class="c-num" data-label="Ist">54:00</td>
-        <td class="c-num" data-label="Soll">54:00</td>
-        <td class="c-num zero" data-label="Dezember">0:00</td>
-        <td class="c-num" data-label="Stand">+1:05</td>
-        <td class="c-num" data-label="Resturlaub">6 Tage</td>
-        <td class="c-num" data-label="Fehlt"><span class="muted">nichts</span></td>
-      </tr>
-      <tr>
-        <th scope="row"><a href="monat-ansehen.html">Carina Vogt</a></th>
-        <td class="c-num" data-label="Ist">28:45</td>
-        <td class="c-num" data-label="Soll">28:00</td>
-        <td class="c-num" data-label="Dezember">+0:45</td>
-        <td class="c-num negative" data-label="Stand">−1:30</td>
-        <td class="c-num" data-label="Resturlaub">3 Tage</td>
-        <td class="c-num" data-label="Fehlt"><span class="muted">nichts</span></td>
-      </tr>
-      <tr>
-        <th scope="row"><a href="monat-ansehen.html">Heike Sundermann</a></th>
-        <td class="c-num" data-label="Ist">27:00</td>
-        <td class="c-num" data-label="Soll">42:00</td>
-        <td class="c-num negative" data-label="Dezember">−15:00</td>
-        <td class="c-num negative" data-label="Stand">−8:15</td>
-        <td class="c-num" data-label="Resturlaub">1 Tag</td>
-        <td class="c-num" data-label="Fehlt"><span class="flag">2 Tage</span></td>
-      </tr>
-      <tr>
-        <th scope="row"><a href="monat-ansehen.html">Miriam Brandt</a></th>
-        <td class="c-num" data-label="Ist">45:22</td>
-        <td class="c-num" data-label="Soll">51:00</td>
-        <td class="c-num negative" data-label="Dezember">−5:38</td>
-        <td class="c-num negative" data-label="Stand">−2:23</td>
-        <td class="c-num" data-label="Resturlaub">2 Tage</td>
-        <td class="c-num" data-label="Fehlt"><span class="flag">1 Tag</span></td>
-      </tr>
-      <tr>
-        <th scope="row"><a href="monat-ansehen.html">Sabine Kortmann</a></th>
-        <td class="c-num" data-label="Ist">57:15</td>
-        <td class="c-num" data-label="Soll">55:00</td>
-        <td class="c-num" data-label="Dezember">+2:15</td>
-        <td class="c-num" data-label="Stand">+12:40</td>
-        <td class="c-num" data-label="Resturlaub">4 Tage</td>
-        <td class="c-num" data-label="Fehlt"><span class="muted">nichts</span></td>
-      </tr>
-      <tr>
-        <th scope="row"><a href="monat-ansehen.html">Tobias Rehm</a></th>
-        <td class="c-num" data-label="Ist">51:30</td>
-        <td class="c-num" data-label="Soll">51:00</td>
-        <td class="c-num" data-label="Dezember">+0:30</td>
-        <td class="c-num" data-label="Stand">+4:50</td>
-        <td class="c-num" data-label="Resturlaub">7 Tage</td>
-        <td class="c-num" data-label="Fehlt"><span class="muted">nichts</span></td>
-      </tr>
-    </tbody>
-  </table>
-</main>
 </body>
 </html>

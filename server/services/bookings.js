@@ -1,7 +1,7 @@
 // Every change to an entry is written together with its audit record, in one transaction.
 import { eachDay } from '../calc/dates.js';
 import { holidayName } from '../calc/holidays.js';
-import { timesOn } from '../calc/schedule.js';
+import { employmentGap, ruleTimes } from '../calc/schedule.js';
 import { transaction } from '../db.js';
 import { HttpError } from '../http/errors.js';
 import { recordChange } from '../store/audit.js';
@@ -12,14 +12,15 @@ import {
 function assertFits(db, userId, { date, start, end }, ownId) {
   const others = listEntriesOn(db, userId, date).filter((entry) => entry.id !== ownId);
   if (others.some((entry) => entry.type === 'vacation')) {
-    throw new HttpError(409, 'An diesem Tag ist Urlaub eingetragen.');
+    throw new HttpError(409, 'An diesem Tag ist Urlaub eingetragen.', 'date');
   }
   const clash = others.find(
     (entry) => entry.type === 'work' && start < entry.end && entry.start < end,
   );
   if (clash) {
     throw new HttpError(409,
-      `Die Zeit überschneidet sich mit dem Eintrag ${clash.start}–${clash.end} Uhr.`);
+      `Beginn: Die Zeit überschneidet sich mit dem Eintrag ${clash.start}–${clash.end} Uhr.`,
+      'start');
   }
 }
 
@@ -58,15 +59,16 @@ function skipReason(type, holiday, existing) {
 }
 
 // Books vacation or sick days for several people. Days off are passed over silently;
-// working days that cannot be booked are listed in skipped.
+// working days that cannot be booked, also those outside the employment, are listed in skipped.
 export function bookAbsence(db, { actorId, people, type, from, to, note, state, now }) {
   return transaction(db, () => {
     let created = 0;
     const skipped = [];
     for (const person of people) {
       const byDate = Map.groupBy(listEntries(db, person.id), (entry) => entry.date);
-      for (const date of eachDay(from, to).filter((day) => timesOn(person, day))) {
-        const reason = skipReason(type, holidayName(date, state), byDate.get(date) ?? []);
+      for (const date of eachDay(from, to).filter((day) => ruleTimes(person, day))) {
+        const reason = employmentGap(person, date)
+          ?? skipReason(type, holidayName(date, state), byDate.get(date) ?? []);
         if (reason) {
           skipped.push({ userId: person.id, date, reason });
           continue;

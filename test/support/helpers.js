@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
-import { createApp } from '../server/app.js';
-import { openDatabase } from '../server/db.js';
-import { createAccount } from '../server/services/accounts.js';
-import { newUser } from '../server/validate.js';
+import { createApp } from '../../server/app.js';
+import { openDatabase } from '../../server/db.js';
+import { createAccount } from '../../server/services/accounts.js';
+import { newUser } from '../../server/validate.js';
 
 export const PASSWORD = 'test-passwort-123';
 
@@ -14,10 +14,10 @@ export const weekdays = [1, 2, 3, 4, 5].map(
 
 // A running app on an in-memory database with a clock the test controls.
 // The clock starts on Wednesday, 18 March 2026, at noon.
-export async function startApp(t, { publicDir = 'no-public-folder' } = {}) {
+export async function startApp(t, { distDir = 'no-dist-folder' } = {}) {
   const db = openDatabase(':memory:');
   let time = new Date(2026, 2, 18, 12, 0);
-  const server = createServer(createApp({ db, state: 'NW', publicDir, now: () => time }));
+  const server = createServer(createApp({ db, state: 'NI', distDir, now: () => time }));
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const { port } = server.address();

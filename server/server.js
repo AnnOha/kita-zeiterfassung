@@ -4,10 +4,10 @@ import { loadConfig } from './config.js';
 import { openDatabase } from './db.js';
 import { listUsers } from './store/users.js';
 
-const { state, port, dbPath, publicDir } = loadConfig();
+const { state, port, dbPath, distDir } = loadConfig();
 const db = openDatabase(dbPath);
 const lan = process.argv.includes('--lan');
-const server = createServer(createApp({ db, state, publicDir }));
+const server = createServer(createApp({ db, state, distDir }));
 
 server.listen(port, lan ? '0.0.0.0' : '127.0.0.1', () => {
   const actualPort = server.address().port;

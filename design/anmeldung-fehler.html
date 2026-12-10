@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Anmelden – Kita Sonnenschein</title>
+  <link rel="stylesheet" href="../web/src/styles/index.css">
+</head>
+<body>
+<main class="login">
+  <div class="login__panel">
+    <div class="login__brand">
+      <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 16a5 5 0 0 1 10 0M3.5 16h17M7 19.5h10M12 5.5v2.2M5.7 9.2l1.6 1.6M18.3 9.2l-1.6 1.6" /></svg>
+      <h1 class="login__name">Kita Sonnenschein</h1>
+      <p class="login__sub">Arbeitszeiten</p>
+    </div>
+    <form class="form">
+      <p class="form-error" role="alert"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.8" /> <path d="M12 7.6v5.2M12 16.3v.1" /></svg><span>Benutzername oder Passwort stimmt nicht.</span></p>
+      <div class="fields">
+        <div class="fields__row">
+          <label class="fields__label" for="username">Benutzername</label>
+          <div class="fields__control"><input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required value="anna"></div>
+        </div>
+        <div class="fields__row">
+          <label class="fields__label" for="password">Passwort</label>
+          <div class="fields__control"><input class="input" id="password" name="password" type="password" autocomplete="current-password" required aria-invalid="true"></div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--large btn--block">Anmelden</button>
+    </form>
+    <p class="login__hint">Passwort vergessen? Die Leitung kann ein neues setzen.</p>
+  </div>
+</main>
+</body>
+</html>

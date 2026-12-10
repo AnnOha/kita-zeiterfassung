@@ -112,7 +112,9 @@ async function resetPassword(username) {
       `Aufruf: npm run setup -- ${RESET_OPTION} <benutzername>`);
   }
   const password = await askPassword();
-  updateAccount(db, findUser(db, found.id), { password });
+  const now = new Date();
+  updateAccount(db, findUser(db, found.id), { password },
+    { actor: { id: null, displayName: 'Server-PC (npm run setup)' }, today: localDate(now), now });
   console.log('\nPasswort geändert. Offene Anmeldungen dieses Kontos sind beendet.');
 }
 

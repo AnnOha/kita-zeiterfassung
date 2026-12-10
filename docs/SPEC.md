@@ -47,22 +47,34 @@ Die letzte aktive Leitung kann weder deaktiviert noch herabgestuft werden.
 
 - Zeiten intern als ganze Minuten, Datum als `YYYY-MM-DD`, Uhrzeit als `HH:MM`.
 - `users`: id, username (eindeutig, ohne Groß/Klein), display_name, role, password_hash, active,
-  vacation_days (Anspruch pro Jahr), start_date, opening_balance_min.
+  vacation_days (Anspruch pro Jahr), start_date (erster Tag überhaupt), opening_balance_min,
+  end_date (letzter Arbeitstag, `null` = offen).
+- `inactive_periods`: user_id, first_day, last_day. Lücke zwischen zwei Beschäftigungszeiten
+  (Ausscheiden und Wiedereinstieg); an diesen Tagen ist das Soll 0.
 - `schedules`: feste Zeiten je Person und Wochentag (1 = Montag), mit `valid_from`. Eine neue Regelung
   ändert vergangene Monate nicht. Pro Datum gilt die jüngste Regelung mit `valid_from <= Datum`.
 - `entries`: id, user_id, date, type (`work` | `vacation` | `sick`), start, end, break_min, note, deleted_at.
-- `audit_log`: Zeitpunkt, handelnde Person, betroffene Person, Datum, Aktion
-  (`create` | `update` | `delete`), Zustand vorher und nachher (JSON). Jede Änderung an `entries`
-  schreibt in derselben Transaktion einen Eintrag. Nichts wird endgültig gelöscht
-  (Aufbewahrung mindestens 2 Jahre).
-- `sessions`: nur der Hash des Tokens wird gespeichert.
+- `audit_log`: Zeitpunkt, handelnde Person (id und Name zum Zeitpunkt der Änderung), betroffene
+  Person, Datum, Aktion (`create` | `update` | `delete`), Zustand vorher und nachher (JSON). Jede
+  Änderung an `entries` schreibt in derselben Transaktion einen Eintrag. Nichts wird endgültig
+  gelöscht (Aufbewahrung mindestens 2 Jahre).
+- `account_log`: Zeitpunkt, handelnde Person (id und Name zum Zeitpunkt), betroffene Person,
+  kind (`schedule` | `account`), field, vorher und nachher (JSON). Jede Änderung an Arbeitszeiten
+  (anlegen, ersetzen, löschen) und an Kontofeldern schreibt in derselben Transaktion einen Eintrag
+  je Feld. Ein neues Passwort wird nur als Ereignis vermerkt (vorher und nachher `null`).
+  Der erste Arbeitszeitplan beim Anlegen eines Kontos ist Teil des Anlegens und wird nicht vermerkt.
+- `sessions`: nur der Hash des Tokens wird gespeichert. `ended_sessions`: Hash und Grund
+  (`expired` | `deactivated` | `password-changed`) beendeter Sitzungen, 24 Stunden lang, damit
+  ein 401 den Grund nennen kann.
 
 ## 5. Rechenregeln
 
 Entscheidungen aus dem Arbeitsplan:
 
 1. **Tagessoll** = feste Zeit des Wochentags abzüglich Pausenregel. Vor `start_date` ist das Soll 0.
-2. **Pausenregel**: 30 Minuten erst bei *mehr als* 6 Stunden. 08:00–14:00 ergibt 6:00 ohne Abzug,
+2. **Pausenregel**: 30 Minuten erst bei *mehr als* 6 Stunden, 45 Minuten bei *mehr als* 9 Stunden
+   (ArbZG §4, Entscheidung des Teams vom 10.12.2026). Die 45 Minuten gelten insgesamt: 30 davon müssen
+   wie unten in einem langen Block liegen, der Rest darf auch eine Lücke zwischen Blöcken sein. 08:00–14:00 ergibt 6:00 ohne Abzug,
    08:00–14:15 ergibt 5:45.
 3. Mehrere Arbeitsblöcke pro Tag sind erlaubt (z. B. Dienstbesprechung am Abend). Blöcke dürfen sich
    nicht überschneiden. Keine automatische Buchung der Dienstbesprechung.
@@ -71,9 +83,9 @@ Entscheidungen aus dem Arbeitsplan:
    - Ist ein einzelner Block (abzüglich seiner Pause) länger als 6 Stunden, muss die Pause in diesem
      Block liegen: `autoBreak` = für jeden solchen Block max(0, 30 − Pause des Blocks). Die Lücke vor
      einem Abendtermin ersetzt sie nicht.
-   - Sonst, wenn `present > 360`: `autoBreak` = max(0, 30 − eingetragene Pausen − `gaps`), wobei
-     `gaps` die Summe der Lücken zwischen Blöcken ab 15 Minuten ist.
-   - Sonst `autoBreak` = 0.
+   - `autoBreak` = max(Summe aus dem vorigen Punkt, Pflichtpause(`present`) − eingetragene Pausen −
+     `gaps`), wobei die Pflichtpause 45 Minuten über 540, 30 über 360 und sonst 0 ist und `gaps` die
+     Summe der Lücken zwischen Blöcken ab 15 Minuten.
    - `worked` = present − autoBreak
 4. **Angerechnete Zeit**: Feiertag = Soll + gearbeitet; Urlaub = Soll; Krank = max(Soll, gearbeitet);
    sonst gearbeitet.
@@ -81,8 +93,7 @@ Entscheidungen aus dem Arbeitsplan:
    Urlaub und Krank am selben Tag nicht: erst den vorhandenen Eintrag löschen.
 6. **Zählt der Tag?** Nur ab `start_date` und wenn er vor heute liegt, oder heute ist und schon ein
    Eintrag existiert. Saldo des Tages = angerechnet − Soll.
-   Wird ein Konto deaktiviert, ist das Soll nach diesem Tag 0 (keine Minusstunden nach dem Ausscheiden).
-   Beim erneuten Aktivieren entfällt dieses Enddatum.
+   Nach `end_date` und in `inactive_periods` ist das Soll 0 (keine Minusstunden nach dem Ausscheiden).
 7. **Angebrochene Wochen**: Das Monatssoll ist die Summe der Tagessolls der Tage, die im Monat liegen.
 8. **Übertrag**: Anfangsstand der Person plus alle gezählten Tagessalden von `start_date` bis zum
    Monatsanfang. Wird berechnet, nicht gespeichert.
@@ -101,7 +112,10 @@ kleiner als die Blockdauer; Notiz höchstens 200 Zeichen; Zeiträume höchstens 
 
 JSON. Fehler: `{ "error": "Text für die Nutzerin", "field": "end" }` mit 400, 401, 403, 404, 409 oder
 429. `field` (optional) nennt das Feld der Anfrage, auf das sich der Fehler bezieht, genau wie es im
-Anfrage-JSON heißt; die Oberfläche markiert damit das Eingabefeld.
+Anfrage-JSON heißt; die Oberfläche markiert damit das Eingabefeld. Fehler in einem Wochentag der
+Arbeitszeiten haben `field: "days"` und zusätzlich `weekday` (1..7). Jede 401-Antwort hat `code`:
+`"expired"` | `"deactivated"` | `"password-changed"` | `"unauthenticated"`. Meldungen verwenden die
+Beschriftungen der Oberfläche („Gilt ab“, „Beginn“, „Stundenstand“).
 
 | Methode und Pfad | Wer | Inhalt |
 |---|---|---|
@@ -111,9 +125,10 @@ Anfrage-JSON heißt; die Oberfläche markiert damit das Eingabefeld.
 | `POST /api/password` `{currentPassword,newPassword}` | angemeldet | 204; neues Passwort mind. 10 Zeichen |
 | `GET /api/users` | leitung, traeger | `{users:[User]}` |
 | `POST /api/users` `{username,displayName,role,password,vacationDays,startDate,openingBalanceMin,days}` | leitung | `{user}` |
-| `PATCH /api/users/:id` (Teilmenge, auch `active`, `password`) | leitung | `{user}` |
-| `GET /api/users/:id/schedule` | selbst, leitung, traeger | `{validFrom,days:[ScheduleDay],upcoming:{validFrom,days}\|null}`: heute gültige Regelung und die nächste künftige |
-| `PUT /api/users/:id/schedule` `{validFrom,days}` | leitung | `{validFrom,days}` |
+| `PATCH /api/users/:id` (Teilmenge von `username,displayName,role,password,currentPassword,vacationDays,startDate,endDate,openingBalanceMin,active`) | leitung | `{user}`; siehe unten |
+| `GET /api/users/:id/schedule` | selbst, leitung, traeger | `{validFrom,days:[ScheduleDay],upcoming:{validFrom,days}\|null,rules:[{validFrom,days}]}`: heute gültige Regelung, die nächste künftige und alle, älteste zuerst |
+| `PUT /api/users/:id/schedule` `{validFrom,days,replace?}` | leitung | `{validFrom,days}`; siehe unten |
+| `DELETE /api/users/:id/schedule/:validFrom` | leitung | 204; nur künftige Regelungen, nicht die erste |
 | `GET /api/users/:id/month/:month` (`YYYY-MM`) | selbst, leitung, traeger | `Month` |
 | `POST /api/users/:id/entries` `{date,start,end,breakMin,note}` | selbst, leitung | `{entry}` (Typ `work`) |
 | `POST /api/users/:id/absences` `{type,from,to,note}` | selbst, leitung | `{created:n,skipped:[{date,reason}]}`; nur Tage mit Soll, keine Feiertage |
@@ -124,7 +139,8 @@ Anfrage-JSON heißt; die Oberfläche markiert damit das Eingabefeld.
 | `POST /api/closures` `{from,to,note}` | leitung | `{created:n,skipped:[{userId,date,reason}]}` |
 
 ```
-User        { id, username, displayName, role, active, vacationDays, startDate, openingBalanceMin }
+User        { id, username, displayName, role, active, vacationDays, startDate, openingBalanceMin,
+              endDate: "YYYY-MM-DD"|null }
 ScheduleDay { weekday: 1..7, start: "08:00"|null, end: "16:30"|null }
 Entry       { id, date, type, start, end, breakMin, note }        // bei Abwesenheit start/end null
 Month       {
@@ -137,10 +153,19 @@ Month       {
   carryInMin, carryOutMin,
   vacation: { entitlement, taken, planned, remaining }
 }
-Change      { at (ISO), actorName, action, date, before: Entry|null, after: Entry|null }
-OverviewRow { userId, displayName, targetMin, creditedMin, balanceMin, carryOutMin,
+Change      { kind: "entry", at (ISO), actorName, action, date, before: Entry|null, after: Entry|null }
+          | { kind: "schedule", at, actorName, action: "create"|"update"|"delete", date: validFrom,
+              field: "days", before: {validFrom,days}|null, after: {validFrom,days}|null }
+          | { kind: "account", at, actorName, action: "update", date: null, field, before, after }
+              // field: username, displayName, role, active, vacationDays, startDate, endDate,
+              // openingBalanceMin, inactivePeriod ({from,to}), password (before/after null)
+OverviewRow { userId, displayName, active, targetMin, creditedMin, balanceMin, carryOutMin,
               vacationRemaining, missingDays }
 ```
+
+`actorName` ist der Name zum Zeitpunkt der Änderung. Die Historie eines Monats enthält Einträge, deren
+Datum (vorher oder nachher) im Monat liegt, und Arbeitszeit- und Kontoänderungen, deren `at` (Ortszeit)
+im Monat liegt.
 
 `status` wird in dieser Reihenfolge bestimmt: before-start, holiday, vacation, sick, worked, free
 (Soll 0), missing (vor heute), open.
@@ -149,6 +174,28 @@ OverviewRow { userId, displayName, targetMin, creditedMin, balanceMin, carryOutM
 ganzen Monat. `vacation.remaining` = Anspruch − verbraucht − geplant. Träger-Konten brauchen keine
 Arbeitszeiten und kein Startdatum. Fehlermeldungen sind unpersönlich formuliert (weder „du“ noch „Sie“).
 
+Regeln für Änderungen:
+
+- **Arbeitszeiten** (`PUT .../schedule`): `validFrom` nicht vor dem Ersten des laufenden Monats
+  (400, `validFrom`). Gibt es zu `validFrom` schon eine Regelung: 409 (`validFrom`), außer mit
+  `replace: true`.
+- **Arbeitseinträge**: nicht nach heute, nicht vor `startDate`, nicht nach `endDate` und nicht in
+  einer inaktiven Zeit (400, `date`). Überschneidung: 409, `start`. Ein `PUT` mit unveränderten
+  Werten ändert nichts und schreibt keine Historie (200 mit dem Eintrag). Abwesenheiten in der
+  Zukunft sind erlaubt; Tage außerhalb der Beschäftigung stehen in `skipped` mit `reason`
+  „vor Beginn“ oder „nach Ende“.
+- **PATCH /api/users/:id**: unbekannte Felder 400 (`field` = das Feld).
+  - `endDate`: `YYYY-MM-DD` oder `null`, nicht vor `startDate`. Deaktivieren ohne `endDate` setzt
+    heute (ein früheres vorhandenes Enddatum bleibt). Reaktivieren lässt `endDate` stehen, außer es
+    wird ausdrücklich `endDate: null` gesendet (dann zählen die Tage dazwischen normal).
+  - Neue Beschäftigungszeit: `startDate` nach dem vorhandenen `endDate` (nur zusammen mit einem
+    aktiven Konto, sonst 409 `startDate`) legt die Tage dazwischen als inaktive Zeit (Soll 0) an und
+    entfernt `endDate` (oder setzt das mitgesendete). `User.startDate` bleibt der erste Tag.
+  - Sonst darf `startDate` nicht hinter den ersten Eintrag rücken (409, `startDate`).
+  - `role: "traeger"` nur ohne Einträge (409, `role`).
+  - `password` für das eigene Konto nur mit richtigem `currentPassword` (400, `currentPassword`).
+- **Übersicht**: alle Nicht-Träger-Konten mit Soll > 0 oder Einträgen im Monat, auch deaktivierte
+  (`active: false`).
 Vergessenes Passwort der Leitung: `npm run setup -- --reset-password <benutzername>` am Server-PC.
 
 ## 8. Sicherheit

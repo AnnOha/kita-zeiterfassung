@@ -52,6 +52,16 @@ test('a block of more than six hours needs the break inside it', () => {
   assert.equal(autoBreak(block('06:00', '12:15'), block('13:00', '19:15')), 60);
 });
 
+test('blocks less than 15 minutes apart count as one block', () => {
+  const meeting = block('19:00', '20:00');
+  assert.equal(autoBreak(block('08:00', '12:00'), block('12:00', '16:30'), meeting), 30);
+  assert.deepEqual(workTime([block('08:00', '12:00'), block('12:10', '14:30'), meeting]),
+    { grossMin: 440, autoBreakMin: 30, workedMin: 410 });
+  assert.equal(autoBreak(block('08:00', '12:00', 15), block('12:10', '16:30', 15), meeting), 0);
+  assert.equal(autoBreak(block('08:00', '12:00'), block('12:15', '16:30'), meeting), 0);
+  assert.equal(autoBreak(block('08:00', '11:00'), block('11:10', '14:00'), meeting), 0);
+});
+
 test('without such a block the gaps of the day count', () => {
   assert.deepEqual(workTime([block('08:00', '14:00'), block('19:00', '20:00')]),
     { grossMin: 420, autoBreakMin: 0, workedMin: 420 });

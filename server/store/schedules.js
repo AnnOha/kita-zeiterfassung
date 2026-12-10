@@ -27,3 +27,7 @@ export function pullFirstRuleBack(db, userId, date) {
       .run(date, userId, first);
   }
 }
+
+export function deleteRule(db, userId, validFrom) {
+  db.prepare('DELETE FROM schedules WHERE user_id = ? AND valid_from = ?').run(userId, validFrom);
+}

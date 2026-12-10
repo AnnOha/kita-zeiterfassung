@@ -49,3 +49,10 @@ export function updateEntry(db, id, { date, start, end, breakMin, note }) {
 export function markDeleted(db, id, at) {
   db.prepare('UPDATE entries SET deleted_at = ? WHERE id = ?').run(at.toISOString(), id);
 }
+
+// The date of the first entry that is not deleted, or null.
+export function firstEntryDate(db, userId) {
+  return db.prepare(`
+    SELECT MIN(date) AS first FROM entries WHERE user_id = ? AND deleted_at IS NULL
+  `).get(userId).first;
+}

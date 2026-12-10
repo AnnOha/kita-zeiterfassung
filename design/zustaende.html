@@ -2,392 +2,236 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zustände und Dialoge – Kita Sonnenschein</title>
-  <link rel="stylesheet" href="../public/css/app.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Zustände – Kita Sonnenschein</title>
+  <link rel="stylesheet" href="../web/src/styles/index.css">
 </head>
 <body>
-<main class="sheet">
-  <h1>Zustände und Dialoge</h1>
-
-  <section class="section">
-    <h2>Tageszeilen</h2>
-    <p class="hint">Von oben: vor Beginn, gearbeitet, krank mit Arbeitszeit, Urlaub, frei, mit automatischer Pause, fehlt, heute mit Eintrag, offen, Feiertag mit Arbeit.</p>
-    <table class="days">
-      <caption class="visually-hidden">Beispiele für alle Zustände</caption>
-      <thead>
-        <tr>
-          <th scope="col" class="c-date">Tag</th>
-          <th scope="col" class="c-plan">Geplant</th>
-          <th scope="col" class="c-entry">Eingetragen</th>
-          <th scope="col" class="c-num c-break">Pause</th>
-          <th scope="col" class="c-num c-actual">Ist</th>
-          <th scope="col" class="c-num c-target">Soll</th>
-          <th scope="col" class="c-num c-balance">+/−</th>
-          <th scope="col" class="c-add"><span class="visually-hidden">Weitere Zeit</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="day day--before-start" id="d-2026-12-01">
-          <th scope="row" class="c-date"><span class="day__wd">Di</span> <span class="day__num">01.</span></th>
-          <td class="c-plan"></td>
-          <td class="c-entry"><span class="muted">vor Beginn</span></td>
-          <td class="c-num c-break" data-label="Pause"></td>
-          <td class="c-num c-actual" data-label="Ist"></td>
-          <td class="c-num c-target" data-label="Soll"></td>
-          <td class="c-num c-balance"></td>
-          <td class="c-add"></td>
-        </tr>
-        <tr class="day day--worked" id="d-2026-12-02">
-          <th scope="row" class="c-date"><span class="day__wd">Mi</span> <span class="day__num">02.</span></th>
-          <td class="c-plan">08:00–16:00</td>
-          <td class="c-entry">
-            <ul class="blocks">
-              <li class="block">
-                <span class="block__time">08:00–16:00</span>
-                <button type="button" class="link-btn" aria-label="08:00–16:00 am 02.12. ändern">Ändern</button>
-              </li>
-            </ul>
-          </td>
-          <td class="c-num c-break" data-label="Pause">0:30 <span class="auto">autom.</span></td>
-          <td class="c-num c-actual" data-label="Ist">7:30</td>
-          <td class="c-num c-target" data-label="Soll">7:30</td>
-          <td class="c-num c-balance zero">0:00</td>
-          <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 02.12. eintragen">+ Zeit</button></td>
-        </tr>
-        <tr class="day day--sick" id="d-2026-12-03">
-          <th scope="row" class="c-date"><span class="day__wd">Do</span> <span class="day__num">03.</span></th>
-          <td class="c-plan">08:00–16:00</td>
-          <td class="c-entry">
-            <ul class="blocks">
-              <li class="block">
-                <span class="stamp">Krank</span>
-                <button type="button" class="link-btn" aria-label="Krank am 03.12. löschen">Löschen</button>
-              </li>
-              <li class="block">
-                <span class="block__time">08:00–10:30</span>
-                <button type="button" class="link-btn" aria-label="08:00–10:30 am 03.12. ändern">Ändern</button>
-              </li>
-            </ul>
-          </td>
-          <td class="c-num c-break" data-label="Pause"></td>
-          <td class="c-num c-actual" data-label="Ist">7:30</td>
-          <td class="c-num c-target" data-label="Soll">7:30</td>
-          <td class="c-num c-balance zero">0:00</td>
-          <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 03.12. eintragen">+ Zeit</button></td>
-        </tr>
-        <tr class="day day--vacation" id="d-2026-12-04">
-          <th scope="row" class="c-date"><span class="day__wd">Fr</span> <span class="day__num">04.</span></th>
-          <td class="c-plan">08:00–14:00</td>
-          <td class="c-entry">
-            <ul class="blocks">
-              <li class="block">
-                <span class="stamp">Urlaub</span>
-                <button type="button" class="link-btn" aria-label="Urlaub am 04.12. löschen">Löschen</button>
-                <span class="block__note">Brückentag</span>
-              </li>
-            </ul>
-          </td>
-          <td class="c-num c-break" data-label="Pause"></td>
-          <td class="c-num c-actual" data-label="Ist">6:00</td>
-          <td class="c-num c-target" data-label="Soll">6:00</td>
-          <td class="c-num c-balance zero">0:00</td>
-          <td class="c-add"></td>
-        </tr>
-        <tr class="day day--free is-weekend" id="d-2026-12-06">
-          <th scope="row" class="c-date"><span class="day__wd">So</span> <span class="day__num">06.</span></th>
-          <td class="c-plan"></td>
-          <td class="c-entry"><span class="muted">frei</span></td>
-          <td class="c-num c-break" data-label="Pause"></td>
-          <td class="c-num c-actual" data-label="Ist"></td>
-          <td class="c-num c-target" data-label="Soll"></td>
-          <td class="c-num c-balance"></td>
-          <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 06.12. eintragen">+ Zeit</button></td>
-        </tr>
-        <tr class="day day--worked is-week-start" id="d-2026-12-07">
-          <th scope="row" class="c-date"><span class="day__wd">Mo</span> <span class="day__num">07.</span></th>
-          <td class="c-plan">08:00–16:00</td>
-          <td class="c-entry">
-            <ul class="blocks">
-              <li class="block">
-                <span class="block__time">08:00–14:15</span>
-                <button type="button" class="link-btn" aria-label="08:00–14:15 am 07.12. ändern">Ändern</button>
-              </li>
-            </ul>
-          </td>
-          <td class="c-num c-break" data-label="Pause">0:30 <span class="auto">autom.</span></td>
-          <td class="c-num c-actual" data-label="Ist">5:45</td>
-          <td class="c-num c-target" data-label="Soll">7:30</td>
-          <td class="c-num c-balance negative">−1:45</td>
-          <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 07.12. eintragen">+ Zeit</button></td>
-        </tr>
-        <tr class="day day--missing" id="d-2026-12-08">
-          <th scope="row" class="c-date"><span class="day__wd">Di</span> <span class="day__num">08.</span></th>
-          <td class="c-plan">08:00–16:00</td>
-          <td class="c-entry">
-            <div class="quick">
-              <span class="day__missing">fehlt</span>
-              <button type="button" class="btn btn--small" aria-label="Wie geplant am 08.12. eintragen">Wie geplant</button>
-              <button type="button" class="link-btn" aria-label="Andere Zeit am 08.12. eintragen">Andere Zeit</button>
-            </div>
-          </td>
-          <td class="c-num c-break" data-label="Pause"></td>
-          <td class="c-num c-actual" data-label="Ist">0:00</td>
-          <td class="c-num c-target" data-label="Soll">7:30</td>
-          <td class="c-num c-balance negative">−7:30</td>
-          <td class="c-add"></td>
-        </tr>
-        <tr class="day day--worked is-today" id="d-2026-12-10">
-          <th scope="row" class="c-date"><span class="day__wd">Do</span> <span class="day__num">10.</span> <span class="day__tag">heute</span></th>
-          <td class="c-plan">08:00–16:00</td>
-          <td class="c-entry">
-            <ul class="blocks">
-              <li class="block">
-                <span class="block__time">07:55–16:10</span>
-                <button type="button" class="link-btn" aria-label="07:55–16:10 am 10.12. ändern">Ändern</button>
-                <span class="block__note">Laternen abgebaut</span>
-              </li>
-            </ul>
-          </td>
-          <td class="c-num c-break" data-label="Pause">0:45</td>
-          <td class="c-num c-actual" data-label="Ist">7:30</td>
-          <td class="c-num c-target" data-label="Soll">7:30</td>
-          <td class="c-num c-balance zero">0:00</td>
-          <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 10.12. eintragen">+ Zeit</button></td>
-        </tr>
-        <tr class="day day--open" id="d-2026-12-11">
-          <th scope="row" class="c-date"><span class="day__wd">Fr</span> <span class="day__num">11.</span></th>
-          <td class="c-plan">08:00–14:00</td>
-          <td class="c-entry"></td>
-          <td class="c-num c-break" data-label="Pause"></td>
-          <td class="c-num c-actual" data-label="Ist"></td>
-          <td class="c-num c-target" data-label="Soll">6:00</td>
-          <td class="c-num c-balance"></td>
-          <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 11.12. eintragen">+ Zeit</button></td>
-        </tr>
-        <tr class="day day--holiday" id="d-2026-12-25">
-          <th scope="row" class="c-date"><span class="day__wd">Fr</span> <span class="day__num">25.</span></th>
-          <td class="c-plan">08:00–14:00</td>
-          <td class="c-entry">
-            <ul class="blocks">
-              <li class="block">
-                <span class="stamp">Feiertag</span>
-                <span>1. Weihnachtstag</span>
-              </li>
-              <li class="block">
-                <span class="block__time">09:00–12:00</span>
-                <button type="button" class="link-btn" aria-label="09:00–12:00 am 25.12. ändern">Ändern</button>
-                <span class="block__note">Notgruppe</span>
-              </li>
-            </ul>
-          </td>
-          <td class="c-num c-break" data-label="Pause"></td>
-          <td class="c-num c-actual" data-label="Ist">9:00</td>
-          <td class="c-num c-target" data-label="Soll">6:00</td>
-          <td class="c-num c-balance">+3:00</td>
-          <td class="c-add"><button type="button" class="link-btn" aria-label="Weitere Zeit am 25.12. eintragen">+ Zeit</button></td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="legend">autom. = Pause automatisch abgezogen, weil mehr als 6 Stunden.</p>
-  </section>
-
-  <section class="section">
-    <h2>Heute-Streifen, wenn schon eingetragen ist</h2>
-    <section class="today" aria-label="Heute">
-      <p class="today__text"><span class="today__date">Heute, Donnerstag, 10. Dezember</span> Eingetragen: 07:55–16:10</p>
-      <div class="today__actions"><button type="button" class="btn">Ändern</button></div>
-    </section>
-  </section>
-
-  <section class="section">
-    <h2>Hinweise</h2>
-    <div class="statusbar statusbar--static" role="status">
-      <p>Di 08.12. eingetragen: 08:00–16:00</p>
-      <button type="button" class="link-btn">Rückgängig</button>
+<div class="app">
+  <nav class="nav" aria-label="Bereiche">
+    <div class="nav__brand">
+      <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 16a5 5 0 0 1 10 0M3.5 16h17M7 19.5h10M12 5.5v2.2M5.7 9.2l1.6 1.6M18.3 9.2l-1.6 1.6" /></svg>
+      <div class="nav__brand-text"><span class="nav__brand-name">Kita Sonnenschein</span><span class="nav__brand-sub">Arbeitszeiten</span></div>
     </div>
-    <p class="notice notice--ok" role="status">Gespeichert.</p>
-    <p class="notice notice--info">Aus Sicherheitsgründen abgemeldet, weil 30 Minuten nichts passiert ist.</p>
-    <p class="notice notice--error" role="alert">Keine Verbindung zum Kita-PC. Ist das Handy im Kita-WLAN?</p>
-    <p class="notice notice--missing"><a href="#">Mo 07.12.</a>, <a href="#">Di 08.12.</a> fehlen noch. Diese Tage zählen als Minus, bis sie eingetragen sind.</p>
-    <p class="form-error" role="alert">Benutzername oder Passwort stimmt nicht.</p>
-    <p class="form-error" role="alert">Zu viele Versuche. Bitte 60 Sekunden warten.</p>
-  </section>
-
-  <section class="section">
-    <h2>Leere Zustände</h2>
-    <p class="empty">Im Januar 2027 wurde noch nichts geändert.</p>
-    <p class="empty">Miriam Brandt hat am 01.02.2022 angefangen. Davor gibt es keine Zeiten.</p>
-    <div class="empty">
-      <p>Noch keine Personen angelegt.</p>
-      <button type="button" class="btn btn--primary">Person anlegen</button>
+    <ul class="nav__list">
+        <li><a class="nav__item" href="mein-monat.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="icon-fill" x="3.5" y="5" width="17" height="15.5" rx="3.2" /> <path d="M3.5 10h17M8 3.5v3M16 3.5v3" /></svg><span>Mein Monat</span></a></li>
+        <li class="nav__tab-only"><a class="nav__item" href="konto.html"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle class="icon-fill" cx="12" cy="12" r="8.8" /> <circle cx="12" cy="10" r="2.9" /> <path d="M6.3 18.2c1.2-2.1 3.3-3.2 5.7-3.2s4.5 1.1 5.7 3.2" /></svg><span>Konto</span></a></li>
+    </ul>
+    <div class="nav__user">
+      <a class="nav__account" href="konto.html">
+        <span class="avatar">AL</span>
+        <span class="nav__account-text"><span class="nav__account-name">Anna Lindner</span><span class="nav__account-role">Mitarbeiter/in</span></span>
+      </a>
+      <button type="button" class="nav__logout"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14M10 12h10M16.5 8.5 20 12l-3.5 3.5" /></svg> Abmelden</button>
     </div>
-  </section>
-
-  <section class="section">
-    <h2>Dialoge</h2>
-    <dialog class="dialog" open aria-labelledby="new-t">
-      <form method="dialog">
-        <div class="dialog__head">
-          <h2 id="new-t">Zeit eintragen</h2>
-          <p class="dialog__date">Dienstag, 8. Dezember 2026</p>
+  </nav>
+  <main class="main">
+    <div class="page page--medium">
+      <header class="page-header"><div class="page-header__row"><h1 class="title">Zustände</h1></div>
+        <p class="page-header__note">Tageszeilen, Heute-Karte, Hinweise und leere Zustände auf einer Seite.</p></header>
+      <div class="stack">
+        <section class="section"><h2 class="section__title">Tageszeilen: gearbeitet, Mehrfachblock, krank mit Arbeit, Urlaub, frei, fehlt, heute, offen, Feiertag</h2>
+          <ol class="group">
+          <li class="day day--worked" id="d-2026-12-01" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Di</span><span class="day__num">1</span></p>
+          <div class="day__main"><button type="button" class="entry" aria-label="Di 1.12., 07:58 bis 16:05, ändern"><span class="entry__time">07:58–16:05</span></button><p class="day__meta">7:37&nbsp;Std. · Pause 0:30 auto</p></div>
+          <p class="day__fig day__fig--break"><span class="auto">auto</span> 0:30</p>
+          <p class="day__fig day__fig--ist">7:37</p>
+          <p class="day__fig day__fig--soll">7:30</p>
+          <p class="day__fig day__fig--saldo">+0:07</p>
+          <div class="day__action"><button type="button" class="icon-btn day__add" aria-label="Weitere Zeit am 1.12. eintragen"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13" /></svg></button></div>
+        </li>
+          <li class="day day--worked" id="d-2026-12-02" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Mi</span><span class="day__num">2</span></p>
+          <div class="day__main"><button type="button" class="entry" aria-label="Mi 2.12., 08:00 bis 16:00, ändern"><span class="entry__time">08:00–16:00</span></button><button type="button" class="entry" aria-label="Mi 2.12., 18:00 bis 19:30, ändern"><span class="entry__time">18:00–19:30</span><span class="entry__note">Elternabend</span></button><p class="day__meta">9:00&nbsp;Std. · Pause 0:30 auto</p></div>
+          <p class="day__fig day__fig--break"><span class="auto">auto</span> 0:30</p>
+          <p class="day__fig day__fig--ist">9:00</p>
+          <p class="day__fig day__fig--soll">7:30</p>
+          <p class="day__fig day__fig--saldo">+1:30</p>
+          <div class="day__action"><button type="button" class="icon-btn day__add" aria-label="Weitere Zeit am 2.12. eintragen"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13" /></svg></button></div>
+        </li>
+          <li class="day day--sick" id="d-2026-12-03" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Do</span><span class="day__num">3</span></p>
+          <div class="day__main"><button type="button" class="entry" aria-label="Do 3.12., Krank, löschen"><span class="day__state day__state--sick"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13.8V5.5a2 2 0 0 1 4 0v8.3a4 4 0 1 1-4 0z" /> <path d="M12 10v6.4" /></svg>Krank</span></button><button type="button" class="entry" aria-label="Do 3.12., 08:00 bis 10:30, ändern"><span class="entry__time">08:00–10:30</span><span class="entry__note">Mit Fieber nach Hause</span></button><p class="day__meta">7:30&nbsp;Std.</p></div>
+          <p class="day__fig day__fig--break"></p>
+          <p class="day__fig day__fig--ist">7:30</p>
+          <p class="day__fig day__fig--soll">7:30</p>
+          <p class="day__fig day__fig--saldo is-zero">0:00</p>
+          <div class="day__action"><button type="button" class="icon-btn day__add" aria-label="Weitere Zeit am 3.12. eintragen"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13" /></svg></button></div>
+        </li>
+          <li class="day day--vacation" id="d-2026-12-04" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Fr</span><span class="day__num">4</span></p>
+          <div class="day__main"><button type="button" class="entry" aria-label="Fr 4.12., Urlaub, löschen"><span class="day__state day__state--vacation"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.8" /> <path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6" /></svg>Urlaub</span></button><p class="day__meta">6:00&nbsp;Std.</p></div>
+          <p class="day__fig day__fig--break"></p>
+          <p class="day__fig day__fig--ist">6:00</p>
+          <p class="day__fig day__fig--soll">6:00</p>
+          <p class="day__fig day__fig--saldo is-zero">0:00</p>
+          <div class="day__action"></div>
+        </li>
+          <li class="day day--free is-weekend" id="d-2026-12-05" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Sa</span><span class="day__num">5</span></p>
+          <div class="day__main"><p>frei</p></div>
+          <p class="day__fig day__fig--break"></p>
+          <p class="day__fig day__fig--ist"></p>
+          <p class="day__fig day__fig--soll"></p>
+          <p class="day__fig day__fig--saldo"></p>
+          <div class="day__action"><button type="button" class="icon-btn day__add" aria-label="Zeit Zeit am 5.12. eintragen"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13" /></svg></button></div>
+        </li>
+          <li class="day day--missing" id="d-2026-12-08" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Di</span><span class="day__num">8</span></p>
+          <div class="day__main"><p class="day__state day__state--missing"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.8" /> <path d="M12 7.6v5.2M12 16.3v.1" /></svg>Nicht eingetragen</p><p class="day__plan">Geplant 08:00–16:00</p><button type="button" class="btn btn--small day__quick" aria-label="Wie geplant am 8.12. eintragen">Wie geplant</button></div>
+          <p class="day__fig day__fig--break"></p>
+          <p class="day__fig day__fig--ist">0:00</p>
+          <p class="day__fig day__fig--soll">7:30</p>
+          <p class="day__fig day__fig--saldo">−7:30</p>
+          <div class="day__action"><button type="button" class="icon-btn day__add" aria-label="Andere Zeit am 8.12. eintragen"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13" /></svg></button></div>
+        </li>
+          <li class="day day--open is-today" id="d-2026-12-10" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Do</span><span class="day__num">10</span></p>
+          <div class="day__main"><p class="day__plan">Geplant 08:00–16:00</p></div>
+          <p class="day__fig day__fig--break"></p>
+          <p class="day__fig day__fig--ist"></p>
+          <p class="day__fig day__fig--soll">7:30</p>
+          <p class="day__fig day__fig--saldo"></p>
+          <div class="day__action"><button type="button" class="icon-btn day__add" aria-label="Zeit Zeit am 10.12. eintragen"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13" /></svg></button></div>
+        </li>
+          <li class="day day--open" id="d-2026-12-11" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Fr</span><span class="day__num">11</span></p>
+          <div class="day__main"><p class="day__plan">Geplant 08:00–14:00</p></div>
+          <p class="day__fig day__fig--break"></p>
+          <p class="day__fig day__fig--ist"></p>
+          <p class="day__fig day__fig--soll">6:00</p>
+          <p class="day__fig day__fig--saldo"></p>
+          <div class="day__action"><button type="button" class="icon-btn day__add" aria-label="Zeit Zeit am 11.12. eintragen"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13" /></svg></button></div>
+        </li>
+          <li class="day day--holiday" id="d-2026-12-25" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Fr</span><span class="day__num">25</span></p>
+          <div class="day__main"><p class="day__state day__state--holiday"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.8l2.5 5.2 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8z" /></svg>1. Weihnachtstag</p></div>
+          <p class="day__fig day__fig--break"></p>
+          <p class="day__fig day__fig--ist"></p>
+          <p class="day__fig day__fig--soll">6:00</p>
+          <p class="day__fig day__fig--saldo"></p>
+          <div class="day__action"><button type="button" class="icon-btn day__add" aria-label="Weitere Zeit am 25.12. eintragen"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13" /></svg></button></div>
+        </li>
+          <li class="day day--holiday" id="d-2026-12-25" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Fr</span><span class="day__num">25</span></p>
+          <div class="day__main"><p class="day__state day__state--holiday"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.8l2.5 5.2 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8z" /></svg>1. Weihnachtstag</p><button type="button" class="entry" aria-label="Fr 25.12., 09:00 bis 12:00, ändern"><span class="entry__time">09:00–12:00</span><span class="entry__note">Notgruppe</span></button></div>
+          <p class="day__fig day__fig--break"></p>
+          <p class="day__fig day__fig--ist"></p>
+          <p class="day__fig day__fig--soll">6:00</p>
+          <p class="day__fig day__fig--saldo"></p>
+          <div class="day__action"><button type="button" class="icon-btn day__add" aria-label="Weitere Zeit am 25.12. eintragen"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13" /></svg></button></div>
+        </li>
+          </ol>
+        </section>
+        <section class="section"><h2 class="section__title">Schreibgeschützt (Träger)</h2>
+          <ol class="group">
+          <li class="day day--worked" id="d-2026-12-01" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Di</span><span class="day__num">1</span></p>
+          <div class="day__main"><div class="entry"><span class="entry__time">07:58–16:05</span></div><p class="day__meta">7:37&nbsp;Std. · Pause 0:30 auto</p></div>
+          <p class="day__fig day__fig--break"><span class="auto">auto</span> 0:30</p>
+          <p class="day__fig day__fig--ist">7:37</p>
+          <p class="day__fig day__fig--soll">7:30</p>
+          <p class="day__fig day__fig--saldo">+0:07</p>
+          <div class="day__action"></div>
+        </li>
+          <li class="day day--worked" id="d-2026-12-02" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Mi</span><span class="day__num">2</span></p>
+          <div class="day__main"><div class="entry"><span class="entry__time">08:00–16:00</span></div><div class="entry"><span class="entry__time">18:00–19:30</span><span class="entry__note">Elternabend</span></div><p class="day__meta">9:00&nbsp;Std. · Pause 0:30 auto</p></div>
+          <p class="day__fig day__fig--break"><span class="auto">auto</span> 0:30</p>
+          <p class="day__fig day__fig--ist">9:00</p>
+          <p class="day__fig day__fig--soll">7:30</p>
+          <p class="day__fig day__fig--saldo">+1:30</p>
+          <div class="day__action"></div>
+        </li>
+          <li class="day day--sick" id="d-2026-12-03" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Do</span><span class="day__num">3</span></p>
+          <div class="day__main"><div class="entry"><span class="day__state day__state--sick"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13.8V5.5a2 2 0 0 1 4 0v8.3a4 4 0 1 1-4 0z" /> <path d="M12 10v6.4" /></svg>Krank</span></div><div class="entry"><span class="entry__time">08:00–10:30</span><span class="entry__note">Mit Fieber nach Hause</span></div><p class="day__meta">7:30&nbsp;Std.</p></div>
+          <p class="day__fig day__fig--break"></p>
+          <p class="day__fig day__fig--ist">7:30</p>
+          <p class="day__fig day__fig--soll">7:30</p>
+          <p class="day__fig day__fig--saldo is-zero">0:00</p>
+          <div class="day__action"></div>
+        </li>
+          <li class="day day--vacation" id="d-2026-12-04" tabindex="-1">
+          <p class="day__date"><span class="day__wd">Fr</span><span class="day__num">4</span></p>
+          <div class="day__main"><div class="entry"><span class="day__state day__state--vacation"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.8" /> <path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6" /></svg>Urlaub</span></div><p class="day__meta">6:00&nbsp;Std.</p></div>
+          <p class="day__fig day__fig--break"></p>
+          <p class="day__fig day__fig--ist">6:00</p>
+          <p class="day__fig day__fig--soll">6:00</p>
+          <p class="day__fig day__fig--saldo is-zero">0:00</p>
+          <div class="day__action"></div>
+        </li>
+          </ol>
+        </section>
+        <section class="section"><h2 class="section__title">Heute-Karte</h2>
+          <section class="today" aria-labelledby="today-h">
+        <div>
+          <h2 class="today__eyebrow" id="today-h">Heute, Donnerstag, 10. Dezember</h2>
+          <p class="today__time">08:00<span class="today__dash">–</span>16:00</p>
+          <p class="today__sub">Geplant · 7:30&nbsp;Std.</p>
         </div>
-        <div class="dialog__body">
-          <p class="form-error" role="alert" hidden></p>
-          <div class="field-row">
-            <div class="field">
-              <label for="new-start">Von</label>
-              <input id="new-start" type="time" value="08:00" required>
-            </div>
-            <div class="field">
-              <label for="new-end">Bis</label>
-              <input id="new-end" type="time" value="16:00" required>
-            </div>
-          </div>
-          <div class="field field--short">
-            <label for="new-break">Pause in Minuten</label>
-            <input id="new-break" type="number" min="0" step="1" inputmode="numeric" value="0" aria-describedby="new-break-hint">
-            <p class="hint" id="new-break-hint">Bei mehr als 6 Stunden werden 30 Minuten von selbst abgezogen.</p>
-          </div>
-          <div class="field">
-            <label for="new-note">Notiz (freiwillig)</label>
-            <input id="new-note" maxlength="200" value="">
-          </div>
+        <div class="today__actions">
+          <button type="button" class="btn btn--primary btn--large"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> Wie geplant eintragen</button>
+          <button type="button" class="btn btn--large">Andere Zeit</button>
         </div>
-        <div class="dialog__actions">
-          <button type="submit" class="btn btn--primary">Speichern</button>
-          <button type="submit" class="btn" value="cancel" formnovalidate>Abbrechen</button>
+      </section>
+          <section class="today today--done today--just-done" aria-labelledby="today-h">
+        <div>
+          <h2 class="today__eyebrow" id="today-h">Heute, Donnerstag, 10. Dezember</h2>
+          <p class="today__time">08:00<span class="today__dash">–</span>16:00</p>
+          <p class="today__sub"><svg class="icon today__check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> Eingetragen · 7:30&nbsp;Std.</p>
         </div>
-      </form>
-    </dialog>
-
-    <dialog class="dialog" open aria-labelledby="edit-t">
-      <form method="dialog">
-        <div class="dialog__head">
-          <h2 id="edit-t">Zeit ändern</h2>
-          <p class="dialog__date">Mittwoch, 9. Dezember 2026</p>
+        <div class="today__actions">
+          <button type="button" class="btn btn--large">Ändern</button>
+          <button type="button" class="btn btn--large">Weitere Zeit</button>
         </div>
-        <div class="dialog__body">
-          <p class="form-error" role="alert">Das Ende muss nach dem Beginn liegen.</p>
-          <div class="field-row">
-            <div class="field">
-              <label for="edit-start">Von</label>
-              <input id="edit-start" type="time" value="07:30" required>
-            </div>
-            <div class="field">
-              <label for="edit-end">Bis</label>
-              <input id="edit-end" type="time" value="07:00" aria-invalid="true" required>
-            </div>
-          </div>
-          <div class="field field--short">
-            <label for="edit-break">Pause in Minuten</label>
-            <input id="edit-break" type="number" min="0" step="1" inputmode="numeric" value="0" aria-describedby="edit-break-hint">
-            <p class="hint" id="edit-break-hint">Bei mehr als 6 Stunden werden 30 Minuten von selbst abgezogen.</p>
-          </div>
-          <div class="field">
-            <label for="edit-note">Notiz (freiwillig)</label>
-            <input id="edit-note" maxlength="200" value="Frühdienst übernommen">
-          </div>
+      </section>
+        </section>
+        <section class="section"><h2 class="section__title">Hinweise</h2>
+          <div class="callout callout--attention">
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.8" /> <path d="M12 7.6v5.2M12 16.3v.1" /></svg>
+        <div class="callout__body">
+          <p class="callout__title">Ein Tag fehlt noch</p>
+          <p class="callout__text">Er zählt als Minus, bis er eingetragen ist.</p>
+          <div class="callout__links"><a class="chip" href="#d-2026-12-08">Di 8.12.</a></div>
         </div>
-        <div class="dialog__actions">
-          <button type="submit" class="btn btn--primary">Speichern</button>
-          <button type="submit" class="btn" value="cancel" formnovalidate>Abbrechen</button>
-          <button type="button" class="link-btn link-btn--danger dialog__delete">Eintrag löschen</button>
-        </div>
-      </form>
-    </dialog>
-
-    <dialog class="dialog" open aria-labelledby="del-t">
-      <form method="dialog">
-        <div class="dialog__head"><h2 id="del-t">Zeit löschen?</h2></div>
-        <div class="dialog__body">
-          <p><strong>Mittwoch, 9. Dezember, 07:30–15:45</strong></p>
-          <p>Die Änderung bleibt im Änderungsverlauf sichtbar.</p>
-        </div>
-        <div class="dialog__actions">
-          <button type="submit" class="btn btn--danger" value="ok">Löschen</button>
-          <button type="submit" class="btn" value="cancel">Abbrechen</button>
-        </div>
-      </form>
-    </dialog>
-
-    <dialog class="dialog" open aria-labelledby="abs-t">
-      <form method="dialog">
-        <div class="dialog__head"><h2 id="abs-t">Urlaub oder Krank eintragen</h2></div>
-        <div class="dialog__body">
-          <p class="form-error" role="alert" hidden></p>
-          <fieldset class="choice">
-            <legend>Was?</legend>
-            <div class="choice__options">
-              <label><input type="radio" name="type" value="vacation" checked> Urlaub</label>
-              <label><input type="radio" name="type" value="sick"> Krank</label>
-            </div>
+      </div>
+          <div class="callout callout--info"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.8" /> <path d="M12 11v5.4M12 7.7v.1" /></svg><div class="callout__body"><p class="callout__title">Abgemeldet</p><p class="callout__text">Aus Sicherheitsgründen abgemeldet, weil 30 Minuten nichts passiert ist.</p></div></div>
+          <div class="callout callout--error"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9.2a13 13 0 0 1 4.2-2.6M21 9.2a13 13 0 0 0-8-3.1M6.2 12.6a8 8 0 0 1 2.6-1.6M17.8 12.6a8 8 0 0 0-3-1.8M9.5 16a4 4 0 0 1 5 0M12 19.2v.1M4 4l16 16" /></svg><div class="callout__body"><p class="callout__title">Keine Verbindung</p><p class="callout__text">Keine Verbindung zum Kita-PC. Ist das Handy im Kita-WLAN?</p></div></div>
+          <div class="callout callout--success"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><div class="callout__body"><p class="callout__title">Passwort geändert.</p></div></div>
+        </section>
+        <section class="section"><h2 class="section__title">Meldungen am unteren Rand</h2>
+          <div class="toast"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span class="toast__text">Gespeichert.</span></div>
+          <div class="toast"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span class="toast__text">Di 8.12. eingetragen: 08:00–16:00</span><button type="button" class="toast__action">Rückgängig</button></div>
+          <div class="toast toast--error"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9.2a13 13 0 0 1 4.2-2.6M21 9.2a13 13 0 0 0-8-3.1M6.2 12.6a8 8 0 0 1 2.6-1.6M17.8 12.6a8 8 0 0 0-3-1.8M9.5 16a4 4 0 0 1 5 0M12 19.2v.1M4 4l16 16" /></svg><span class="toast__text">Keine Verbindung zum Kita-PC. Ist das Handy im Kita-WLAN?</span></div>
+        </section>
+        <section class="section"><h2 class="section__title">Leer und lädt</h2>
+          <div class="group"><div class="empty"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="icon-fill" x="3" y="5" width="18" height="14" rx="3.2" /> <circle cx="8.5" cy="10.6" r="1.9" /> <path d="M5.6 15.6c.5-1.3 1.6-1.9 2.9-1.9s2.4.6 2.9 1.9M14 10h4M14 13.5h3" /></svg><p class="empty__title">Noch keine Personen</p><p class="empty__text">Noch keine Personen angelegt.</p><button type="button" class="btn btn--primary">Person anlegen</button></div></div>
+          <div class="group"><p class="loading"><span class="spinner"></span> Wird geladen …</p></div>
+          <div class="group"><div class="empty"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="icon-fill" x="3.5" y="5" width="17" height="15.5" rx="3.2" /> <path d="M3.5 10h17M8 3.5v3M16 3.5v3" /></svg><p class="empty__title">Noch keine Zeiten</p><p class="empty__text">Tobias Rehm fängt am 01.02.2027 an. Davor gibt es keine Zeiten.</p></div></div>
+        </section>
+        <section class="section"><h2 class="section__title">Knöpfe</h2>
+          <div class="group"><div class="row row--wrap">
+            <button type="button" class="btn btn--primary">Hauptaktion</button>
+            <button type="button" class="btn">Zweitrangig</button>
+            <button type="button" class="btn btn--plain">Text</button>
+            <button type="button" class="btn btn--plain btn--danger">Löschen</button>
+            <button type="button" class="btn btn--primary" aria-busy="true">Speichert …</button>
+          </div></div>
+        </section>
+        <section class="section"><h2 class="section__title">Segmentiert</h2>
+          <fieldset class="segmented"><legend class="visually-hidden">Was?</legend>
+            <label class="segmented__option"><input type="radio" name="s" checked><span>Urlaub</span></label>
+            <label class="segmented__option"><input type="radio" name="s"><span>Krank</span></label>
           </fieldset>
-          <div class="field-row">
-            <div class="field">
-              <label for="abs-from">Von</label>
-              <input id="abs-from" type="date" value="2027-02-08" required>
-            </div>
-            <div class="field">
-              <label for="abs-to">Bis</label>
-              <input id="abs-to" type="date" value="2027-02-12" required>
-            </div>
-          </div>
-          <div class="field">
-            <label for="abs-note">Notiz (freiwillig)</label>
-            <input id="abs-note" maxlength="200">
-          </div>
-          <p class="hint">Nur Arbeitstage werden eingetragen. Wochenenden, freie Tage und Feiertage bleiben leer.</p>
-        </div>
-        <div class="dialog__actions">
-          <button type="submit" class="btn btn--primary">Eintragen</button>
-          <button type="submit" class="btn" value="cancel" formnovalidate>Abbrechen</button>
-        </div>
-      </form>
-    </dialog>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast-region" role="status" aria-live="polite"></div>
 
-    <dialog class="dialog" open aria-labelledby="res-t">
-      <form method="dialog">
-        <div class="dialog__head"><h2 id="res-t">4 Tage Urlaub eingetragen</h2></div>
-        <div class="dialog__body">
-          <p>Nicht eingetragen:</p>
-          <ul>
-            <li>Mi 10.02.: Für diesen Tag ist schon Arbeitszeit eingetragen.</li>
-          </ul>
-        </div>
-        <div class="dialog__actions">
-          <button type="submit" class="btn btn--primary" value="ok">Schließen</button>
-        </div>
-      </form>
-    </dialog>
-
-    <dialog class="dialog" open aria-labelledby="clo-t">
-      <form method="dialog">
-        <div class="dialog__head"><h2 id="clo-t">Für alle Urlaub eintragen?</h2></div>
-        <div class="dialog__body">
-          <p><strong>2. bis 20. August 2027</strong>, für 6 Personen.</p>
-          <p>Zurücknehmen geht nur einzeln, Tag für Tag.</p>
-        </div>
-        <div class="dialog__actions">
-          <button type="submit" class="btn btn--primary" value="ok">Für alle eintragen</button>
-          <button type="submit" class="btn" value="cancel">Abbrechen</button>
-        </div>
-      </form>
-    </dialog>
-
-    <dialog class="dialog" open aria-labelledby="off-t">
-      <form method="dialog">
-        <div class="dialog__head"><h2 id="off-t">Carina Vogt deaktivieren?</h2></div>
-        <div class="dialog__body">
-          <p>Anmelden geht dann nicht mehr. Alle Zeiten bleiben gespeichert. Das Konto lässt sich wieder aktivieren.</p>
-        </div>
-        <div class="dialog__actions">
-          <button type="submit" class="btn btn--danger" value="ok">Deaktivieren</button>
-          <button type="submit" class="btn" value="cancel">Abbrechen</button>
-        </div>
-      </form>
-    </dialog>
-  </section>
-</main>
 </body>
 </html>

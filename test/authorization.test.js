@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { PASSWORD, startKita, weekdays, workBody } from './helpers.js';
+import { PASSWORD, startKita, weekdays, workBody } from './support/helpers.js';
 
 const stored = (db) => ['users', 'schedules', 'entries', 'audit_log']
   .map((table) => db.prepare(`SELECT * FROM ${table}`).all());

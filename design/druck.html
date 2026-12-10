@@ -3,76 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arbeitszeitnachweis November 2026 – Kita Sonnenschein</title>
-  <link rel="stylesheet" href="../public/css/app.css">
+  <title>Arbeitszeitnachweis Dezember 2026 – Kita Sonnenschein</title>
+  <link rel="stylesheet" href="../web/src/styles/index.css">
 </head>
 <body>
 <section class="timesheet timesheet--preview" aria-label="Arbeitszeitnachweis">
   <header class="timesheet__head">
-    <div>
-      <h1>Arbeitszeitnachweis</h1>
-      <p>Kita Sonnenschein</p>
-    </div>
-    <dl class="timesheet__fields">
-      <dt>Name</dt><dd>Miriam Brandt</dd>
-      <dt>Monat</dt><dd>November 2026</dd>
-    </dl>
+    <div><h1>Arbeitszeitnachweis</h1><p class="timesheet__org">Kita Sonnenschein</p></div>
+    <dl class="timesheet__fields"><dt>Name</dt><dd>Anna Lindner</dd><dt>Monat</dt><dd>Dezember 2026</dd></dl>
   </header>
+  <p class="timesheet__open">Zwischenstand vom 10.12.2026. Der Monat ist noch nicht abgeschlossen.</p>
   <table>
-    <thead>
-      <tr><th scope="col">Tag</th><th scope="col">Arbeitszeit</th><th scope="col" class="c-num">Pause</th><th scope="col" class="c-num">Ist</th><th scope="col" class="c-num">Soll</th><th scope="col" class="c-num">+/−</th><th scope="col" class="c-note">Anmerkung</th></tr>
-    </thead>
+    <thead><tr><th scope="col">Tag</th><th scope="col">Arbeitszeit</th><th scope="col" class="c-num">Pause</th><th scope="col" class="c-num">Ist</th><th scope="col" class="c-num">Soll</th><th scope="col" class="c-num">+/−</th><th scope="col" class="c-note">Anmerkung</th></tr></thead>
     <tbody>
-      <tr class="is-off"><th scope="row">So 01.11.</th><td>Feiertag</td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note">Allerheiligen</td></tr>
-      <tr class="is-week-start"><th scope="row">Mo 02.11.</th><td>08:00–16:00</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Di 03.11.</th><td>07:55–16:05</td><td class="c-num">0:30</td><td class="c-num">7:40</td><td class="c-num">7:30</td><td class="c-num">+0:10</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Mi 04.11.</th><td>08:00–16:00, 18:00–19:30</td><td class="c-num">0:30</td><td class="c-num">9:00</td><td class="c-num">7:30</td><td class="c-num">+1:30</td><td class="c-note">Dienstbesprechung</td></tr>
-      <tr><th scope="row">Do 05.11.</th><td>08:00–16:15</td><td class="c-num">0:30</td><td class="c-num">7:45</td><td class="c-num">7:30</td><td class="c-num">+0:15</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Fr 06.11.</th><td>08:00–14:00</td><td class="c-num"></td><td class="c-num">6:00</td><td class="c-num">6:00</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr class="is-off"><th scope="row">Sa 07.11.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
-      <tr class="is-off"><th scope="row">So 08.11.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
-      <tr class="is-week-start"><th scope="row">Mo 09.11.</th><td>Krank</td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Di 10.11.</th><td>Krank</td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Mi 11.11.</th><td>08:00–16:00</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Do 12.11.</th><td>08:00–16:00</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Fr 13.11.</th><td>08:00–13:30</td><td class="c-num"></td><td class="c-num">5:30</td><td class="c-num">6:00</td><td class="c-num">−0:30</td><td class="c-note"></td></tr>
-      <tr class="is-off"><th scope="row">Sa 14.11.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
-      <tr class="is-off"><th scope="row">So 15.11.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
-      <tr class="is-week-start"><th scope="row">Mo 16.11.</th><td>08:00–16:00</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Di 17.11.</th><td>07:30–15:30</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Mi 18.11.</th><td>08:00–16:00</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Do 19.11.</th><td>08:00–16:30</td><td class="c-num">0:30</td><td class="c-num">8:00</td><td class="c-num">7:30</td><td class="c-num">+0:30</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Fr 20.11.</th><td>08:00–14:15</td><td class="c-num">0:30</td><td class="c-num">5:45</td><td class="c-num">6:00</td><td class="c-num">−0:15</td><td class="c-note"></td></tr>
-      <tr class="is-off"><th scope="row">Sa 21.11.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
-      <tr class="is-off"><th scope="row">So 22.11.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
-      <tr class="is-week-start"><th scope="row">Mo 23.11.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Di 24.11.</th><td>08:00–16:00</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Mi 25.11.</th><td>08:00–16:00</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr><th scope="row">Do 26.11.</th><td>08:00–16:00, 17:00–18:30</td><td class="c-num"></td><td class="c-num">9:30</td><td class="c-num">7:30</td><td class="c-num">+2:00</td><td class="c-note">Elterngespräche</td></tr>
-      <tr><th scope="row">Fr 27.11.</th><td>08:00–14:00</td><td class="c-num"></td><td class="c-num">6:00</td><td class="c-num">6:00</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
-      <tr class="is-off"><th scope="row">Sa 28.11.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
-      <tr class="is-off"><th scope="row">So 29.11.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
-      <tr class="is-week-start"><th scope="row">Mo 30.11.</th><td>08:00–16:00</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
+      <tr><th scope="row">Di 01.12.</th><td>07:58–16:05</td><td class="c-num">0:30</td><td class="c-num">7:37</td><td class="c-num">7:30</td><td class="c-num">+0:07</td><td class="c-note"></td></tr>
+      <tr><th scope="row">Mi 02.12.</th><td>08:00–16:00, 18:00–19:30</td><td class="c-num">0:30</td><td class="c-num">9:00</td><td class="c-num">7:30</td><td class="c-num">+1:30</td><td class="c-note">Elternabend</td></tr>
+      <tr><th scope="row">Do 03.12.</th><td>08:00–10:30, krank</td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note">Mit Fieber nach Hause</td></tr>
+      <tr><th scope="row">Fr 04.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num">6:00</td><td class="c-num">6:00</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">Sa 05.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">So 06.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-week-start"><th scope="row">Mo 07.12.</th><td>08:00–16:00</td><td class="c-num">0:30</td><td class="c-num">7:30</td><td class="c-num">7:30</td><td class="c-num">0:00</td><td class="c-note"></td></tr>
+      <tr><th scope="row">Di 08.12.</th><td>fehlt</td><td class="c-num"></td><td class="c-num">0:00</td><td class="c-num">7:30</td><td class="c-num">−7:30</td><td class="c-note"></td></tr>
+      <tr><th scope="row">Mi 09.12.</th><td>07:30–15:45</td><td class="c-num">0:30</td><td class="c-num">7:45</td><td class="c-num">7:30</td><td class="c-num">+0:15</td><td class="c-note">Frühdienst übernommen</td></tr>
+      <tr><th scope="row">Do 10.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Fr 11.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">6:00</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">Sa 12.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">So 13.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-week-start"><th scope="row">Mo 14.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Di 15.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Mi 16.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Do 17.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Fr 18.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">6:00</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">Sa 19.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-off"><th scope="row">So 20.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-week-start"><th scope="row">Mo 21.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Di 22.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Mi 23.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr><th scope="row">Do 24.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note">Kita geschlossen</td></tr>
+      <tr class="is-off"><th scope="row">Fr 25.12.</th><td>Feiertag</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">6:00</td><td class="c-num"></td><td class="c-note">1. Weihnachtstag</td></tr>
+      <tr class="is-off"><th scope="row">Sa 26.12.</th><td>Feiertag</td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note">2. Weihnachtstag</td></tr>
+      <tr class="is-off"><th scope="row">So 27.12.</th><td></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-num"></td><td class="c-note"></td></tr>
+      <tr class="is-week-start"><th scope="row">Mo 28.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note">Kita geschlossen</td></tr>
+      <tr><th scope="row">Di 29.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note">Kita geschlossen</td></tr>
+      <tr><th scope="row">Mi 30.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note">Kita geschlossen</td></tr>
+      <tr><th scope="row">Do 31.12.</th><td>Urlaub</td><td class="c-num"></td><td class="c-num"></td><td class="c-num">7:30</td><td class="c-num"></td><td class="c-note">Kita geschlossen</td></tr>
     </tbody>
   </table>
   <div class="timesheet__totals">
     <dl>
-      <div><dt>Ist November</dt><dd>155:10</dd></div>
-      <div><dt>Soll November</dt><dd>151:30</dd></div>
-      <div><dt>Saldo November</dt><dd>+3:40</dd></div>
-      <div><dt>Übertrag aus Oktober</dt><dd>−0:25</dd></div>
-      <div class="timesheet__result"><dt>Neuer Stand</dt><dd>+3:15</dd></div>
+      <div><dt>Ist bisher</dt><dd>45:22</dd></div>
+      <div><dt>Soll bisher</dt><dd>51:00</dd></div>
+      <div><dt>Saldo bisher</dt><dd>−5:38</dd></div>
+      <div><dt>Übertrag aus November</dt><dd>+3:15</dd></div>
+      <div class="timesheet__result"><dt>Neuer Stand</dt><dd>−2:23</dd></div>
     </dl>
     <dl>
-      <div><dt>Urlaubstage im November</dt><dd>1</dd></div>
-      <div><dt>Krankheitstage im November</dt><dd>2</dd></div>
-      <div class="timesheet__result"><dt>Resturlaub 2026 (Stand 10.12.)</dt><dd>2 Tage</dd></div>
+      <div><dt>Urlaubstage im Dezember</dt><dd>6</dd></div>
+      <div><dt>Krankheitstage im Dezember</dt><dd>1</dd></div>
+      <div class="timesheet__result"><dt>Resturlaub 2026 (Stand 10.12.)</dt><dd>2&nbsp;Tage</dd></div>
     </dl>
   </div>
-  <div class="timesheet__signatures">
-    <p>Datum, Unterschrift Mitarbeiter/in</p>
-    <p>Datum, Unterschrift Leitung</p>
-  </div>
+  <div class="timesheet__signatures"><p>Datum, Unterschrift Mitarbeiter/in</p><p>Datum, Unterschrift Leitung</p></div>
   <p class="timesheet__foot">Ausgedruckt am 10.12.2026</p>
 </section>
 </body>

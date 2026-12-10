@@ -25,15 +25,17 @@ export function monthReport(db, user, month, { today, state }) {
   };
 }
 
-// Deactivated accounts only appear for months in which they still have entries.
+// Everyone who has a target or entries in the month, deactivated accounts included.
 export function overviewRows(db, month, context) {
   return listUsers(db)
     .filter((user) => user.role !== 'traeger')
     .map((user) => ({ user, report: monthReport(db, user, month, context) }))
-    .filter(({ user, report }) => user.active || report.days.some((day) => day.entries.length > 0))
+    .filter(({ report }) => report.totals.plannedTargetMin > 0
+      || report.days.some((day) => day.entries.length > 0))
     .map(({ user, report }) => ({
       userId: user.id,
       displayName: user.displayName,
+      active: user.active,
       targetMin: report.totals.targetMin,
       creditedMin: report.totals.creditedMin,
       balanceMin: report.totals.balanceMin,

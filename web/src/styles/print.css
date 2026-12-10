@@ -1,0 +1,111 @@
+/*
+  Print: the "Arbeitszeitnachweis" on A4. Formal, black on white, no colour, no screen chrome.
+  The sheet sits next to .app in the DOM. On screen it is hidden; when printing, it replaces .app.
+*/
+
+.timesheet { display: none; }
+
+@page { size: A4; margin: 14mm 16mm 14mm; }
+
+@media print {
+  html, body { background: #fff !important; color: #000 !important; font-size: 10pt; }
+
+  .nav, .toast-region, .sheet, .mock-scrim, .no-print { display: none !important; }
+  body:has(.timesheet) .app { display: none !important; }
+  .timesheet { display: block; }
+
+  /* Pages that print themselves (Team): drop the frame, keep the content. */
+  .main { margin: 0 !important; padding: 0 !important; }
+  .page { max-width: none; padding: 0; }
+  .group, .callout, .today, .summary { background: #fff; border: 1px solid #999; border-radius: 0; }
+  .print-only { display: block !important; }
+  a { color: #000; }
+}
+
+.print-only { display: none; }
+
+/* ---------- The sheet ---------- */
+
+.timesheet {
+  font-family: var(--font-text);
+  color: #000;
+  background: #fff;
+  font-size: 9pt;
+  line-height: 1.25;
+}
+
+.timesheet__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8mm;
+  padding-bottom: 3mm;
+  border-bottom: 1.5pt solid #000;
+}
+
+.timesheet__head h1 { font-size: 17pt; font-weight: 700; letter-spacing: -0.01em; }
+.timesheet__org { margin-top: 1mm; font-size: 10pt; }
+
+.timesheet__fields { display: grid; grid-template-columns: auto auto; gap: 1mm 5mm; font-size: 10pt; }
+.timesheet__fields dt { color: #444; }
+.timesheet__fields dd { font-weight: 700; margin: 0; }
+
+.timesheet__open { margin: 2mm 0 0; font-size: 8.5pt; font-style: italic; }
+
+.timesheet table { width: 100%; margin-top: 4mm; border-collapse: collapse; }
+
+.timesheet th,
+.timesheet td { padding: 0.55mm 1.6mm; border-bottom: 0.4pt solid #888; text-align: left; font-weight: 400; vertical-align: top; }
+
+.timesheet thead th {
+  font-weight: 700;
+  font-size: 8pt;
+  border-bottom: 1pt solid #000;
+  text-transform: none;
+}
+
+.timesheet tbody th { white-space: nowrap; font-weight: 600; }
+.timesheet .c-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.timesheet .c-note { width: 34%; font-size: 8pt; }
+.timesheet tr.is-off td,
+.timesheet tr.is-off th { background: #f0f0f0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.timesheet tr.is-week-start th,
+.timesheet tr.is-week-start td { border-top: 0.8pt solid #000; }
+.timesheet tr { break-inside: avoid; }
+
+.timesheet__totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10mm;
+  margin-top: 4mm;
+  break-inside: avoid;
+}
+
+.timesheet__totals dl { margin: 0; }
+.timesheet__totals div { display: flex; justify-content: space-between; padding: 0.9mm 0; border-bottom: 0.4pt solid #888; }
+.timesheet__totals dd { margin: 0; font-variant-numeric: tabular-nums; }
+.timesheet__totals .timesheet__result { border-bottom: 1.5pt double #000; font-weight: 700; }
+
+.timesheet__signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16mm;
+  margin-top: 13mm;
+  break-inside: avoid;
+}
+
+.timesheet__signatures p { padding-top: 1.5mm; border-top: 0.6pt solid #000; font-size: 8.5pt; }
+.timesheet__foot { margin-top: 6mm; font-size: 7.5pt; color: #444; }
+
+/* Mockup only: shows the sheet on screen as a sheet of paper. */
+@media screen {
+  .timesheet--preview {
+    display: block;
+    width: 210mm;
+    min-height: 297mm;
+    margin: var(--space-8) auto;
+    padding: 14mm 16mm;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+}

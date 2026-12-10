@@ -3,27 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Entwürfe – Kita Sonnenschein</title>
-  <link rel="stylesheet" href="../public/css/app.css">
+  <link rel="stylesheet" href="../web/src/styles/index.css">
 </head>
 <body>
-<main class="sheet">
-  <h1>Entwürfe</h1>
-  <section class="section">
-    <ul>
-      <li><a href="anmeldung.html">Anmeldung</a></li>
-      <li><a href="mein-monat.html">Mein Monat (Mitarbeiterin, Dezember)</a></li>
-      <li><a href="monat-ansehen.html">Monat ansehen (Träger, November)</a></li>
-      <li><a href="verlauf.html">Änderungsverlauf</a></li>
-      <li><a href="team.html">Team-Übersicht</a></li>
-      <li><a href="personen.html">Personen und Sommerschließzeit</a></li>
-      <li><a href="person-neu.html">Person anlegen</a></li>
-      <li><a href="person-bearbeiten.html">Person bearbeiten</a></li>
-      <li><a href="passwort.html">Passwort ändern</a></li>
-      <li><a href="druck.html">Ausdruck: Arbeitszeitnachweis (A4)</a></li>
-      <li><a href="zustaende.html">Zustände, Hinweise und Dialoge</a></li>
-    </ul>
-  </section>
+<main class="page page--narrow">
+  <header class="page-header">
+    <p class="page-header__eyebrow">Kita Sonnenschein</p>
+    <div class="page-header__row"><h1 class="title">Entwürfe</h1></div>
+    <p class="page-header__note">Statische Ansichten mit denselben Stilen wie die App. Hell und dunkel folgen dem System.</p>
+  </header>
+  <div class="stack">
+    <section class="section">
+      <h2 class="section__title">Anmeldung</h2>
+      <ul class="group">
+        <li><a class="row" href="anmeldung.html"><span class="row__text"><span class="row__title">Anmeldung</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="anmeldung-fehler.html"><span class="row__text"><span class="row__title">Anmeldung, falsches Passwort</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+      </ul>
+    </section>
+    <section class="section">
+      <h2 class="section__title">Mein Monat</h2>
+      <ul class="group">
+        <li><a class="row" href="mein-monat.html"><span class="row__text"><span class="row__title">Mein Monat, heute offen (Mitarbeiterin)</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="mein-monat-eingetragen.html"><span class="row__text"><span class="row__title">Heute eingetragen, mit „Rückgängig“</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="monat-leitung.html"><span class="row__text"><span class="row__title">Monat einer Person, bearbeitbar (Leitung)</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="monat-ansehen.html"><span class="row__text"><span class="row__title">Monat einer Person, nur ansehen (Träger)</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+      </ul>
+    </section>
+    <section class="section">
+      <h2 class="section__title">Sheets</h2>
+      <ul class="group">
+        <li><a class="row" href="blatt-zeit.html"><span class="row__text"><span class="row__title">Zeit eintragen</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="blatt-aendern.html"><span class="row__text"><span class="row__title">Zeit ändern, mit Löschen</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="blatt-aendern-fehler.html"><span class="row__text"><span class="row__title">Zeit ändern, Fehler</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="blatt-abwesenheit.html"><span class="row__text"><span class="row__title">Urlaub oder Krank eintragen</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="blatt-loeschen.html"><span class="row__text"><span class="row__title">Rückfrage: Zeit löschen</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="blatt-schliesszeit.html"><span class="row__text"><span class="row__title">Sommerschließzeit</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="blatt-schliesszeit-rueckfrage.html"><span class="row__text"><span class="row__title">Rückfrage: Für alle eintragen</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+      </ul>
+    </section>
+    <section class="section">
+      <h2 class="section__title">Weitere Ansichten</h2>
+      <ul class="group">
+        <li><a class="row" href="verlauf.html"><span class="row__text"><span class="row__title">Änderungsverlauf</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="verlauf-leer.html"><span class="row__text"><span class="row__title">Änderungsverlauf, leer</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="team.html"><span class="row__text"><span class="row__title">Team (Leitung)</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="team-traeger.html"><span class="row__text"><span class="row__title">Team (Träger)</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="personen.html"><span class="row__text"><span class="row__title">Personen</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="person-bearbeiten.html"><span class="row__text"><span class="row__title">Person bearbeiten, mit künftiger Arbeitszeit-Regelung</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="person-neu.html"><span class="row__text"><span class="row__title">Person anlegen</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="konto.html"><span class="row__text"><span class="row__title">Konto und Passwort</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+      </ul>
+    </section>
+    <section class="section">
+      <h2 class="section__title">Druck und Zustände</h2>
+      <ul class="group">
+        <li><a class="row" href="druck.html"><span class="row__text"><span class="row__title">Arbeitszeitnachweis (A4)</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+        <li><a class="row" href="zustaende.html"><span class="row__text"><span class="row__title">Zustände, Hinweise, leere Ansichten</span></span><svg class="icon row__chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg></a></li>
+      </ul>
+    </section>
+  </div>
 </main>
 </body>
 </html>

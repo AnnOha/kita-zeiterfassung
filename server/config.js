@@ -14,6 +14,6 @@ export function loadConfig(env = process.env) {
     state: file.bundesland,
     port: Number(env.PORT || file.port),
     dbPath: env.KITA_DB || join(ROOT, 'data', 'kita.db'),
-    publicDir: join(ROOT, 'public'),
+    distDir: join(ROOT, 'dist'),
   };
 }

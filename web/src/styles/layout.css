@@ -1,0 +1,421 @@
+/*
+  App shell and page frame.
+
+  One <nav class="nav"> is both things: a tab bar along the bottom on phones, a sidebar on the left
+  from 760 px up. Below 760 px the sidebar parts (brand, user block) are hidden and the
+  "Konto" tab appears; from 760 px up it is the other way round.
+*/
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------- Navigation ---------- */
+
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: flex;
+  padding: 0 var(--space-2) env(safe-area-inset-bottom);
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  backdrop-filter: saturate(1.8) blur(20px);
+  border-top: 1px solid var(--separator);
+}
+
+.nav__brand,
+.nav__user {
+  display: none;
+}
+
+.nav__list {
+  display: flex;
+  flex: 1;
+}
+
+.nav__list > li {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--tabbar-height);
+  padding: var(--space-2) var(--space-1) 6px;
+  color: var(--label-3);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.nav__item .icon {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.nav__item[aria-current="page"] {
+  color: var(--accent);
+}
+
+.nav__item[aria-current="page"] .icon-fill {
+  fill: currentColor;
+  fill-opacity: 0.16;
+}
+
+.main {
+  padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + var(--space-6));
+}
+
+/* ---------- Page frame ---------- */
+
+.page {
+  width: 100%;
+  max-width: var(--page-max, 40rem);
+  margin-inline: auto;
+  padding: calc(env(safe-area-inset-top) + var(--space-5)) var(--gutter) var(--space-10);
+}
+
+.page--medium { --page-max: 52rem; }
+.page--wide { --page-max: 70rem; }
+.page--narrow { --page-max: 38rem; }
+
+.page-header {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-5);
+}
+
+.page-header__eyebrow {
+  font-size: var(--text-callout);
+  font-weight: 500;
+  color: var(--label-2);
+}
+
+.page-header__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.page-header__action {
+  margin-left: auto;
+}
+
+.page-header__note .icon { width: 1.125rem; height: 1.125rem; }
+.page-header__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  max-width: 34rem;
+  font-size: var(--text-callout);
+  color: var(--label-2);
+}
+
+/* The large title. The year (or any second part) steps back in colour, not in size. */
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-title-1);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+}
+
+.title__aside {
+  font-weight: 400;
+  color: var(--label-3);
+}
+
+.backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--touch);
+  margin-left: -0.5rem;
+  padding-right: var(--space-3);
+  font-size: var(--text-body);
+  color: var(--accent);
+}
+
+.backlink .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Previous / next month. */
+.stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--radius-m);
+  background: var(--fill);
+}
+
+.stepper__btn {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: 2.5rem;
+  color: var(--accent);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.stepper__btn:first-child {
+  border-radius: var(--radius-m) 0 0 var(--radius-m);
+}
+
+.stepper__btn:last-child {
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+
+.stepper__btn + .stepper__btn {
+  box-shadow: -1px 0 0 var(--separator-strong);
+}
+
+.stepper__btn:hover {
+  background: var(--fill);
+}
+
+.stepper__btn:active {
+  background: var(--fill-2);
+}
+
+.stepper__btn[aria-disabled="true"] {
+  color: var(--glyph-3);
+  pointer-events: none;
+}
+
+.stepper__btn .icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* ---------- Month screen grid ---------- */
+
+.month {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.month__lead,
+.month__aside,
+.month__list {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.month__aside {
+  gap: var(--space-6);
+}
+
+/* ---------- Sidebar layout, from 760 px ---------- */
+
+@media screen and (min-width: 47.5em) {
+  .main {
+    margin-left: var(--sidebar-width);
+    padding-bottom: 0;
+  }
+
+  .page {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+
+  .nav {
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    flex-direction: column;
+    padding: var(--space-6) var(--space-3) var(--space-3);
+    background: var(--sidebar-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-top: 0;
+    border-right: 1px solid var(--separator);
+  }
+
+  .nav__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0 var(--space-3) var(--space-6);
+  }
+
+  .nav__brand .icon {
+    width: 2rem;
+    height: 2rem;
+    color: #e58a00;
+  }
+
+  .nav__brand-text {
+    display: grid;
+    line-height: 1.2;
+  }
+
+  .nav__brand-name {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .nav__brand-sub {
+    font-size: var(--text-footnote);
+    color: var(--label-2);
+  }
+
+  .nav__list {
+    flex: none;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav__list > li {
+    flex: none;
+  }
+
+  .nav__list > .nav__tab-only {
+    display: none;
+  }
+
+  .nav__item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    min-height: var(--touch);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-m);
+    color: var(--label);
+    font-size: var(--text-body);
+    font-weight: 500;
+    letter-spacing: 0;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .nav__item .icon {
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--label-2);
+  }
+
+  .nav__item:hover {
+    background: var(--hover);
+  }
+
+  .nav__item[aria-current="page"] {
+    background: var(--surface);
+    color: var(--label);
+    font-weight: 600;
+    box-shadow: 0 0 0 0.5px var(--separator), 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  .nav__item[aria-current="page"] .icon {
+    color: var(--accent);
+  }
+
+  .nav__user {
+    display: grid;
+    gap: 2px;
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--separator);
+  }
+
+  .nav__account {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 3.5rem;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-m);
+    color: var(--label);
+    min-width: 0;
+  }
+
+  .nav__account:hover {
+    background: var(--hover);
+  }
+
+  .nav__account[aria-current="page"] {
+    background: var(--surface);
+    box-shadow: 0 0 0 0.5px var(--separator), 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  .nav__account-text {
+    display: grid;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .nav__account-name {
+    font-size: var(--text-callout);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav__account-role {
+    font-size: var(--text-footnote);
+    color: var(--label-2);
+  }
+
+  .nav__logout {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--touch);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-m);
+    color: var(--label-2);
+    font-size: var(--text-callout);
+    font-weight: 500;
+  }
+
+  .nav__logout .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .nav__logout:hover {
+    background: var(--hover);
+    color: var(--label);
+  }
+}
+
+/* The month with room beside it: a sticky column keeps the balance in view while scrolling. */
+@media screen and (min-width: 47.5em) and (max-width: 72.49em) {
+  .page--wide {
+    --page-max: 46rem;
+  }
+}
+
+@media screen and (min-width: 72.5em) {
+  .month {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    grid-template-areas:
+      "lead aside"
+      "list aside";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+    row-gap: var(--space-6);
+  }
+
+  .month__lead { grid-area: lead; }
+  .month__list { grid-area: list; }
+
+  .month__aside {
+    grid-area: aside;
+    position: sticky;
+    top: var(--space-8);
+    align-self: start;
+  }
+}

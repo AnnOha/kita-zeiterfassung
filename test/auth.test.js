@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { PASSWORD, startKita } from './helpers.js';
+import { PASSWORD, startKita } from './support/helpers.js';
 
 const attempt = (client, username, password) =>
   client('POST', '/api/login', { username, password });
@@ -144,10 +144,30 @@ test('changing requests need JSON and, if sent, the own origin', async (t) => {
 test('unreadable bodies and unknown addresses are rejected politely', async (t) => {
   const app = await startKita(t);
   const client = app.client();
-  for (const body of ['{', '[1]', 'null', '"text"', JSON.stringify({ x: 'a'.repeat(70_000) })]) {
+  const notAnObject = 'Die Anfrage muss ein JSON-Objekt sein.';
+  // Valid JSON objects except for their size: the limit is 64 KiB.
+  const tooLarge = (username) => JSON.stringify({ username, password: 'a'.repeat(70_000) });
+  const cases = [
+    ['{', 'Die Anfrage enthält kein gültiges JSON.'],
+    ['[1]', notAnObject],
+    ['[]', notAnObject],
+    ['null', notAnObject],
+    ['"text"', notAnObject],
+    ['42', notAnObject],
+    [tooLarge('anna'), 'Die Anfrage ist zu groß.'],
+    [tooLarge('niemand'), 'Die Anfrage ist zu groß.'],
+  ];
+  for (const [body, error] of cases) {
     const response = await client('POST', '/api/login', body);
-    assert.equal(response.status, 400, body.slice(0, 20));
-    assert.equal(typeof response.body.error, 'string');
+    assert.deepEqual([response.status, response.body.error], [400, error], body.slice(0, 20));
+  }
+  // The same checks apply to every changing request, not only to the login.
+  const anna = await app.login('anna');
+  const entries = `/api/users/${app.users.anna.id}/entries`;
+  const entryCases = [['[]', notAnObject], [tooLarge('anna'), 'Die Anfrage ist zu groß.']];
+  for (const [body, error] of entryCases) {
+    const response = await anna('POST', entries, body);
+    assert.deepEqual([response.status, response.body.error], [400, error], body.slice(0, 20));
   }
   assert.equal((await client('GET', '/api/nichts')).status, 404);
   assert.equal((await client('GET', '/api/login')).status, 404);

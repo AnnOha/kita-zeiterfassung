@@ -16,16 +16,26 @@ import { findUser } from './store/users.js';
 const ROUTES = [...sessionRoutes, ...userRoutes, ...entryRoutes, ...reportRoutes];
 const CHANGING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
+const SIGNED_OUT = {
+  expired: 'Die Anmeldung ist abgelaufen. Bitte neu anmelden.',
+  deactivated: 'Dieses Konto ist deaktiviert.',
+  'password-changed': 'Das Passwort wurde geändert. Bitte neu anmelden.',
+  unauthenticated: 'Bitte anmelden.',
+};
+
+const signedOut = (code) => new HttpError(401, SIGNED_OUT[code], undefined, { code });
+
 function authenticate(db, req, now) {
   const token = readSessionToken(req.headers.cookie);
-  const session = token && resumeSession(db, token, now);
-  const actor = session && findUser(db, session.userId);
-  if (!actor?.active) throw new HttpError(401, 'Bitte neu anmelden.');
+  const session = token ? resumeSession(db, token, now) : { ended: 'unauthenticated' };
+  if (session.ended) throw signedOut(session.ended);
+  const actor = findUser(db, session.userId);
+  if (!actor?.active) throw signedOut('deactivated');
   return { actor, session };
 }
 
 // Returns the request listener for http.createServer(). now is replaceable for tests.
-export function createApp({ db, state, publicDir, now = () => new Date() }) {
+export function createApp({ db, state, distDir, now = () => new Date() }) {
   const throttle = createThrottle();
 
   async function handleApi(req, res, url) {
@@ -62,7 +72,7 @@ export function createApp({ db, state, publicDir, now = () => new Date() }) {
         res.setHeader('Cache-Control', 'no-store');
         await handleApi(req, res, url);
       } else {
-        await serveStatic(publicDir, req.method, url.pathname, res);
+        await serveStatic(distDir, req.method, url.pathname, res);
       }
     } catch (error) {
       sendError(res, error);
