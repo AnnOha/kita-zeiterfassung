@@ -44,7 +44,8 @@
   position: relative;
   display: grid;
   gap: 2px;
-  padding: var(--space-4) calc(var(--touch) + var(--space-4)) var(--space-3) var(--space-5);
+  /* Left edge = the body text's left edge (16 px on phones, 24 px from 760 px). */
+  padding: var(--space-4) calc(var(--touch) + var(--space-4)) var(--space-3) var(--space-4);
 }
 
 .sheet__title {
@@ -98,8 +99,9 @@
 .sheet__cancel { display: none; }
 .sheet__delete { order: 3; }
 
-/* Question sheets ("Zeit löschen?"): text, then stacked buttons. */
+/* Question sheets ("Zeit löschen?"): text, then stacked buttons. "Abbrechen" shows on every width. */
 .sheet--alert .sheet__body { padding-bottom: var(--space-2); }
+.sheet--alert .sheet__footer .sheet__cancel { display: inline-flex; }
 .sheet__list { display: grid; gap: var(--space-2); font-size: var(--text-callout); }
 .sheet__list li { padding-left: var(--space-4); position: relative; }
 .sheet__list li::before { content: ""; position: absolute; left: 0.25rem; top: 0.6em; width: 4px; height: 4px; border-radius: 50%; background: var(--label-3); }
@@ -134,7 +136,6 @@
   .sheet__cancel { display: inline-flex; }
   .sheet__delete { margin-right: auto; order: 0; }
   .sheet--alert .sheet__footer { flex-direction: column-reverse; align-items: stretch; }
-  .sheet--alert .sheet__footer .sheet__cancel { display: inline-flex; }
 }
 
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }

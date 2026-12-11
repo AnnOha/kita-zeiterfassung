@@ -2,22 +2,12 @@ import { useId, useState } from 'react';
 import { useMutation } from '../../app/hooks.js';
 import { api, errorMessage } from '../../lib/api.js';
 import { formatDate } from '../../lib/date.js';
-import { parseTime } from '../../lib/time.js';
+import { formatHours } from '../../lib/format.js';
+import { workedMinutes } from '../../lib/time.js';
 import FieldRow from '../../ui/FieldRow.jsx';
 import FormError from '../../ui/FormError.jsx';
 import Sheet from '../../ui/Sheet.jsx';
-import { formatHours, workEntries } from './day.js';
-
-// Preview of the server's rule for a single block: more than six hours lose 30 minutes break.
-function workedPreview({ start, end, breakMin }) {
-  const from = parseTime(start);
-  const to = parseTime(end);
-  const pause = Number(breakMin);
-  if (from === null || to === null || to <= from || !Number.isInteger(pause) || pause < 0) return null;
-  const present = to - from - pause;
-  if (present <= 0) return null;
-  return present > 360 ? present - Math.max(0, 30 - pause) : present;
-}
+import { workEntries } from './day.js';
 
 function initialValues(day, entry) {
   if (entry) return { ...entry, breakMin: String(entry.breakMin) };
@@ -37,7 +27,8 @@ export default function EntrySheet({
   const [values, setValues] = useState(() => initialValues(day, entry));
   const id = useId();
   const others = workEntries(day).filter((block) => block.id !== entry?.id);
-  const preview = others.length === 0 ? workedPreview(values) : null;
+  // With other blocks on the day the break rule spans all of them; the server shows the result.
+  const preview = others.length === 0 ? workedMinutes(values) : null;
 
   const save = useMutation(async () => {
     const body = {
@@ -100,7 +91,9 @@ export default function EntrySheet({
       {preview !== null && (
         <p className="sheet__result"><span>Arbeitszeit</span><b>{formatHours(preview)}</b></p>
       )}
-      <p className="fields__footer">Bei mehr als 6 Stunden werden 30 Minuten Pause automatisch abgezogen.</p>
+      <p className="fields__footer">
+        Bei mehr als 6 Stunden werden 30 Minuten Pause automatisch abgezogen, bei mehr als 9 Stunden 45.
+      </p>
     </Sheet>
   );
 }

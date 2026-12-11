@@ -1,5 +1,5 @@
 import { IconMissing } from '../../ui/icons.jsx';
-import { formatDayShort } from './day.js';
+import { formatDayShort } from '../../lib/format.js';
 
 const SHOWN = 5;
 

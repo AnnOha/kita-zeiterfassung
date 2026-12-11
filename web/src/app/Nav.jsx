@@ -1,24 +1,23 @@
+import { ROLE_NAMES } from '../lib/roles.js';
+import Avatar from '../ui/Avatar.jsx';
 import {
   IconAccount, IconCalendar, IconLogout, IconPeople, IconSun, IconTeam,
 } from '../ui/icons.jsx';
-import { errorMessage } from '../lib/api.js';
 import { useMutation } from './hooks.js';
-import { Link, matchRoute } from './router.jsx';
+import { Link, hrefFor, matchRoute } from './router.jsx';
 import { useSession } from './session.jsx';
 
-const ROLE_NAMES = { mitarbeiter: 'Mitarbeiter/in', leitung: 'Leitung', traeger: 'Träger' };
-
 const TABS = [
-  { to: 'month', label: 'Mein Monat', Icon: IconCalendar, path: '/monat' },
-  { to: 'team', label: 'Team', Icon: IconTeam, path: '/team' },
-  { to: 'people', label: 'Personen', Icon: IconPeople, path: '/personen' },
+  { to: 'month', label: 'Mein Monat', Icon: IconCalendar },
+  { to: 'team', label: 'Team', Icon: IconTeam },
+  { to: 'people', label: 'Personen', Icon: IconPeople },
 ];
 
 // Which tab a route belongs to; the history of the own month belongs to "Mein Monat".
 function tabOf({ name, params }, user) {
   if (name === 'history') return params.userId === user.id ? 'month' : 'team';
   if (name === 'person-month') return 'team';
-  if (name === 'person') return 'people';
+  if (name === 'person' || name === 'new-person') return 'people';
   return name;
 }
 
@@ -28,7 +27,7 @@ export default function Nav({ route }) {
   const { user, logout } = useSession();
   const signOut = useMutation(logout);
   const active = tabOf(route, user);
-  const tabs = TABS.filter(({ path }) => matchRoute(path, user));
+  const tabs = TABS.filter(({ to }) => matchRoute(hrefFor(to).slice(1), user));
 
   return (
     <nav className="nav" aria-label="Bereiche">
@@ -57,7 +56,7 @@ export default function Nav({ route }) {
       </ul>
       <div className="nav__user">
         <Link to="password" className="nav__account" aria-current={current(active === 'password')}>
-          <IconAccount />
+          <Avatar name={user.displayName} />
           <span className="nav__account-text">
             <span className="nav__account-name">{user.displayName}</span>
             <span className="nav__account-role">{ROLE_NAMES[user.role]}</span>
@@ -66,13 +65,12 @@ export default function Nav({ route }) {
         <button
           type="button"
           className="nav__logout"
-          disabled={signOut.pending}
+          aria-busy={signOut.pending || undefined}
           onClick={() => signOut.run()}
         >
           <IconLogout />
           Abmelden
         </button>
-        {signOut.error && <p role="alert">{errorMessage(signOut.error)}</p>}
       </div>
     </nav>
   );

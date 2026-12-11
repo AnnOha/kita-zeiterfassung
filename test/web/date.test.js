@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  addDays, addMonths, formatDate, formatMonth, formatTimestamp, monthOf, today, weekdayName,
+  addDays, addMonths, formatClock, formatDate, formatMonth, localDate, monthOf, weekdayName,
 } from '../../web/src/lib/date.js';
 
 // Daylight saving time and a zone west of UTC are where careless date handling shows.
 for (const zone of ['Europe/Berlin', 'America/New_York']) {
   test(`calendar days stay put in ${zone}`, () => {
     process.env.TZ = zone;
-    assert.equal(today(new Date(2026, 2, 29, 0, 30)), '2026-03-29');
-    assert.equal(today(new Date(2026, 11, 31, 23, 59)), '2026-12-31');
+    assert.equal(localDate(new Date(2026, 2, 29, 0, 30)), '2026-03-29');
+    assert.equal(localDate(new Date(2026, 11, 31, 23, 59)), '2026-12-31');
     assert.equal(addDays('2026-03-28', 1), '2026-03-29');
     assert.equal(addDays('2026-10-25', 1), '2026-10-26');
     assert.equal(addDays('2026-12-31', 1), '2027-01-01');
@@ -36,6 +36,7 @@ test('German names', () => {
 
 test('time stamps in local time', () => {
   process.env.TZ = 'Europe/Berlin';
-  assert.equal(formatTimestamp('2026-12-10T06:14:00Z'), '10.12.2026 07:14');
-  assert.equal(formatTimestamp('2026-12-31T23:30:00Z'), '01.01.2027 00:30');
+  assert.equal(formatClock('2026-12-10T06:14:00Z'), '07:14');
+  assert.equal(formatClock('2026-12-31T23:30:00Z'), '00:30');
+  assert.equal(localDate(new Date('2026-12-31T23:30:00Z')), '2027-01-01');
 });

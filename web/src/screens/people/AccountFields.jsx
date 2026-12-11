@@ -1,7 +1,7 @@
+import { ROLE_HELP, ROLE_OPTIONS, keepsTime } from '../../lib/roles.js';
 import FieldRow from '../../ui/FieldRow.jsx';
 import Segmented from '../../ui/Segmented.jsx';
 import { countWorkDays, suggestedVacationDays } from './hours.js';
-import { ROLE_HELP, ROLE_OPTIONS, keepsTime } from './roles.js';
 
 // Inputs are named like the fields of the request body, so error.field finds them.
 function TextInput({ name, draft, setDraft, error, className = 'input', ...rest }) {
@@ -17,7 +17,7 @@ function TextInput({ name, draft, setDraft, error, className = 'input', ...rest 
   );
 }
 
-function PersonSection({ isNew, ...props }) {
+function PersonSection({ isNew, own, ...props }) {
   return (
     <section className="section" aria-labelledby="person-section">
       <h2 className="section__title" id="person-section">Person</h2>
@@ -31,6 +31,11 @@ function PersonSection({ isNew, ...props }) {
         <FieldRow label={isNew ? 'Startpasswort' : 'Neues Passwort'} id="person-password">
           <TextInput name="password" autoComplete="off" spellCheck="false" {...props} />
         </FieldRow>
+        {own && props.draft.password && (
+          <FieldRow label="Bisheriges Passwort" id="person-currentPassword">
+            <TextInput name="currentPassword" type="password" autoComplete="current-password" {...props} />
+          </FieldRow>
+        )}
       </div>
       <p className="fields__footer">
         {isNew
@@ -41,7 +46,7 @@ function PersonSection({ isNew, ...props }) {
   );
 }
 
-function RoleSection({ draft, setDraft, lockRole }) {
+function RoleSection({ draft, setDraft, error, lockRole }) {
   return (
     <section className="section" aria-labelledby="role-section">
       <h2 className="section__title" id="role-section">Rolle</h2>
@@ -51,9 +56,10 @@ function RoleSection({ draft, setDraft, lockRole }) {
         options={ROLE_OPTIONS}
         value={draft.role}
         disabled={lockRole}
+        invalid={error?.field === 'role'}
         onChange={(role) => setDraft({ ...draft, role })}
       />
-      <p className="fields__footer">
+      <p className="fields__footer role-help">
         {lockRole ? 'Die letzte aktive Leitung bleibt Leitung.' : ROLE_HELP[draft.role]}
       </p>
     </section>
@@ -104,13 +110,13 @@ function BalanceSection({ workDays, ...props }) {
 // The sections "Person", "Rolle" and, for everyone who records time, "Stundenkonto und Urlaub".
 // days: the weekly hours the vacation suggestion is based on.
 export default function AccountFields({
-  draft, setDraft, error, isNew = false, lockRole = false, days,
+  draft, setDraft, error, isNew = false, own = false, lockRole = false, days,
 }) {
   const props = { draft, setDraft, error };
   return (
     <>
-      <PersonSection isNew={isNew} {...props} />
-      <RoleSection draft={draft} setDraft={setDraft} lockRole={lockRole} />
+      <PersonSection isNew={isNew} own={own} {...props} />
+      <RoleSection {...props} lockRole={lockRole} />
       {keepsTime(draft.role) && <BalanceSection workDays={countWorkDays(days)} {...props} />}
     </>
   );

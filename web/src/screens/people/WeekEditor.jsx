@@ -8,16 +8,15 @@ function Target({ day }) {
   return <span className="plan__target">{minutes === null ? '–' : formatMinutes(minutes)}</span>;
 }
 
-// showProblems: the server rejected the hours; days that are not a valid working day are marked.
-function PlanRow({ day, showProblems, onTime }) {
+// wrong: the server rejected the hours of this day.
+function PlanRow({ day, wrong, onTime }) {
   const name = weekdayName(day.weekday);
-  const wrong = showProblems && !isDayOff(day) && dayTarget(day) === null;
   const timeInput = (key, label) => (
     <input
       className="input input--time"
       type="time"
       aria-label={`${name} ${label}`}
-      aria-invalid={(wrong && (key === 'end' || !day.start)) || undefined}
+      aria-invalid={wrong || undefined}
       value={day[key] ?? ''}
       onChange={(event) => onTime(day.weekday, key, event.target.value)}
     />
@@ -35,8 +34,16 @@ function PlanRow({ day, showProblems, onTime }) {
   );
 }
 
+// The day the server's error is about (field 'days' with weekday, SPEC §7). Without a weekday,
+// every day whose times give no working day is marked.
+function isWrong(day, error) {
+  if (error?.field !== 'days') return false;
+  if (error.weekday) return day.weekday === error.weekday;
+  return !isDayOff(day) && dayTarget(day) === null;
+}
+
 // The section "Feste Arbeitszeiten". days: all seven ScheduleDays; a day off has start and end null.
-export default function WeekEditor({ days, onChange, showProblems = false }) {
+export default function WeekEditor({ days, onChange, error = null }) {
   function setTime(weekday, key, value) {
     onChange(days.map((day) => (day.weekday === weekday ? { ...day, [key]: value || null } : day)));
   }
@@ -54,7 +61,7 @@ export default function WeekEditor({ days, onChange, showProblems = false }) {
         <h2 className="section__title" id="week-section">Feste Arbeitszeiten</h2>
         <ul className="group">
           {days.map((day) => (
-            <PlanRow key={day.weekday} day={day} showProblems={showProblems} onTime={setTime} />
+            <PlanRow key={day.weekday} day={day} wrong={isWrong(day, error)} onTime={setTime} />
           ))}
           <li className="plan__row plan__total">
             <span />
@@ -62,7 +69,9 @@ export default function WeekEditor({ days, onChange, showProblems = false }) {
             <span className="plan__target">{formatMinutes(weekTarget(days))}</span>
           </li>
         </ul>
-        <p className="fields__footer">Leer = freier Tag. Bei mehr als 6 Stunden gehen 30 Minuten Pause ab.</p>
+        <p className="fields__footer">
+          Leer = freier Tag. Bei mehr als 6 Stunden gehen 30 Minuten Pause ab, bei mehr als 9 Stunden 45.
+        </p>
       </section>
       <button type="button" className="btn btn--plain" onClick={copyMonday}>
         Montag für Dienstag bis Freitag übernehmen

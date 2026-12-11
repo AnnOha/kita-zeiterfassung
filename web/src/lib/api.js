@@ -1,21 +1,35 @@
-const OFFLINE = 'Keine Verbindung zum Kita-PC. Ist das Gerät im Kita-WLAN?';
+export const OFFLINE = 'Keine Verbindung zum Kita-PC. Ist das Handy im Kita-WLAN?';
 const BROKEN = 'Im Server ist ein Fehler aufgetreten.';
 
+// An answer of the server that is not ok. details: the rest of the error body
+// ({ field, weekday, code }), see SPEC §7.
 export class ApiError extends Error {
-  constructor(message, status, field = null) {
+  constructor(message, status, { field = null, weekday = null, code = null } = {}) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+    this.field = field;
+    this.weekday = weekday;
+    this.code = code;
+  }
+}
+
+// A mistake found in the form before anything was sent. Shown like a server message.
+export class InputError extends Error {
+  constructor(message, field) {
+    super(message);
+    this.name = 'InputError';
     this.field = field;
   }
 }
 
 let session = new AbortController();
 let lastAnswerAt = Date.now();
-let onExpired = () => {};
+let onSignedOut = () => {};
 
-export function setExpiredHandler(handler) {
-  onExpired = handler;
+// handler(code, message) runs when the server answers 401 to a request that expected a session.
+export function setSignedOutHandler(handler) {
+  onSignedOut = handler;
 }
 
 // Answers that are still on their way belong to the person who just left.
@@ -49,10 +63,14 @@ async function request(method, path, body, { signal, allowUnauthorized = false }
   }
   options.signal.throwIfAborted();
 
-  if (response.status !== 401) lastAnswerAt = Date.now();
-  else if (!allowUnauthorized) onExpired();
-  if (!response.ok) throw new ApiError(data?.error ?? BROKEN, response.status, data?.field ?? null);
-  return data;
+  if (response.ok) {
+    lastAnswerAt = Date.now();
+    return data;
+  }
+  const error = new ApiError(data?.error ?? BROKEN, response.status, data ?? {});
+  if (response.status === 401 && !allowUnauthorized) onSignedOut(error.code, error.message);
+  else if (response.status !== 401) lastAnswerAt = Date.now();
+  throw error;
 }
 
 export const api = {
@@ -64,7 +82,7 @@ export const api = {
 };
 
 export function errorMessage(error) {
-  if (error instanceof ApiError) return error.message;
+  if (error instanceof ApiError || error instanceof InputError) return error.message;
   console.error(error);
   return 'Da ist etwas schiefgegangen. Bitte die Seite neu laden.';
 }

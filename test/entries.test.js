@@ -225,15 +225,16 @@ test('an entry is not saved if its log record cannot be written', async (t) => {
 
 test('the Leitung books the summer closure for all active staff', async (t) => {
   const { login, users, add } = await setup(t);
-  await add({ date: '2026-08-03' });
+  await add({ date: '2026-03-09' });
   const leitung = await login('leitung');
   await leitung('PATCH', `/api/users/${users.ben.id}`, { active: false });
+  // Work cannot be entered for the future, so the closure lies in the past here.
   const response = await leitung('POST', '/api/closures',
-    { from: '2026-08-03', to: '2026-08-09', note: 'Sommerschließzeit' });
+    { from: '2026-03-09', to: '2026-03-15', note: 'Schließzeit' });
   // Five working days for the Leitung and for anna, minus the day anna works.
   assert.deepEqual(response.body, {
     created: 9,
-    skipped: [{ userId: users.anna.id, date: '2026-08-03', reason: 'Arbeitszeit ist eingetragen' }],
+    skipped: [{ userId: users.anna.id, date: '2026-03-09', reason: 'Arbeitszeit ist eingetragen' }],
   });
 });
 
@@ -265,6 +266,7 @@ test('month and overview have the agreed shape and numbers', async (t) => {
   assert.deepEqual(rows[0], {
     userId: users.anna.id,
     displayName: 'anna',
+    active: true,
     targetMin: result.totals.targetMin,
     creditedMin: 540,
     balanceMin: result.totals.balanceMin,
@@ -275,15 +277,18 @@ test('month and overview have the agreed shape and numbers', async (t) => {
   assert.equal((await leitung('GET', '/api/overview?month=2026-3')).status, 400);
 });
 
-test('deactivated people stay in the overview of months they have entries in', async (t) => {
+test('deactivated people stay in the overview of months with a target or entries', async (t) => {
   const { add, login, users } = await setup(t);
   await add({ date: '2026-02-02' });
   const leitung = await login('leitung');
+  // Deactivated on 18 March: March still has a target, April has none.
   await leitung('PATCH', `/api/users/${users.anna.id}`, { active: false });
-  const names = async (month) => (await leitung('GET', `/api/overview?month=${month}`))
-    .body.rows.map((row) => row.displayName);
-  assert.ok((await names('2026-02')).includes('anna'));
-  assert.ok(!(await names('2026-03')).includes('anna'));
+  const rows = async (month) => (await leitung('GET', `/api/overview?month=${month}`)).body.rows;
+  const anna = async (month) => (await rows(month)).find((row) => row.userId === users.anna.id);
+  assert.equal((await anna('2026-02')).active, false);
+  assert.equal((await anna('2026-03')).active, false);
+  assert.equal(await anna('2026-04'), undefined);
+  assert.ok((await rows('2026-04')).some((row) => row.userId === users.ben.id));
 });
 
 test('there is no target after the day of deactivation', async (t) => {
@@ -310,8 +315,12 @@ test('there is no target after the day of deactivation', async (t) => {
   assert.equal(april.totals.plannedTargetMin, 0);
   assert.equal(april.carryOutMin, march.carryOutMin);
 
+  // Reactivating keeps the end date unless it is removed explicitly.
   const reactivated = await leitung('PATCH', account, { active: true });
-  assert.ok(!('endDate' in reactivated.body.user));
+  assert.equal(reactivated.body.user.endDate, '2026-03-18');
+  assert.equal(await plannedTarget('2026-03'), 13 * 480);
+  const withoutEnd = await leitung('PATCH', account, { endDate: null });
+  assert.equal(withoutEnd.body.user.endDate, null);
   assert.equal(await plannedTarget('2026-03'), 22 * 480);
   assert.equal(await plannedTarget('2026-04'), 22 * 480);
 });
@@ -451,7 +460,7 @@ test('errors name the request field they are about', async (t) => {
   assert.equal(await field(add({ date: '2026-03-09' })), 'date');
   await add({});
   const overlap = await add({});
-  assert.deepEqual([overlap.status, overlap.body.field], [409, undefined]);
+  assert.deepEqual([overlap.status, overlap.body.field], [409, 'start']);
 
   const password = (body) => anna('POST', '/api/password', body);
   assert.equal(await field(password({ currentPassword: 'falsch', newPassword: 'x'.repeat(12) })),

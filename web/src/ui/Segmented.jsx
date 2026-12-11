@@ -1,5 +1,8 @@
 // options: [{ value, label }]
-export default function Segmented({ name, legend, options, value, onChange, disabled = false }) {
+// invalid: the server rejected the choice (error.field is name).
+export default function Segmented({
+  name, legend, options, value, onChange, disabled = false, invalid = false,
+}) {
   return (
     <fieldset className="segmented" disabled={disabled}>
       <legend className="visually-hidden">{legend}</legend>
@@ -10,6 +13,7 @@ export default function Segmented({ name, legend, options, value, onChange, disa
             name={name}
             value={option.value}
             checked={value === option.value}
+            aria-invalid={invalid || undefined}
             onChange={() => onChange(option.value)}
           />
           <span>{option.label}</span>

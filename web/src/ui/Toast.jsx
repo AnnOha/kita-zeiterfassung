@@ -1,16 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
+import {
+  createContext, useCallback, useContext, useEffect, useMemo, useState,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { IconCheck, IconMissing } from './icons.jsx';
 
 const SHOWN_MS = 10_000;
 
-// toast: { text, error?, action?: { label, run } }. A new toast replaces the one before.
-export function useToast() {
-  const [toast, setToast] = useState(null);
-  const show = useCallback((next) => setToast({ ...next, key: Date.now() }), []);
-  const dismiss = useCallback(() => setToast(null), []);
-  return { toast, show, dismiss };
-}
+const ToastContext = createContext(null);
+
+// show({ text, error?, action?: { label, run } }) replaces the toast before; dismiss() hides it.
+export const useToast = () => useContext(ToastContext);
 
 function Toast({ toast, onDismiss }) {
   useEffect(() => {
@@ -34,12 +33,23 @@ function Toast({ toast, onDismiss }) {
   );
 }
 
-// The live region stays in place while its screen is shown, so screen readers announce changes.
-export default function ToastRegion({ toast, onDismiss }) {
-  return createPortal(
-    <div className="toast-region" role="status" aria-live="polite">
-      {toast && <Toast key={toast.key} toast={toast} onDismiss={onDismiss} />}
-    </div>,
-    document.body,
+// One live region for the whole app, always in the page, so screen readers announce every toast
+// and a toast outlives the screen that showed it (an undo after changing the month).
+export function ToastProvider({ children }) {
+  const [toast, setToast] = useState(null);
+  const show = useCallback((next) => setToast({ ...next, key: Date.now() }), []);
+  const dismiss = useCallback(() => setToast(null), []);
+  const value = useMemo(() => ({ show, dismiss }), [show, dismiss]);
+
+  return (
+    <ToastContext value={value}>
+      {children}
+      {createPortal(
+        <div className="toast-region" role="status" aria-live="polite">
+          {toast && <Toast key={toast.key} toast={toast} onDismiss={dismiss} />}
+        </div>,
+        document.body,
+      )}
+    </ToastContext>
   );
 }

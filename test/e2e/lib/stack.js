@@ -27,6 +27,7 @@ export async function startStack() {
 
   const seed = spawnSync(process.execPath, ['server/seed.js'], { cwd: ROOT, env, encoding: 'utf8' });
   if (seed.status !== 0) {
+    rmSync(dir, { recursive: true, force: true });
     throw new Error(`server/seed.js ist fehlgeschlagen:\n${seed.stdout}\n${seed.stderr}`);
   }
 

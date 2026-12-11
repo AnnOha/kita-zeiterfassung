@@ -74,11 +74,13 @@
   --hover: rgba(116, 116, 128, 0.08);
 
   /* The one accent. Blue means "you can press this". */
-  --accent: #0064d0;
+  /* Text accent is a shade deeper than the fill, so blue text keeps 4.5:1 or more on every
+     grey button and hover tint (secondary .btn on the page 5.4:1, hovered 4.9:1). */
+  --accent: #0057b7;
   --accent-fill: #0064d0;
   --accent-fill-hover: #0057b4;
   --on-accent: #ffffff;
-  --accent-tint: rgba(0, 100, 208, 0.1);
+  --accent-tint: rgba(0, 87, 183, 0.1);
 
   /* Semantic colours. Each one means exactly one thing and is never used for decoration. */
   --attention: #b34700;   /* a day is missing */
@@ -89,9 +91,10 @@
   --sick: #b8265f;
   --holiday: #6a48c2;
   --danger: #c8231c;      /* deleting, errors */
+  --danger-fill: #c8231c; /* behind white text (5.7:1) */
   --danger-tint: rgba(200, 35, 28, 0.09);
 
-  --focus: var(--accent);
+  --focus: var(--accent); /* solid ring: 3:1 or more against --bg, --surface and --sheet-group */
   --scrim: rgba(0, 0, 0, 0.34);
   --toast-bg: #2c2c2e;
   --toast-label: #f4f4f6;
@@ -119,11 +122,11 @@
     --fill-2: rgba(235, 235, 245, 0.2);
     --hover: rgba(235, 235, 245, 0.07);
 
-    --accent: #5aa9ff;
+    --accent: #73b6ff; /* 4.5:1 or more on --fill and --fill-2 over --surface */
     --accent-fill: #0a6fe0;
     --accent-fill-hover: #2183f0;
     --on-accent: #ffffff;
-    --accent-tint: rgba(90, 169, 255, 0.16);
+    --accent-tint: rgba(115, 182, 255, 0.16);
 
     --attention: #ff9f57;
     --attention-tint: rgba(255, 159, 87, 0.14);
@@ -133,6 +136,7 @@
     --sick: #ff7aa8;
     --holiday: #b69cff;
     --danger: #ff6b63;
+    --danger-fill: #d7372f; /* white text on it 4.7:1; the text colour above would give 2.8:1 */
     --danger-tint: rgba(255, 107, 99, 0.14);
 
     --scrim: rgba(0, 0, 0, 0.56);

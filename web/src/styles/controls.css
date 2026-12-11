@@ -37,13 +37,14 @@
 .btn--primary:hover,
 .btn--primary:active { background: var(--accent-fill-hover); }
 
-.btn--plain { background: transparent; }
+/* Text buttons may carry long labels ("Montag für Dienstag bis Freitag übernehmen"): let them wrap. */
+.btn--plain { background: transparent; white-space: normal; padding-block: var(--space-2); }
 .btn--plain:hover { background: var(--hover); }
 
 .btn--danger { color: var(--danger); }
-.btn--danger-fill { background: var(--danger); color: #fff; }
+.btn--danger-fill { background: var(--danger-fill); color: #fff; }
 .btn--danger-fill:hover,
-.btn--danger-fill:active { background: var(--danger); filter: brightness(0.92); }
+.btn--danger-fill:active { background: var(--danger-fill); filter: brightness(0.92); }
 
 .btn--large { min-height: 3.125rem; font-size: 1.0625rem; border-radius: var(--radius-l); }
 .btn--block { display: flex; width: 100%; }
@@ -119,7 +120,7 @@
 .sheet .segmented__option input:checked + span { background: var(--sheet-group); }
 
 .segmented__option input:focus-visible + span {
-  outline: 3px solid color-mix(in srgb, var(--focus) 55%, transparent);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -160,6 +161,12 @@
   font-weight: 500;
 }
 
+/* From the sidebar layout on there is room for the longest labels ("Stundenstand bei Beginn",
+   "Neues Passwort noch einmal") on one line. */
+@media screen and (min-width: 47.5em) {
+  .fields__label { flex-basis: 13rem; }
+}
+
 .fields__control {
   display: flex;
   flex: 1 1 0;
@@ -185,7 +192,7 @@
 .input,
 .select {
   width: 100%;
-  min-height: 2.5rem;
+  min-height: var(--touch);
   padding: 0 var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--radius-s);
@@ -228,10 +235,42 @@
 
 .input--figures { text-align: right; }
 
+/*
+  Date and time fields: no default (Windows) calendar or clock glyph. The browser's picker button
+  is stretched invisibly over the whole field, so a click anywhere on it opens the native picker;
+  keyboard users tab in and type or step the parts as usual (Alt+Down also opens the picker).
+*/
+.input--time,
+.input--date { position: relative; cursor: pointer; }
+.input--time::-webkit-calendar-picker-indicator,
+.input--date::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  opacity: 0;
+  cursor: pointer;
+}
+.input--time::-webkit-datetime-edit,
+.input--date::-webkit-datetime-edit { padding: 0; }
+
 /* Text inputs stack under their label when the row is a "wide" one. */
 .fields__row--wide .fields__label { flex: none; }
 .fields__row--wide { align-items: stretch; flex-direction: column; padding-block: var(--space-3); }
 .fields__row--wide .fields__control { justify-content: stretch; flex: none; }
+
+/*
+  Phones: a free-text field next to its label would be about 144 px wide at 360 px. It needs at
+  least 15 rem (240 px), so the row wraps and the field takes the full width under its label.
+  Times, dates and numbers stay beside the label.
+*/
+@media screen and (max-width: 47.49em) {
+  .fields__control:has(> .input:not(.input--time, .input--date, .input--number, .input--figures)),
+  .fields__control:has(> .select) { min-width: min(15rem, 100%); }
+}
 
 .hint {
   font-size: var(--text-footnote);

@@ -2,9 +2,9 @@ import { createPortal } from 'react-dom';
 import { addMonths, formatDate, formatMonth, monthOf } from '../../lib/date.js';
 import { formatMinutes } from '../../lib/time.js';
 import {
-  breakMinutes, formatBalance, formatDays, formatPlainDate, formatRange, monthName, showsResult,
-  workEntries,
-} from './day.js';
+  formatBalance, formatDays, formatNumericDate, formatRange, monthName,
+} from '../../lib/format.js';
+import { breakMinutes, showsResult, workEntries } from './day.js';
 
 function workText(day) {
   const blocks = workEntries(day).map(formatRange).join(', ');
@@ -64,7 +64,7 @@ function Totals({ data }) {
         <Line label={`Urlaubstage im ${monthName(month)}`} value={count('vacation')} />
         <Line label={`Krankheitstage im ${monthName(month)}`} value={count('sick')} />
         <Line
-          label={`Resturlaub ${month.slice(0, 4)} (Stand ${formatPlainDate(today)})`}
+          label={`Resturlaub ${month.slice(0, 4)} (Stand ${formatNumericDate(today)})`}
           value={formatDays(data.vacation.remaining)}
           result
         />
@@ -92,7 +92,7 @@ export default function Timesheet({ data }) {
       </header>
       {month >= monthOf(today) && (
         <p className="timesheet__open">
-          Zwischenstand vom {formatPlainDate(today)}. Der Monat ist noch nicht abgeschlossen.
+          Zwischenstand vom {formatNumericDate(today)}. Der Monat ist noch nicht abgeschlossen.
         </p>
       )}
       <table>
@@ -116,7 +116,7 @@ export default function Timesheet({ data }) {
         <p>Datum, Unterschrift Mitarbeiter/in</p>
         <p>Datum, Unterschrift Leitung</p>
       </div>
-      <p className="timesheet__foot">Ausgedruckt am {formatPlainDate(today)}</p>
+      <p className="timesheet__foot">Ausgedruckt am {formatNumericDate(today)}</p>
     </section>,
     document.body,
   );

@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { useMutation } from '../../app/hooks.js';
-import { ApiError, api, errorMessage } from '../../lib/api.js';
-import { formatDate } from '../../lib/date.js';
+import { InputError, api, errorMessage } from '../../lib/api.js';
+import {
+  formatDayShort, formatDays, formatPeriod, formatPersons,
+} from '../../lib/format.js';
+import { keepsTime } from '../../lib/roles.js';
 import ConfirmSheet from '../../ui/ConfirmSheet.jsx';
 import FieldRow from '../../ui/FieldRow.jsx';
 import FormError from '../../ui/FormError.jsx';
 import Sheet from '../../ui/Sheet.jsx';
-import { formatDays, formatPeriod, formatPersons } from './format.js';
 
 function PeriodSheet({ period, setPeriod, error, onNext, onClose }) {
   const invalid = (name) => error?.field === name || undefined;
@@ -87,7 +89,7 @@ function ResultSheet({ result, names, onClose }) {
       <ul className="sheet__list">
         {result.skipped.map((day) => (
           <li key={`${day.userId} ${day.date}`}>
-            {`${names.get(day.userId)}, ${formatDate(day.date)}: ${day.reason}`}
+            {`${names.get(day.userId)}, ${formatDayShort(day.date)}: ${day.reason}`}
           </li>
         ))}
       </ul>
@@ -102,7 +104,7 @@ export default function ClosureSheet({ users, onClose, onBooked }) {
   const [step, setStep] = useState('period');
   const [result, setResult] = useState(null);
   const [problem, setProblem] = useState(null);
-  const staff = users.filter((user) => user.active && user.role !== 'traeger').length;
+  const staff = users.filter((user) => user.active && keepsTime(user.role)).length;
   const names = new Map(users.map((user) => [user.id, user.displayName]));
 
   const book = useMutation(async () => {
@@ -112,8 +114,8 @@ export default function ClosureSheet({ users, onClose, onBooked }) {
   });
 
   function next() {
-    if (!period.from) setProblem(new ApiError('Von: Bitte ein gültiges Datum angeben.', 0, 'from'));
-    else if (!period.to) setProblem(new ApiError('Bis: Bitte ein gültiges Datum angeben.', 0, 'to'));
+    if (!period.from) setProblem(new InputError('Von: Bitte ein gültiges Datum angeben.', 'from'));
+    else if (!period.to) setProblem(new InputError('Bis: Bitte ein gültiges Datum angeben.', 'to'));
     else {
       setProblem(null);
       setStep('confirm');

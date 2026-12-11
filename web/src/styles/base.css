@@ -98,8 +98,9 @@ legend {
   outline: none;
 }
 
+/* A solid ring in the accent: 6.2:1 / 9.2:1 (light / dark) against the page, 6.9:1 / 8.1:1 against a group. */
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--focus) 55%, transparent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
   border-radius: var(--radius-s);
 }

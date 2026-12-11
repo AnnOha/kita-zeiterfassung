@@ -6,12 +6,15 @@ import AccountFields from './AccountFields.jsx';
 import { draftFrom, toAccountBody } from './account.js';
 
 // Name, login, role and time account of an existing person, saved with PATCH.
-export default function AccountForm({ person, lockRole, days, onSaved }) {
+// own: the signed-in Leitung edits herself.
+export default function AccountForm({
+  person, own, lockRole, days, onSaved,
+}) {
   const [draft, setDraft] = useState(() => draftFrom(person));
 
   const save = useMutation(async () => {
-    const { user } = await api.patch(`/users/${person.id}`, toAccountBody(draft, { isNew: false }));
-    setDraft({ ...draft, password: '' });
+    const { user } = await api.patch(`/users/${person.id}`, toAccountBody(draft, { isNew: false, own }));
+    setDraft({ ...draft, password: '', currentPassword: '' });
     onSaved(user);
   });
 
@@ -24,7 +27,14 @@ export default function AccountForm({ person, lockRole, days, onSaved }) {
       }}
     >
       <FormError message={save.error && errorMessage(save.error)} />
-      <AccountFields draft={draft} setDraft={setDraft} error={save.error} days={days} lockRole={lockRole} />
+      <AccountFields
+        draft={draft}
+        setDraft={setDraft}
+        error={save.error}
+        days={days}
+        own={own}
+        lockRole={lockRole}
+      />
       <div className="form-actions">
         <button type="submit" className="btn btn--primary btn--large" aria-busy={save.pending || undefined}>
           Änderungen speichern

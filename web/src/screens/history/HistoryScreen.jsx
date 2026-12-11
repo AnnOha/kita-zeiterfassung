@@ -1,24 +1,15 @@
-import { useQuery } from '../app/hooks.js';
-import { Link } from '../app/router.jsx';
-import { useSession } from '../app/session.jsx';
-import { formatMonth, formatTimestamp, today } from '../lib/date.js';
-import { IconChevronLeft, IconHistory } from '../ui/icons.jsx';
-import LoadError from '../ui/LoadError.jsx';
-import Loading from '../ui/Loading.jsx';
-import MonthStepper from '../ui/MonthStepper.jsx';
-import ChangeItem from './month/ChangeItem.jsx';
-import { formatDayLong } from './month/day.js';
-
-// Changes grouped by the local day on which they were made, in the order of the server.
-function groupByDay(changes) {
-  const groups = [];
-  for (const change of changes) {
-    const day = today(new Date(change.at));
-    if (groups.at(-1)?.day !== day) groups.push({ day, changes: [] });
-    groups.at(-1).changes.push(change);
-  }
-  return groups;
-}
+import { usePerson, useQuery } from '../../app/hooks.js';
+import { Link } from '../../app/router.jsx';
+import { useSession } from '../../app/session.jsx';
+import { formatClock, formatMonth } from '../../lib/date.js';
+import { formatDayLong } from '../../lib/format.js';
+import { keepsTime } from '../../lib/roles.js';
+import { IconChevronLeft, IconHistory } from '../../ui/icons.jsx';
+import LoadError from '../../ui/LoadError.jsx';
+import Loading from '../../ui/Loading.jsx';
+import MonthStepper from '../../ui/MonthStepper.jsx';
+import ChangeItem from './ChangeItem.jsx';
+import { groupByDay } from './changes.js';
 
 function ChangeList({ changes, month }) {
   if (changes.length === 0) {
@@ -37,7 +28,7 @@ function ChangeList({ changes, month }) {
           <h2 className="section__title">{formatDayLong(group.day)}</h2>
           <ul className="group">
             {group.changes.map((change, index) => (
-              <ChangeItem key={`${change.at}-${index}`} change={change} time={formatTimestamp(change.at).slice(-5)} />
+              <ChangeItem key={`${change.at}-${index}`} change={change} time={formatClock(change.at)} />
             ))}
           </ul>
         </section>
@@ -46,17 +37,10 @@ function ChangeList({ changes, month }) {
   );
 }
 
-function usePersonName(userId, own) {
-  const { user } = useSession();
-  const { data } = useQuery(own ? null : '/users');
-  if (own) return user.displayName;
-  return data?.users.find((person) => person.id === userId)?.displayName;
-}
-
 export default function HistoryScreen({ userId, month }) {
   const { user } = useSession();
-  const own = userId === user.id && user.role !== 'traeger';
-  const name = usePersonName(userId, own);
+  const own = userId === user.id && keepsTime(user.role);
+  const name = usePerson(userId)?.displayName;
   const { data, error, reload } = useQuery(`/users/${userId}/history?month=${month}`);
   const back = own ? { to: 'month', params: { month } } : { to: 'person-month', params: { userId, month } };
 

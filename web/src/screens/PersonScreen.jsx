@@ -1,62 +1,22 @@
 import { useQuery } from '../app/hooks.js';
-import { Link } from '../app/router.jsx';
 import { useSession } from '../app/session.jsx';
-import { IconChevronLeft } from '../ui/icons.jsx';
-import LoadError from '../ui/LoadError.jsx';
+import { keepsTime } from '../lib/roles.js';
+import LoadError, { NotFound } from '../ui/LoadError.jsx';
 import Loading from '../ui/Loading.jsx';
-import ToastRegion, { useToast } from '../ui/Toast.jsx';
+import { useToast } from '../ui/Toast.jsx';
 import AccountForm from './people/AccountForm.jsx';
 import ActivationSection from './people/ActivationSection.jsx';
-import NewPersonForm from './people/NewPersonForm.jsx';
-import { keepsTime } from './people/roles.js';
+import PersonFrame from './people/PersonFrame.jsx';
 import ScheduleForm from './people/ScheduleForm.jsx';
-
-function Frame({ title, children }) {
-  return (
-    <div className="page page--narrow">
-      <header className="page-header">
-        <Link to="people" className="backlink">
-          <IconChevronLeft />
-          <span>Personen</span>
-        </Link>
-        <div className="page-header__row"><h1 className="title">{title}</h1></div>
-      </header>
-      {children}
-    </div>
-  );
-}
 
 const isLastActiveLeitung = (person, users) => person.role === 'leitung' && person.active
   && users.filter((user) => user.role === 'leitung' && user.active).length === 1;
 
-function PersonEditor({
-  person, users, schedule, onSaved, onScheduleSaved, onActivation,
-}) {
-  return (
-    <div className="stack">
-      <AccountForm
-        person={person}
-        lockRole={isLastActiveLeitung(person, users)}
-        days={(schedule.upcoming ?? schedule).days}
-        onSaved={onSaved}
-      />
-      {keepsTime(person.role) && (
-        <ScheduleForm userId={person.id} schedule={schedule} onSaved={onScheduleSaved} />
-      )}
-      <ActivationSection
-        person={person}
-        isLastLeitung={isLastActiveLeitung(person, users)}
-        onChanged={onActivation}
-      />
-    </div>
-  );
-}
-
-function EditPerson({ userId }) {
+export default function PersonScreen({ userId }) {
   const { user: me, updateUser, logout } = useSession();
   const people = useQuery('/users');
   const schedule = useQuery(`/users/${userId}/schedule`);
-  const { toast, show, dismiss } = useToast();
+  const { show } = useToast();
 
   const failure = people.error ?? schedule.error;
   if (failure) {
@@ -64,11 +24,13 @@ function EditPerson({ userId }) {
       people.reload();
       schedule.reload();
     };
-    return <Frame title="Person"><LoadError error={failure} retry={retry} /></Frame>;
+    return <PersonFrame title="Person"><LoadError error={failure} retry={retry} /></PersonFrame>;
   }
-  if (!people.data || !schedule.data) return <Frame title="Person"><Loading /></Frame>;
+  if (!people.data || !schedule.data) return <PersonFrame title="Person"><Loading /></PersonFrame>;
 
   const person = people.data.users.find((user) => user.id === userId);
+  if (!person) return <PersonFrame title="Person"><NotFound /></PersonFrame>;
+  const lastLeitung = isLastActiveLeitung(person, people.data.users);
 
   function saved(user) {
     if (user.id === me.id) updateUser(user);
@@ -88,21 +50,20 @@ function EditPerson({ userId }) {
   }
 
   return (
-    <Frame title={person.displayName}>
-      <PersonEditor
-        person={person}
-        users={people.data.users}
-        schedule={schedule.data}
-        onSaved={saved}
-        onScheduleSaved={scheduleSaved}
-        onActivation={activationChanged}
-      />
-      <ToastRegion toast={toast} onDismiss={dismiss} />
-    </Frame>
+    <PersonFrame title={person.displayName}>
+      <div className="stack">
+        <AccountForm
+          person={person}
+          own={person.id === me.id}
+          lockRole={lastLeitung}
+          days={(schedule.data.upcoming ?? schedule.data).days}
+          onSaved={saved}
+        />
+        {keepsTime(person.role) && (
+          <ScheduleForm userId={person.id} schedule={schedule.data} onSaved={scheduleSaved} />
+        )}
+        <ActivationSection person={person} isLastLeitung={lastLeitung} onChanged={activationChanged} />
+      </div>
+    </PersonFrame>
   );
-}
-
-export default function PersonScreen({ userId }) {
-  if (userId === 'neu') return <Frame title="Neue Person"><NewPersonForm /></Frame>;
-  return <EditPerson userId={userId} />;
 }

@@ -1,49 +1,69 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
+import {
+  dayNumber, formatBalance, formatDayLong, formatDayMonth, formatDayShort, formatHours, formatRange,
+  weekdayShort,
+} from '../../lib/format.js';
 import { formatMinutes } from '../../lib/time.js';
 import {
   IconHoliday, IconMissing, IconPlus, IconSick, IconVacation,
 } from '../../ui/icons.jsx';
 import {
-  ABSENCE_NAMES, absences, breakMinutes, canAddTime, dayNumber, formatBalance, formatHours,
-  formatDayMonth, formatDayShort, formatRange, showsResult, weekdayShort, workEntries,
+  ABSENCE_NAMES, absences, breakMinutes, canAddTime, showsResult, workEntries,
 } from './day.js';
+import { useDayActions } from './dayActions.js';
 
 const STATE_ICONS = { vacation: IconVacation, sick: IconSick };
 
-function Entry({ label, onOpen, children }) {
-  if (!onOpen) return <div className="entry">{children}</div>;
-  return (
-    <button type="button" className="entry" aria-label={label} onClick={onOpen}>
+// The label names the day and what a tap does; the note stays readable as its description.
+function Entry({ label, note, onOpen, children }) {
+  const noteId = useId();
+  const content = (
+    <>
       {children}
+      {note && <span className="entry__note" id={noteId}>{note}</span>}
+    </>
+  );
+  if (!onOpen) return <div className="entry">{content}</div>;
+  return (
+    <button
+      type="button"
+      className="entry"
+      aria-label={label}
+      aria-describedby={note ? noteId : undefined}
+      onClick={onOpen}
+    >
+      {content}
     </button>
   );
 }
 
-function WorkEntry({ day, entry, actions }) {
+function WorkEntry({ day, entry }) {
+  const actions = useDayActions();
   const label = `${formatDayShort(day.date)}, ${entry.start} bis ${entry.end}, ändern`;
   return (
-    <Entry label={label} onOpen={actions && (() => actions.editEntry(day, entry))}>
+    <Entry label={label} note={entry.note} onOpen={actions && (() => actions.editEntry(day, entry))}>
       <span className="entry__time">{formatRange(entry)}</span>
-      {entry.note && <span className="entry__note">{entry.note}</span>}
     </Entry>
   );
 }
 
-function AbsenceEntry({ day, entry, actions }) {
+function AbsenceEntry({ day, entry }) {
+  const actions = useDayActions();
   const Icon = STATE_ICONS[entry.type];
   const name = ABSENCE_NAMES[entry.type];
   return (
     <Entry
       label={`${formatDayShort(day.date)}, ${name}, löschen`}
+      note={entry.note}
       onOpen={actions && (() => actions.removeAbsence(entry))}
     >
       <span className={`day__state day__state--${entry.type}`}><Icon />{name}</span>
-      {entry.note && <span className="entry__note">{entry.note}</span>}
     </Entry>
   );
 }
 
-function QuickButton({ day, actions }) {
+function QuickButton({ day }) {
+  const actions = useDayActions();
   return (
     <button
       type="button"
@@ -61,9 +81,10 @@ function Plan({ day }) {
   return day.scheduled && <p className="day__plan">Geplant {formatRange(day.scheduled)}</p>;
 }
 
-function DayMain({ day, isToday, own, actions }) {
+function DayMain({ day, isToday, own }) {
+  const actions = useDayActions();
   const blocks = workEntries(day).map((entry) => (
-    <WorkEntry key={entry.id} day={day} entry={entry} actions={actions} />
+    <WorkEntry key={entry.id} day={day} entry={entry} />
   ));
 
   switch (day.status) {
@@ -76,14 +97,14 @@ function DayMain({ day, isToday, own, actions }) {
         <>
           <p className="day__state day__state--missing"><IconMissing />Nicht eingetragen</p>
           <Plan day={day} />
-          {actions && day.scheduled && <QuickButton day={day} actions={actions} />}
+          {actions && day.scheduled && <QuickButton day={day} />}
         </>
       );
     case 'open':
       return (
         <>
           <Plan day={day} />
-          {actions && isToday && !own && day.scheduled && <QuickButton day={day} actions={actions} />}
+          {actions && isToday && !own && day.scheduled && <QuickButton day={day} />}
         </>
       );
     case 'holiday':
@@ -97,7 +118,7 @@ function DayMain({ day, isToday, own, actions }) {
       return (
         <>
           {absences(day).map((entry) => (
-            <AbsenceEntry key={entry.id} day={day} entry={entry} actions={actions} />
+            <AbsenceEntry key={entry.id} day={day} entry={entry} />
           ))}
           {blocks}
         </>
@@ -113,14 +134,21 @@ function Meta({ day }) {
   return <p className="day__meta">{parts.join(' · ')}</p>;
 }
 
+// Names a figure for screen readers; on screen the column head does that.
+function Figure({ label, children }) {
+  if (children === false || children === null) return null;
+  return <><span className="visually-hidden">{label} </span>{children}</>;
+}
+
 function addLabel(day) {
   if (day.status === 'missing') return 'Andere Zeit';
   return workEntries(day).length > 0 ? 'Weitere Zeit' : 'Zeit';
 }
 
 export default function DayRow({
-  day, today, own, actions, flash,
+  day, today, own, flash, takeFocus,
 }) {
+  const actions = useDayActions();
   const row = useRef(null);
   const isToday = day.date === today;
   const result = showsResult(day);
@@ -132,27 +160,38 @@ export default function DayRow({
   ].filter(Boolean).join(' ');
 
   useEffect(() => {
-    if (flash) row.current.focus({ preventScroll: true });
-  }, [flash]);
+    if (takeFocus) row.current.focus({ preventScroll: true });
+  }, [takeFocus]);
 
   return (
     <li ref={row} className={className} id={`d-${day.date}`} tabIndex={-1}>
       <p className="day__date">
-        <span className="day__wd">{weekdayShort(day.date)}</span>
-        <span className="day__num">{dayNumber(day.date)}</span>
+        <span className="day__wd" aria-hidden="true">{weekdayShort(day.date)}</span>
+        <span className="day__num" aria-hidden="true">{dayNumber(day.date)}</span>
+        <span className="visually-hidden">{formatDayLong(day.date)}</span>
       </p>
       <div className="day__main">
-        <DayMain day={day} isToday={isToday} own={own} actions={actions} />
+        <DayMain day={day} isToday={isToday} own={own} />
         <Meta day={day} />
       </div>
       <p className="day__fig day__fig--break">
-        {day.autoBreakMin > 0 && <><span className="auto">auto</span> </>}
-        {pause > 0 && formatMinutes(pause)}
+        <Figure label="Pause">
+          {pause > 0 && (
+            <>
+              {day.autoBreakMin > 0 && <><span className="auto">auto</span> </>}
+              {formatMinutes(pause)}
+            </>
+          )}
+        </Figure>
       </p>
-      <p className="day__fig day__fig--ist">{result && formatMinutes(day.creditedMin)}</p>
-      <p className="day__fig day__fig--soll">{day.targetMin > 0 && formatMinutes(day.targetMin)}</p>
+      <p className="day__fig day__fig--ist">
+        <Figure label="Ist">{result && formatMinutes(day.creditedMin)}</Figure>
+      </p>
+      <p className="day__fig day__fig--soll">
+        <Figure label="Soll">{day.targetMin > 0 && formatMinutes(day.targetMin)}</Figure>
+      </p>
       <p className={zero ? 'day__fig day__fig--saldo is-zero' : 'day__fig day__fig--saldo'}>
-        {result && formatBalance(day.balanceMin)}
+        <Figure label="Saldo">{result && formatBalance(day.balanceMin)}</Figure>
       </p>
       <div className="day__action">
         {actions && canAddTime(day, today) && (

@@ -20,6 +20,10 @@
   .group, .callout, .today, .summary { background: #fff; border: 1px solid #999; border-radius: 0; }
   .print-only { display: block !important; }
   a { color: #000; }
+
+  /* Team: no month stepper, no screen hints ("Ein Tipp auf den Namen …"), the flag in black. */
+  .stepper, .page > .section__footer { display: none !important; }
+  .flag { color: #000; }
 }
 
 .print-only { display: none; }

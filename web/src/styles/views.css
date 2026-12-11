@@ -48,10 +48,24 @@
 .change__title b { font-weight: 600; }
 .change__what { color: var(--label-2); font-weight: 400; }
 .change__what--delete { color: var(--danger); font-weight: 500; }
-.change__diff { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); font-size: var(--text-callout); }
+/*
+  Before → after as running text. No line break is allowed next to the arrow (nowrap on the
+  paragraph governs the joints between its children), so a long diff wraps inside the old or new
+  value and the arrow always leads the new value instead of dangling at a line end.
+*/
+.change__diff { white-space: nowrap; font-size: var(--text-callout); }
+.change__before,
+.change__after { white-space: normal; }
 .change__before { color: var(--label-3); text-decoration: line-through; text-decoration-color: var(--glyph-3); }
 .change__after { text-decoration: none; }
-.change__arrow { width: 0.875rem; height: 0.875rem; align-self: center; color: var(--glyph-3); }
+.change__arrow {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-inline: var(--space-2);
+  vertical-align: -0.05em;
+  color: var(--glyph-3);
+}
 .change__diff strong { font-weight: 650; }
 .change__note { font-size: var(--text-footnote); color: var(--label-2); }
 .change__by { font-size: var(--text-footnote); color: var(--label-3); margin-top: 2px; }
@@ -88,7 +102,6 @@
 .plan__day { font-weight: 600; }
 .plan__times { display: flex; align-items: center; gap: var(--space-2); }
 .plan__times .input { min-width: 0; width: 100%; text-align: center; padding-inline: var(--space-2); }
-.plan__times .input::-webkit-calendar-picker-indicator { display: none; }
 .plan__dash { color: var(--label-3); }
 .plan__target { text-align: right; font-weight: 500; }
 .plan__target.is-free { color: var(--label-3); font-weight: 400; }

@@ -1,5 +1,7 @@
 import { addMonths, monthOf } from '../../lib/date.js';
-import { formatBalance, monthName } from './day.js';
+import {
+  dayUnit, formatBalance, formatCount, monthName,
+} from '../../lib/format.js';
 
 export default function Summary({ data }) {
   const { month, today, vacation } = data;
@@ -23,8 +25,8 @@ export default function Summary({ data }) {
       <div className="summary__item">
         <h2 className="summary__label">Resturlaub {month.slice(0, 4)}</h2>
         <p className="summary__value">
-          {vacation.remaining}{' '}
-          <span className="summary__unit">{vacation.remaining === 1 ? 'Tag' : 'Tage'}</span>
+          {formatCount(vacation.remaining)}{' '}
+          <span className="summary__unit">{dayUnit(vacation.remaining)}</span>
         </p>
         <dl className="summary__lines">
           <div><dt>genommen</dt><dd>{vacation.taken}</dd></div>

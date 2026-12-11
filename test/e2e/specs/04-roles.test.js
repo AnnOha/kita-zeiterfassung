@@ -118,6 +118,7 @@ journey('Rollen und Rechte', (ctx) => {
   test('Team-Übersicht lässt sich drucken', async () => {
     const page = await ctx.signIn('traeger');
     await page.waitFor({ role: 'heading', level: 1, name: /^Team/ });
+    await page.waitFor({ role: 'link', name: /Anna Lindner/, within: { role: 'table' } });
     await page.evaluate(() => {
       window.__printed = 0;
       window.print = () => { window.__printed += 1; };

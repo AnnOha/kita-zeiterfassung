@@ -4,7 +4,7 @@
 
 const pad = (number) => String(number).padStart(2, '0');
 const parts = (text) => text.split('-').map(Number);
-const toUtc = (date) => {
+export const toUtc = (date) => {
   const [year, month, day = 1] = parts(date);
   return new Date(Date.UTC(year, month - 1, day));
 };
@@ -16,8 +16,17 @@ const monthYear = german({ month: 'long', year: 'numeric' });
 const longDate = german({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const weekdayLong = german({ weekday: 'long' });
 
-export function today(instant = new Date()) {
+// The calendar day of a point in time, in local time: 'YYYY-MM-DD'.
+export function localDate(instant) {
   return `${instant.getFullYear()}-${pad(instant.getMonth() + 1)}-${pad(instant.getDate())}`;
+}
+
+export const today = () => localDate(new Date());
+
+// ISO time stamp -> '07:14' in local time.
+export function formatClock(iso) {
+  const instant = new Date(iso);
+  return `${pad(instant.getHours())}:${pad(instant.getMinutes())}`;
 }
 
 export const monthOf = (date) => date.slice(0, 7);
@@ -45,11 +54,4 @@ export function formatDate(date, style = 'short') {
   if (style === 'long') return longDate.format(toUtc(date));
   const weekday = weekdayLong.format(toUtc(date)).slice(0, 2);
   return `${weekday} ${date.slice(8, 10)}.${date.slice(5, 7)}.`;
-}
-
-// ISO time stamp -> '10.12.2026 07:14' in local time.
-export function formatTimestamp(iso) {
-  const instant = new Date(iso);
-  const [year, month, day] = parts(today(instant));
-  return `${pad(day)}.${pad(month)}.${year} ${pad(instant.getHours())}:${pad(instant.getMinutes())}`;
 }

@@ -1,13 +1,15 @@
+import { useEffect, useRef } from 'react';
+import { formatDayLong, formatHours, formatRange } from '../../lib/format.js';
 import { IconCheck } from '../../ui/icons.jsx';
-import {
-  formatDayLong, formatHours, formatRange, workEntries,
-} from './day.js';
+import { workEntries } from './day.js';
+import { useDayActions } from './dayActions.js';
 
 function TimeSpan({ start, end }) {
   return <>{start}<span className="today__dash">–</span>{end}</>;
 }
 
-function Open({ day, actions }) {
+function Open({ day }) {
+  const actions = useDayActions();
   return (
     <>
       <div>
@@ -33,7 +35,8 @@ function Open({ day, actions }) {
   );
 }
 
-function Done({ day, actions }) {
+function Done({ day }) {
+  const actions = useDayActions();
   const blocks = workEntries(day);
   const single = blocks.length === 1;
   return (
@@ -62,12 +65,19 @@ function Done({ day, actions }) {
   );
 }
 
-// The most frequent action of the app: recording today as planned with one tap.
-export default function TodayCard({ day, actions, justDone }) {
+// Today in the own month: open with the planned times, or done with what was recorded.
+// takeFocus: the card's first button gets the focus (after "Wie geplant" and after taking it back),
+// also once the new state has arrived from the server.
+export default function TodayCard({ day, justDone, takeFocus }) {
+  const card = useRef(null);
+  useEffect(() => {
+    if (takeFocus) card.current?.querySelector('.today__actions button')?.focus();
+  }, [takeFocus, day.status]);
+
   if (day.status === 'open' && day.scheduled) {
     return (
-      <section className="today" aria-labelledby="today-title">
-        <Open day={day} actions={actions} />
+      <section className="today" aria-labelledby="today-title" ref={card}>
+        <Open day={day} />
       </section>
     );
   }
@@ -76,8 +86,9 @@ export default function TodayCard({ day, actions, justDone }) {
     <section
       className={justDone ? 'today today--done today--just-done' : 'today today--done'}
       aria-labelledby="today-title"
+      ref={card}
     >
-      <Done day={day} actions={actions} />
+      <Done day={day} />
     </section>
   );
 }

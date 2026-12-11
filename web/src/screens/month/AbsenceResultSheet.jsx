@@ -1,5 +1,5 @@
 import Sheet from '../../ui/Sheet.jsx';
-import { formatDayShort } from './day.js';
+import { formatDayShort } from '../../lib/format.js';
 
 // Shown when the server left out working days of the period, with its reason for each.
 export default function AbsenceResultSheet({ title, skipped, onClose }) {

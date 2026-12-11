@@ -1,9 +1,9 @@
 import { monthOf } from '../../lib/date.js';
-import { formatMinutes } from '../../lib/time.js';
-import DayRow from './DayRow.jsx';
 import {
   dayNumber, formatBalance, formatHours, monthName,
-} from './day.js';
+} from '../../lib/format.js';
+import { formatMinutes } from '../../lib/time.js';
+import DayRow from './DayRow.jsx';
 import { splitIntoWeeks, weekBalance } from './weeks.js';
 
 function weekTitle(number, days, month) {
@@ -13,7 +13,7 @@ function weekTitle(number, days, month) {
   return `KW ${number} · ${range} ${monthName(month)}`;
 }
 
-function Week({ number, days, data, own, actions, flashDate }) {
+function Week({ number, days, data, own, flash }) {
   const titleId = `kw-${number}`;
   const balance = weekBalance(days);
   return (
@@ -31,8 +31,8 @@ function Week({ number, days, data, own, actions, flashDate }) {
             day={day}
             today={data.today}
             own={own}
-            actions={actions}
-            flash={day.date === flashDate}
+            flash={day.date === flash?.date}
+            takeFocus={day.date === flash?.date && !flash.onCard}
           />
         ))}
       </ol>
@@ -63,7 +63,7 @@ function Totals({ month, today, totals }) {
   );
 }
 
-export default function DayList({ data, own, actions, flashDate }) {
+export default function DayList({ data, own, flash }) {
   const hasAutoBreak = data.days.some((day) => day.autoBreakMin > 0);
   return (
     <div className="days">
@@ -83,15 +83,14 @@ export default function DayList({ data, own, actions, flashDate }) {
           days={week.days}
           data={data}
           own={own}
-          actions={actions}
-          flashDate={flashDate}
+          flash={flash}
         />
       ))}
       <Totals month={data.month} today={data.today} totals={data.totals} />
       {hasAutoBreak && (
         <p className="section__footer">
-          <span className="auto">auto</span> = 30 Minuten Pause automatisch abgezogen, weil mehr
-          als 6 Stunden gearbeitet wurde.
+          <span className="auto">auto</span> = Pause automatisch abgezogen: 30 Minuten bei mehr als
+          6 Stunden, 45 Minuten bei mehr als 9 Stunden.
         </p>
       )}
     </div>

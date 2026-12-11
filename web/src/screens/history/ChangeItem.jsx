@@ -1,10 +1,9 @@
-import { weekdayName } from '../../lib/date.js';
-import { formatMinutes } from '../../lib/time.js';
-import { IconArrowRight } from '../../ui/icons.jsx';
-import { ROLE_NAMES } from '../people/roles.js';
 import {
-  ABSENCE_NAMES, formatDayShort, formatPlainDate, formatRange,
-} from './day.js';
+  formatBalance, formatDayShort, formatDays, formatNumericDate, weekParts,
+} from '../../lib/format.js';
+import { ROLE_NAMES } from '../../lib/roles.js';
+import { IconArrowRight } from '../../ui/icons.jsx';
+import { ABSENCE_NAMES } from '../month/day.js';
 
 const ACTIONS = { create: 'neu eingetragen', update: 'geändert', delete: 'gelöscht' };
 
@@ -15,22 +14,22 @@ const ACCOUNT_FIELDS = {
   active: 'Konto',
   vacationDays: 'Urlaubstage pro Jahr',
   startDate: 'Beginn',
-  endDate: 'Ende',
+  endDate: 'Letzter Arbeitstag',
   openingBalanceMin: 'Stundenstand bei Beginn',
   inactivePeriod: 'Inaktive Zeit',
   password: 'Passwort',
 };
 
-const dateOrDash = (date) => (date ? formatPlainDate(date) : '–');
+const dateOrDash = (date) => (date ? formatNumericDate(date) : '–');
 
 const ACCOUNT_VALUES = {
   role: (role) => ROLE_NAMES[role],
   active: (active) => (active ? 'aktiv' : 'deaktiviert'),
-  vacationDays: (days) => `${days} Tage`,
+  vacationDays: formatDays,
   startDate: dateOrDash,
   endDate: dateOrDash,
-  openingBalanceMin: (minutes) => formatMinutes(minutes, { sign: true }),
-  inactivePeriod: (period) => `${formatPlainDate(period.from)} bis ${formatPlainDate(period.to)}`,
+  openingBalanceMin: formatBalance,
+  inactivePeriod: (period) => `${formatNumericDate(period.from)} bis ${formatNumericDate(period.to)}`,
 };
 
 // One side of a work or absence entry. Parts that differ from the other side are set in bold.
@@ -45,21 +44,6 @@ function EntryState({ entry, other }) {
       {(entry.breakMin > 0 || differs('breakMin')) && <>, {mark('breakMin', `Pause ${entry.breakMin} Min.`)}</>}
     </>
   );
-}
-
-// Weekdays in a row with the same hours become one part: 'Mo–Do 08:00–16:00'.
-function weekParts(days) {
-  const parts = [];
-  for (const day of days.filter((each) => each.start)) {
-    const hours = formatRange(day);
-    const last = parts.at(-1);
-    if (last?.hours === hours && last.to === day.weekday - 1) last.to = day.weekday;
-    else parts.push({ from: day.weekday, to: day.weekday, hours });
-  }
-  const short = (weekday) => weekdayName(weekday).slice(0, 2);
-  return parts.map(({ from, to, hours }) => (
-    from === to ? `${short(from)} ${hours}` : `${short(from)}–${short(to)} ${hours}`
-  ));
 }
 
 function ScheduleState({ rule, other }) {
@@ -87,7 +71,7 @@ function State({ change, side }) {
 }
 
 function title(change) {
-  if (change.kind === 'schedule') return `Arbeitszeiten ab ${formatPlainDate(change.date)}`;
+  if (change.kind === 'schedule') return `Arbeitszeiten ab ${formatNumericDate(change.date)}`;
   if (change.kind === 'account') return ACCOUNT_FIELDS[change.field] ?? change.field;
   return formatDayShort(change.date);
 }

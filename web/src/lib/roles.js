@@ -8,4 +8,5 @@ export const ROLE_HELP = {
 
 export const ROLE_OPTIONS = Object.entries(ROLE_NAMES).map(([value, label]) => ({ value, label }));
 
+// The Träger only looks; everyone else records their own time.
 export const keepsTime = (role) => role !== 'traeger';

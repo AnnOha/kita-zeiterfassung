@@ -42,7 +42,8 @@ export async function login(page, username, password = DEMO_PASSWORD) {
   await page.fill('Benutzername', username);
   await page.fill('Passwort', password);
   await page.click({ role: 'button', name: 'Anmelden' });
-  await page.waitFor({ role: 'button', name: 'Abmelden' }, { timeout: 10_000 });
+  // Signed in: the navigation of the app is there (on phones without the log-out button).
+  await page.waitFor({ role: 'navigation', name: 'Bereiche' }, { timeout: 10_000 });
 }
 
 // The log-out button sits in the navigation (desktop) or on the account screen (phone).
@@ -59,8 +60,10 @@ export async function logout(page) {
 // The missing /favicon.ico is reported once by its own test (07-quality), not on every screen.
 export const isFaviconProblem = (problem) => /\/favicon\.ico\b/.test(problem.text);
 
-export async function expectNoConsoleProblems(page, where = '') {
-  const problems = page.takeConsoleProblems().filter((problem) => !isFaviconProblem(problem));
+// allow: RegExp for lines a test provokes on purpose (e.g. the 401 of an expired session).
+export async function expectNoConsoleProblems(page, where = '', { allow } = {}) {
+  const problems = page.takeConsoleProblems().filter((problem) => !isFaviconProblem(problem)
+    && !(allow && allow.test(problem.text)));
   assert.deepEqual(
     problems.map((problem) => `${problem.kind}: ${problem.text}`),
     [],

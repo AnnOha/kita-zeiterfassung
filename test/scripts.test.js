@@ -59,6 +59,9 @@ test('seed refuses to overwrite and creates the expected test data', (t) => {
   const meetings = column("SELECT note AS value FROM entries WHERE note = 'Dienstbesprechung'");
   const notes = column("SELECT DISTINCT note AS value FROM entries WHERE note <> '' ORDER BY 1");
   const entriesOn = (date) => column('SELECT id AS value FROM entries WHERE date = ?', date);
+  // Friday 31 October 2025 is Reformationstag in Lower Saxony (not in North Rhine-Westphalia):
+  // nobody works or takes a day off on it, unlike on the Thursday before.
+  const [onHoliday, dayBefore] = [entriesOn('2025-10-31'), entriesOn('2025-10-30')];
   const missing = ['2025-10', '2025-11']
     .flatMap((month) => overviewRows(db, month, { today, state: STATE }))
     .reduce((total, row) => total + row.missingDays, 0);
@@ -77,11 +80,9 @@ test('seed refuses to overwrite and creates the expected test data', (t) => {
   assert.deepEqual(notes,
     ['Abholung verspätet', 'Dienstbesprechung', 'Elterngespräch', 'krank nach Hause gegangen']);
   assert.ok(missing >= 1);
-  // Friday 31 October 2025 is Reformationstag in Lower Saxony (not in North Rhine-Westphalia):
-  // nobody works or takes a day off on it, unlike on the Thursday before.
   assert.equal(holidayName('2025-10-31', STATE), 'Reformationstag');
-  assert.deepEqual(entriesOn('2025-10-31'), []);
-  assert.ok(entriesOn('2025-10-30').length >= 3);
+  assert.deepEqual(onHoliday, []);
+  assert.ok(dayBefore.length >= 3);
 });
 
 test('seed --reset keeps the old database under a dated name', (t) => {

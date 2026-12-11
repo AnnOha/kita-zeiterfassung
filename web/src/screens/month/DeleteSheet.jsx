@@ -2,7 +2,8 @@ import { useMutation } from '../../app/hooks.js';
 import { api, errorMessage } from '../../lib/api.js';
 import ConfirmSheet from '../../ui/ConfirmSheet.jsx';
 import FormError from '../../ui/FormError.jsx';
-import { ABSENCE_NAMES, formatDayLong, formatRange } from './day.js';
+import { formatDayLong, formatRange } from '../../lib/format.js';
+import { ABSENCE_NAMES } from './day.js';
 
 // Asks before an entry is deleted: a block of work, or one day of vacation or sickness.
 export default function DeleteSheet({ entry, onDeleted, onClose }) {

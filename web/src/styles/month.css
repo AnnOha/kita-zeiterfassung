@@ -149,9 +149,11 @@
 
 /* ---------- Quick actions ---------- */
 
+/* As many equal columns as there are tiles (3, or 2 for the Träger), never an empty slot. */
 .actions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: var(--space-2);
 }
 
@@ -265,7 +267,7 @@
   display: grid;
   gap: 0;
   width: calc(100% + var(--space-4));
-  min-height: 2.25rem;
+  min-height: var(--touch);
   margin: 0 0 0 calc(-1 * var(--space-2));
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-s);
@@ -313,6 +315,11 @@
 .day--free .day__wd { color: var(--label-3); }
 
 .day--missing { background: var(--attention-tint); }
+/* On the orange tint: plan text in --label-2 (5.9:1 light, 6.1:1 dark), the quick button on a
+   plain surface so its blue text keeps 7:1 instead of falling to 3.8:1 in dark. */
+.day--missing .day__plan { color: var(--label-2); }
+.day--missing .day__quick { background: var(--surface); }
+.day--missing .day__quick:hover { background: color-mix(in srgb, var(--surface) 88%, var(--label)); }
 
 .day.is-today .day__num { background: var(--accent-fill); color: var(--on-accent); font-weight: 600; }
 .day.is-today .day__wd { color: var(--accent); }
@@ -363,11 +370,15 @@
   .day__fig--soll { grid-area: soll; color: var(--label-2); }
   .day__meta { display: none; }
 
+  .total__saldo { min-width: 4rem; margin-right: var(--touch); }
+}
+
+/* Only where a pointer can hover does "+" wait for the row; touch screens always show it. */
+@media screen and (min-width: 47.5em) and (hover: hover) {
   .day__add { opacity: 0; transition: opacity var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast); }
   .day:hover .day__add,
   .day:focus-within .day__add,
   .day--free .day__add,
-  .day--open .day__add { opacity: 1; }
-
-  .total__saldo { min-width: 4rem; margin-right: var(--touch); }
+  .day--open .day__add,
+  .day--missing .day__add { opacity: 1; }
 }

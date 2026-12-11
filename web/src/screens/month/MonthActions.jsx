@@ -1,11 +1,13 @@
 import { Link } from '../../app/router.jsx';
 import { IconCalendarPlus, IconHistory, IconPrint } from '../../ui/icons.jsx';
 
-// onAddAbsence is missing when the month may only be looked at.
-export default function MonthActions({ userId, month, onAddAbsence }) {
+// readOnly (Träger): no booking, and printing is the button in the header.
+export default function MonthActions({
+  userId, month, readOnly, onAddAbsence,
+}) {
   return (
     <ul className="actions">
-      {onAddAbsence && (
+      {!readOnly && (
         <li>
           <button type="button" className="action" onClick={onAddAbsence}>
             <IconCalendarPlus />
@@ -19,12 +21,14 @@ export default function MonthActions({ userId, month, onAddAbsence }) {
           <span>Änderungsverlauf</span>
         </Link>
       </li>
-      <li>
-        <button type="button" className="action" onClick={() => window.print()}>
-          <IconPrint />
-          <span>Drucken</span>
-        </button>
-      </li>
+      {!readOnly && (
+        <li>
+          <button type="button" className="action" onClick={() => window.print()}>
+            <IconPrint />
+            <span>Drucken</span>
+          </button>
+        </li>
+      )}
     </ul>
   );
 }

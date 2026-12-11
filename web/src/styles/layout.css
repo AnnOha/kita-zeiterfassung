@@ -134,6 +134,28 @@
   color: var(--label-3);
 }
 
+/*
+  Phones: the month stepper stays beside the title. Title and stepper share the first line
+  (the title may wrap within its column); anything else in the row gets its own line.
+*/
+@media screen and (max-width: 47.49em) {
+  .page-header__row:has(> .stepper) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+  }
+  .page-header__row:has(> .stepper) > .title { min-width: 0; overflow-wrap: break-word; }
+  .page-header__row:has(> .stepper) > :not(.title, .stepper) {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-left: 0;
+  }
+}
+
+@media screen and (max-width: 23.9em) {
+  .title { font-size: 1.75rem; }
+}
+
 .backlink {
   display: inline-flex;
   align-items: center;
@@ -162,7 +184,7 @@
   display: grid;
   place-items: center;
   width: var(--touch);
-  height: 2.5rem;
+  height: var(--touch);
   color: var(--accent);
   transition: background-color var(--duration-fast) var(--ease-out);
 }
@@ -179,12 +201,13 @@
   box-shadow: -1px 0 0 var(--separator-strong);
 }
 
+/* Light tints on top of the stepper's own fill keep the blue chevrons at 4.5:1 or more. */
 .stepper__btn:hover {
-  background: var(--fill);
+  background: var(--hover);
 }
 
 .stepper__btn:active {
-  background: var(--fill-2);
+  background: var(--fill);
 }
 
 .stepper__btn[aria-disabled="true"] {

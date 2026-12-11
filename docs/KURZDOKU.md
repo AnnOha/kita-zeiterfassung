@@ -102,7 +102,8 @@ dadurch sofort auf alle späteren Überträge.
 
 - **Tagessoll** = feste Zeit des Wochentags minus Pausenregel. Vor dem Beginn der Erfassung ist das
   Soll 0.
-- **Pausenregel**: 30 Minuten werden erst bei *mehr als* 6 Stunden abgezogen. Eine eingetragene
+- **Pausenregel**: 30 Minuten werden erst bei *mehr als* 6 Stunden abgezogen, 45 Minuten bei *mehr
+  als* 9 Stunden (ArbZG §4; vom Team ergänzt, im Plan stand nur die 6-Stunden-Regel). Eine eingetragene
   Pause wird angerechnet. Lücken zwischen Zeitblöcken ab 15 Minuten zählen als Pause. Ein einzelner
   Block über 6 Stunden braucht seine Pause aber in sich selbst; die Lücke vor einem Abendtermin
   ersetzt sie nicht.

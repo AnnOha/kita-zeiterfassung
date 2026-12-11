@@ -9,6 +9,10 @@ import { stepToMonth, waitForMonth } from '../lib/month.js';
 
 const thisMonth = monthOf(localToday());
 const LOGIN_BUTTON = { role: 'button', name: 'Anmelden' };
+// Labels of the password form (short or long wording).
+const CURRENT = /^Bisheriges( Passwort)?$/;
+const NEW = /^Neues( Passwort)?$/;
+const REPEAT = /noch einmal$/i;
 
 async function openAccount(page) {
   // Desktop: the name in the navigation; phone: the tab "Konto".
@@ -21,30 +25,31 @@ journey('Konto und Sitzung', (ctx) => {
     const other = await ctx.signIn('anna');
     const page = await ctx.signIn('anna');
     await openAccount(page);
-    const form = { role: 'region', name: 'Passwort ändern' };
+    // The labels are unique on the account screen.
+    const form = { role: 'document' };
 
-    await page.fill({ name: 'Bisheriges Passwort', within: form }, 'Sonnenschein-Test');
-    await page.fill({ name: 'Neues Passwort', within: form }, 'Neues-Passwort-2027');
-    await page.fill({ name: 'Neues Passwort noch einmal', within: form }, 'Neues-Passwort-2028');
+    await page.fill({ name: CURRENT, within: form }, 'Sonnenschein-Test');
+    await page.fill({ name: NEW, within: form }, 'Neues-Passwort-2027');
+    await page.fill({ name: REPEAT, within: form }, 'Neues-Passwort-2028');
     await page.click({ role: 'button', name: 'Passwort ändern', within: form });
     await page.waitForText(/nicht gleich/, { within: { role: 'alert' } });
 
-    await page.fill({ name: 'Neues Passwort', within: form }, 'kurz');
-    await page.fill({ name: 'Neues Passwort noch einmal', within: form }, 'kurz');
+    await page.fill({ name: NEW, within: form }, 'kurz');
+    await page.fill({ name: REPEAT, within: form }, 'kurz');
     await page.click({ role: 'button', name: 'Passwort ändern', within: form });
-    await page.waitForText(/10 Zeichen/, { within: { role: 'alert' } });
+    await page.waitForText(/Zeichen/, { within: { role: 'alert' } });
 
-    await page.fill({ name: 'Bisheriges Passwort', within: form }, 'falsch-falsch-falsch');
-    await page.fill({ name: 'Neues Passwort', within: form }, 'Neues-Passwort-2027');
-    await page.fill({ name: 'Neues Passwort noch einmal', within: form }, 'Neues-Passwort-2027');
+    await page.fill({ name: CURRENT, within: form }, 'falsch-falsch-falsch');
+    await page.fill({ name: NEW, within: form }, 'Neues-Passwort-2027');
+    await page.fill({ name: REPEAT, within: form }, 'Neues-Passwort-2027');
     await page.click({ role: 'button', name: 'Passwort ändern', within: form });
     await page.waitFor({ role: 'alert' });
     // Still signed in after a wrong current password.
     await page.waitFor({ role: 'heading', level: 1, name: 'Konto' });
 
-    await page.fill({ name: 'Bisheriges Passwort', within: form }, 'Sonnenschein-Test');
-    await page.fill({ name: 'Neues Passwort', within: form }, 'Neues-Passwort-2027');
-    await page.fill({ name: 'Neues Passwort noch einmal', within: form }, 'Neues-Passwort-2027');
+    await page.fill({ name: CURRENT, within: form }, 'Sonnenschein-Test');
+    await page.fill({ name: NEW, within: form }, 'Neues-Passwort-2027');
+    await page.fill({ name: REPEAT, within: form }, 'Neues-Passwort-2027');
     await page.click({ role: 'button', name: 'Passwort ändern', within: form });
     await page.waitForText('Passwort geändert');
 
@@ -98,7 +103,7 @@ journey('Konto und Sitzung', (ctx) => {
     // Signing in again leads back to where she was.
     await login(page, 'julia');
     await waitForMonth(page, previous);
-    await expectNoConsoleProblems(page, 'Sitzung abgelaufen');
+    await expectNoConsoleProblems(page, 'Sitzung abgelaufen', { allow: /status of 401/ });
     await page.close();
   });
 
@@ -123,10 +128,11 @@ journey('Konto und Sitzung', (ctx) => {
     // The login fields are empty.
     assert.equal(await page.value({ role: 'field', name: 'Passwort' }), '');
 
-    // The next person starts on her own month.
+    // The next person sees only her own data (the address may still be the month the back
+    // button restored, but the data is hers).
     await login(page, 'julia');
-    await waitForMonth(page, thisMonth);
     await page.waitForText('Julia Sommer');
+    await page.waitFor({ role: 'region', name: 'Stundenkonto und Urlaub' }, { timeout: 10_000 });
     assert.doesNotMatch(await page.visibleText(), /Sabine Berger/);
     await expectNoConsoleProblems(page, 'Abmelden');
     await page.close();

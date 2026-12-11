@@ -2,13 +2,13 @@ import { useQuery } from '../app/hooks.js';
 import { Link } from '../app/router.jsx';
 import { useSession } from '../app/session.jsx';
 import { formatMonth, monthOf, today } from '../lib/date.js';
+import { formatDays, formatNumericDate, monthName as nameOfMonth } from '../lib/format.js';
 import { formatMinutes } from '../lib/time.js';
 import Avatar from '../ui/Avatar.jsx';
 import { IconPrint } from '../ui/icons.jsx';
 import LoadError from '../ui/LoadError.jsx';
 import Loading from '../ui/Loading.jsx';
 import MonthStepper from '../ui/MonthStepper.jsx';
-import { formatDays, formatNumericDate } from './people/format.js';
 
 function TeamRow({ row, month, monthName, ownId }) {
   const link = row.userId === ownId
@@ -38,7 +38,7 @@ function TeamRow({ row, month, monthName, ownId }) {
 }
 
 function TeamTable({ rows, month, ownId }) {
-  const monthName = formatMonth(month).split(' ')[0];
+  const monthName = nameOfMonth(month);
   return (
     <div className="group">
       <table className="table">

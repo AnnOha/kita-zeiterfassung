@@ -1,10 +1,15 @@
 import { useState } from 'react';
 import { useMutation } from '../../app/hooks.js';
 import { api, errorMessage } from '../../lib/api.js';
-import { formatDayShort, formatRange } from './day.js';
+import { formatDayShort, formatRange } from '../../lib/format.js';
+
+// The toast with "Rückgängig" can outlive the month it was shown on (the month was changed in
+// between). Taking an entry back is therefore announced here, to whichever month is on screen:
+// event.detail = { userId, date }.
+export const undoneEntries = new EventTarget();
 
 // "Wie geplant": books the planned times of a day without asking, and offers to take it back.
-// onChanged(date, booked) runs after every change; booked is true for the new entry.
+// onChanged(date, 'booked') runs after booking.
 export default function useQuickEntry({
   userId, today, onChanged, showToast,
 }) {
@@ -14,7 +19,7 @@ export default function useQuickEntry({
     try {
       await api.del(`/entries/${entry.id}`);
       showToast({ text: 'Gelöscht.' });
-      onChanged(entry.date);
+      undoneEntries.dispatchEvent(new CustomEvent('undone', { detail: { userId, date: entry.date } }));
     } catch (error) {
       showToast({ text: errorMessage(error), error: true });
     }
@@ -31,7 +36,7 @@ export default function useQuickEntry({
         text: `${when} eingetragen: ${formatRange(entry)}`,
         action: { label: 'Rückgängig', run: () => undo(entry) },
       });
-      onChanged(day.date, true);
+      onChanged(day.date, 'booked');
     } catch (error) {
       showToast({ text: errorMessage(error), error: true });
     } finally {

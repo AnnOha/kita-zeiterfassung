@@ -73,7 +73,10 @@ button.row:active { background: var(--fill); }
 .row__title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row__sub { font-size: var(--text-callout); color: var(--label-2); }
 .row__value { color: var(--label-2); white-space: nowrap; }
-.row__chevron { width: 1.125rem; height: 1.125rem; color: var(--glyph-3); }
+/* Rows sit in groups with overflow: hidden; an outside ring would be cut off at the edges. */
+.group .row:focus-visible { outline-offset: -3px; }
+/* As specific as `.row > .icon`, so the chevron stays grey and small. */
+.row > .row__chevron { width: 1.125rem; height: 1.125rem; color: var(--glyph-3); }
 .row--danger { color: var(--danger); }
 .row--danger > .icon { color: var(--danger); }
 
@@ -132,11 +135,13 @@ button.row:active { background: var(--fill); }
 .callout__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-3) var(--space-2);
   margin-top: var(--space-2);
 }
 
+/* 32 px to look at, 44 px to hit: the invisible ::after reaches 6 px above and below. */
 .chip {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 2rem;
@@ -147,6 +152,7 @@ button.row:active { background: var(--fill); }
   font-size: var(--text-callout);
   font-weight: 600;
 }
+.chip::after { content: ""; position: absolute; inset: -0.375rem 0; }
 
 .callout--attention .chip { background: var(--attention-tint); color: var(--attention); }
 
@@ -208,6 +214,8 @@ button.row:active { background: var(--fill); }
 .person-cell::after { content: ""; position: absolute; inset: 0; }
 
 .flag { color: var(--attention); font-weight: 600; white-space: nowrap; }
+
+.section__footer .auto { color: var(--label-2); }
 
 @media screen and (max-width: 47.49em) {
   .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

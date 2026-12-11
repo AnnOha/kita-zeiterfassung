@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { useQuery } from '../app/hooks.js';
 import { Link } from '../app/router.jsx';
+import { formatDays, formatNumericDate } from '../lib/format.js';
+import { ROLE_NAMES, keepsTime } from '../lib/roles.js';
 import Avatar from '../ui/Avatar.jsx';
 import { IconChevronRight, IconPlus } from '../ui/icons.jsx';
 import LoadError from '../ui/LoadError.jsx';
 import Loading from '../ui/Loading.jsx';
-import ToastRegion, { useToast } from '../ui/Toast.jsx';
+import { useToast } from '../ui/Toast.jsx';
 import ClosureSheet from './people/ClosureSheet.jsx';
-import { formatDays, formatNumericDate } from './people/format.js';
-import { ROLE_NAMES, keepsTime } from './people/roles.js';
 
 function describe(person) {
   if (!keepsTime(person.role)) return ROLE_NAMES[person.role];
@@ -48,7 +48,7 @@ function PeopleGroup({ title, people }) {
 
 function ClosureCard({ users }) {
   const [open, setOpen] = useState(false);
-  const { toast, show, dismiss } = useToast();
+  const { show } = useToast();
 
   function booked(text) {
     setOpen(false);
@@ -61,7 +61,6 @@ function ClosureCard({ users }) {
       <p>Trägt für alle aktiven Personen auf einmal Urlaub ein. Wochenenden, freie Tage und Feiertage bleiben leer.</p>
       <button type="button" className="btn" onClick={() => setOpen(true)}>Zeitraum eintragen</button>
       {open && <ClosureSheet users={users} onClose={() => setOpen(false)} onBooked={booked} />}
-      <ToastRegion toast={toast} onDismiss={dismiss} />
     </section>
   );
 }
@@ -90,7 +89,7 @@ export default function PeopleScreen() {
       <header className="page-header">
         <div className="page-header__row">
           <h1 className="title">Personen</h1>
-          <Link to="person" params={{ userId: 'neu' }} className="btn btn--primary page-header__action">
+          <Link to="new-person" className="btn btn--primary page-header__action">
             <IconPlus />
             Person anlegen
           </Link>

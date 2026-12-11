@@ -2,7 +2,7 @@ import { Link } from '../../app/router.jsx';
 import { monthOf, today } from '../../lib/date.js';
 import { IconChevronLeft, IconEye, IconPrint } from '../../ui/icons.jsx';
 import MonthStepper from '../../ui/MonthStepper.jsx';
-import { monthName } from './day.js';
+import { monthName } from '../../lib/format.js';
 
 // own: the signed-in person's month. Otherwise someone else's, opened from the team.
 export default function MonthHeader({

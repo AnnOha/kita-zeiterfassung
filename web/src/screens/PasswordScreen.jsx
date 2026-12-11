@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useMutation } from '../app/hooks.js';
 import { useSession } from '../app/session.jsx';
-import { ApiError, api, errorMessage } from '../lib/api.js';
+import { InputError, api, errorMessage } from '../lib/api.js';
+import { ROLE_NAMES } from '../lib/roles.js';
 import Avatar from '../ui/Avatar.jsx';
 import FieldRow from '../ui/FieldRow.jsx';
 import FormError from '../ui/FormError.jsx';
 import { IconLogout } from '../ui/icons.jsx';
-import ToastRegion, { useToast } from '../ui/Toast.jsx';
-import { ROLE_NAMES } from './people/roles.js';
+import { useToast } from '../ui/Toast.jsx';
 
 const EMPTY = { currentPassword: '', newPassword: '', repeat: '' };
 
@@ -42,26 +42,17 @@ function PasswordInput({ label, name, values, setValues, error, autoComplete }) 
   );
 }
 
-// The server keeps the session that changed the password. Should it end anyway, signing in
-// again with the new password is the way back.
+// The server keeps the session that changed the password and ends all others.
 function PasswordForm({ onChanged }) {
-  const { logout } = useSession();
   const [values, setValues] = useState(EMPTY);
 
   const change = useMutation(async () => {
     if (values.newPassword !== values.repeat) {
-      throw new ApiError('Die beiden neuen Passwörter sind nicht gleich.', 0, 'repeat');
+      throw new InputError('Die beiden neuen Passwörter sind nicht gleich.', 'repeat');
     }
     await api.post('/password', {
       currentPassword: values.currentPassword, newPassword: values.newPassword,
     });
-    try {
-      await api.get('/me', { allowUnauthorized: true });
-    } catch (failure) {
-      if (failure.status !== 401) throw failure;
-      await logout();
-      return;
-    }
     setValues(EMPTY);
     onChanged();
   });
@@ -79,9 +70,9 @@ function PasswordForm({ onChanged }) {
         <h2 className="section__title" id="password-title">Passwort ändern</h2>
         <FormError message={change.error && errorMessage(change.error)} />
         <div className="fields">
-          <PasswordInput label="Bisheriges" name="currentPassword" autoComplete="current-password" {...inputProps} />
-          <PasswordInput label="Neues" name="newPassword" autoComplete="new-password" {...inputProps} />
-          <PasswordInput label="Noch einmal" name="repeat" autoComplete="new-password" {...inputProps} />
+          <PasswordInput label="Bisheriges Passwort" name="currentPassword" autoComplete="current-password" {...inputProps} />
+          <PasswordInput label="Neues Passwort" name="newPassword" autoComplete="new-password" {...inputProps} />
+          <PasswordInput label="Neues Passwort noch einmal" name="repeat" autoComplete="new-password" {...inputProps} />
         </div>
         <p className="fields__footer">Mindestens 10 Zeichen. Ein kurzer Satz lässt sich gut merken.</p>
       </section>
@@ -99,7 +90,6 @@ function SignOut() {
   const signOut = useMutation(logout);
   return (
     <section className="section">
-      <FormError message={signOut.error && errorMessage(signOut.error)} />
       <ul className="group">
         <li>
           <button
@@ -120,7 +110,7 @@ function SignOut() {
 
 export default function PasswordScreen() {
   const { user } = useSession();
-  const { toast, show, dismiss } = useToast();
+  const { show } = useToast();
   return (
     <div className="page page--narrow">
       <header className="page-header">
@@ -131,7 +121,6 @@ export default function PasswordScreen() {
         <PasswordForm onChanged={() => show({ text: 'Passwort geändert.' })} />
         <SignOut />
       </div>
-      <ToastRegion toast={toast} onDismiss={dismiss} />
     </div>
   );
 }

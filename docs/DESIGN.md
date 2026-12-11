@@ -265,7 +265,7 @@ Träger: nur „Änderungsverlauf“ und „Drucken“; am Handy `actions` dann 
     <div class="total"><p class="total__label">Summe bisher</p><p class="total__detail">45:22 von 51:00 Std.</p><p class="total__saldo num">−5:38</p></div>
     <div class="total total--plain"><p class="total__label">Soll im ganzen Dezember</p><p class="total__detail">166:30 Std.</p></div>
   </div>
-  <p class="section__footer"><span class="auto">auto</span> = 30 Minuten Pause automatisch abgezogen, weil mehr als 6 Stunden gearbeitet wurde.</p>
+  <p class="section__footer"><span class="auto">auto</span> = Pause automatisch abgezogen: 30 Minuten bei mehr als 6 Stunden, 45 Minuten bei mehr als 9 Stunden.</p>
 </div>
 ```
 Wochensumme: Summe `balanceMin` der gezählten Tage der Woche; leer lassen, wenn keiner zählt. Summenzeile nur im laufenden und in vergangenen Monaten („Summe bisher“ bzw. „Summe November“).
@@ -345,7 +345,7 @@ Arbeitszeiten:
   <li class="plan__row"><span class="plan__day">Mi</span><div class="plan__times">…leer…</div><span class="plan__target is-free">frei</span></li>
   <li class="plan__row plan__total"><span></span><span class="plan__day">Wochensoll</span><span class="plan__target">36:00</span></li>
 </ul>
-<p class="fields__footer">Leer = freier Tag. Bei mehr als 6 Stunden gehen 30 Minuten Pause ab.</p>
+<p class="fields__footer">Leer = freier Tag. Bei mehr als 6 Stunden gehen 30 Minuten Pause ab, bei mehr als 9 Stunden 45 Minuten.</p>
 <button type="button" class="btn btn--plain">Montag für Dienstag bis Freitag übernehmen</button>
 <div class="fields"> … Gilt ab (input--date), vorbelegt mit dem nächsten Monatsersten … </div>
 <p class="fields__footer">Frühere Monate bleiben, wie sie sind.</p>

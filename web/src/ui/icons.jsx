@@ -1,10 +1,7 @@
 // Line icons for the interface. Drawn on a 24 x 24 grid with a 1.75 stroke, round ends and joins.
 // They take their colour from the text colour (currentColor) and are decorative: the text next to
 // an icon says the same thing. An icon alone needs an aria-label on its button, never on the icon.
-//
 // Size comes from CSS (.icon, or the component that holds it). Pass className to add classes.
-// The generator for the static mockups reads the elements between <Icon> tags, so keep them to
-// plain path / circle / rect / line with numeric attributes.
 
 function Icon({ className = '', children, ...rest }) {
   return (
@@ -107,13 +104,6 @@ export const IconCalendarPlus = (props) => (
   </Icon>
 );
 
-export const IconTrash = (props) => (
-  <Icon {...props}>
-    <path d="M4.5 7h15M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7" />
-    <path d="M6.5 7l.8 11a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9l.8-11M10 11v5M14 11v5" />
-  </Icon>
-);
-
 export const IconLogout = (props) => (
   <Icon {...props}>
     <path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14M10 12h10M16.5 8.5 20 12l-3.5 3.5" />
@@ -172,13 +162,6 @@ export const IconInfo = (props) => (
 export const IconOffline = (props) => (
   <Icon {...props}>
     <path d="M3 9.2a13 13 0 0 1 4.2-2.6M21 9.2a13 13 0 0 0-8-3.1M6.2 12.6a8 8 0 0 1 2.6-1.6M17.8 12.6a8 8 0 0 0-3-1.8M9.5 16a4 4 0 0 1 5 0M12 19.2v.1M4 4l16 16" />
-  </Icon>
-);
-
-export const IconClock = (props) => (
-  <Icon {...props}>
-    <circle cx="12" cy="12" r="8.8" />
-    <path d="M12 7.5V12l3 2" />
   </Icon>
 );
 

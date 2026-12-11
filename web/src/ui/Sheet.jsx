@@ -1,4 +1,6 @@
-import { useEffect, useId, useRef } from 'react';
+import {
+  useEffect, useEffectEvent, useId, useRef,
+} from 'react';
 import { IconClose } from './icons.jsx';
 
 // Opens as a modal dialog while it is mounted. Escape and the close button call onClose; the parent
@@ -8,12 +10,8 @@ export default function Sheet({
   title, subtitle, variant, onClose, onSubmit, footer, children,
 }) {
   const dialog = useRef(null);
-  const latestOnClose = useRef(onClose);
   const titleId = useId();
-
-  useEffect(() => {
-    latestOnClose.current = onClose;
-  });
+  const closedByBrowser = useEffectEvent(() => onClose());
 
   // Unmounting closes the dialog without reporting it. The close event arrives later, so a
   // dialog that was opened again in the meantime (React's StrictMode remounts) ignores it.
@@ -22,7 +20,7 @@ export default function Sheet({
     const element = dialog.current;
     const opener = document.activeElement;
     const closed = () => {
-      if (!element.open) latestOnClose.current();
+      if (!element.open) closedByBrowser();
     };
     element.addEventListener('close', closed);
     element.showModal();

@@ -1,22 +1,14 @@
-import { useQuery } from '../../app/hooks.js';
+import { usePerson } from '../../app/hooks.js';
+import { formatNumericDate } from '../../lib/format.js';
 import { IconCalendar } from '../../ui/icons.jsx';
-import { formatPlainDate } from './day.js';
-
-function useStartDate(userId, own, ownStartDate) {
-  const { data } = useQuery(own ? null : '/users');
-  if (own) return ownStartDate;
-  return data?.users.find((person) => person.id === userId)?.startDate;
-}
 
 // The whole month lies before the person's first day.
-export default function NotStarted({
-  userId, own, ownStartDate, name, today,
-}) {
-  const startDate = useStartDate(userId, own, ownStartDate);
+export default function NotStarted({ userId, name, today }) {
+  const startDate = usePerson(userId)?.startDate;
   if (!startDate) return null;
   const started = startDate <= today
-    ? `${name} hat am ${formatPlainDate(startDate)} angefangen.`
-    : `${name} fängt am ${formatPlainDate(startDate)} an.`;
+    ? `${name} hat am ${formatNumericDate(startDate)} angefangen.`
+    : `${name} fängt am ${formatNumericDate(startDate)} an.`;
   return (
     <div className="empty">
       <IconCalendar />

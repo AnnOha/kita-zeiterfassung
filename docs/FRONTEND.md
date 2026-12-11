@@ -5,8 +5,8 @@ Verbindlich für alle, die in `web/src/` arbeiten.
 ## Ordner
 
 ```
-web/src/lib/        api.js, time.js, date.js          (reine Funktionen, ohne React)
-web/src/app/        session.jsx, router.jsx, hooks.js (Anmeldung, Navigation, Datenladen)
+web/src/lib/        api.js, time.js, date.js, format.js, roles.js  (reine Funktionen, ohne React)
+web/src/app/        session.jsx, router.jsx, routes.js, hooks.js   (Anmeldung, Navigation, Datenladen)
 web/src/screens/    eine Datei oder ein Ordner je Ansicht
 web/src/ui/         gemeinsame Bausteine (Sheet, Liste, Feld, Segment, Knopf), icons.jsx
 web/src/styles/     CSS
@@ -39,15 +39,19 @@ formatDate('2026-12-10', 'short' | 'long') // 'Do 10.12.' / 'Donnerstag, 10. Dez
 
 ```js
 useSession()        // { user, login(username, password), logout() }; user null = abgemeldet
-useRoute()          // { name, params }
-navigate(name, params)
+navigate(name, params, { replace })   // Bildschirme bekommen name und params als Props
 <Link to={name} params={...}>
+matchRoute(path, user), startRoute(user), hrefFor(name, params)   // app/routes.js, getestet
 useQuery(path)      // { data, error, loading, reload }; path null = nichts laden; veraltete Antworten werden verworfen
-useMutation(fn)     // { run(...args) -> Promise, pending, error }; während pending kein zweiter Aufruf
+useMutation(fn)     // { run(...args) -> Promise<boolean>, pending, error }; während pending kein zweiter Aufruf
+usePerson(userId)   // eine Person aus /users
 ```
 
+Anzeigeformate (Datum, Tage, Stunden, Wochenbeschreibung) stehen nur in `lib/format.js`, die
+Pausenvorschau nur in `lib/time.js` (`workedMinutes`), Rollennamen nur in `lib/roles.js`.
+
 Routen: `login`, `month` (`{ month? }`, eigene Person), `person-month` (`{ userId, month? }`),
-`history` (`{ userId, month }`), `team` (`{ month? }`), `people`, `person` (`{ userId | 'neu' }`),
-`password`.
+`history` (`{ userId, month }`), `team` (`{ month? }`), `people`, `person` (`{ userId }`),
+`new-person` (`#/personen/neu`), `password`.
 
 Fehler mit `field` markieren das Feld mit diesem Namen; sonst Meldung über dem Formular.

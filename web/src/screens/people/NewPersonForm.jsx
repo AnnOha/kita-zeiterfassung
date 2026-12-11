@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { useMutation } from '../../app/hooks.js';
 import { Link, navigate } from '../../app/router.jsx';
 import { api, errorMessage } from '../../lib/api.js';
+import { keepsTime } from '../../lib/roles.js';
 import FormError from '../../ui/FormError.jsx';
 import AccountFields from './AccountFields.jsx';
 import { draftFrom, toAccountBody } from './account.js';
 import { DEFAULT_WEEK } from './hours.js';
-import { keepsTime } from './roles.js';
 import WeekEditor from './WeekEditor.jsx';
 
 export default function NewPersonForm() {
@@ -30,7 +30,7 @@ export default function NewPersonForm() {
       <FormError message={create.error && errorMessage(create.error)} />
       <AccountFields draft={draft} setDraft={setDraft} error={create.error} days={days} isNew />
       {keepsTime(draft.role) && (
-        <WeekEditor days={days} onChange={setDays} showProblems={create.error?.field === 'days'} />
+        <WeekEditor days={days} onChange={setDays} error={create.error} />
       )}
       <div className="form-actions">
         <button type="submit" className="btn btn--primary btn--large" aria-busy={create.pending || undefined}>
