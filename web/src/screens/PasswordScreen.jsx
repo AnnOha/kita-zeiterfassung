@@ -25,7 +25,10 @@ function Profile({ user }) {
   );
 }
 
-function PasswordInput({ label, name, values, setValues, error, autoComplete }) {
+// label: the short visible text of the design; fullName: what a screen reader says.
+function PasswordInput({
+  label, fullName, name, values, setValues, error, autoComplete,
+}) {
   const id = `password-${name}`;
   return (
     <FieldRow label={label} id={id}>
@@ -33,6 +36,7 @@ function PasswordInput({ label, name, values, setValues, error, autoComplete }) 
         className="input"
         id={id}
         type="password"
+        aria-label={fullName}
         autoComplete={autoComplete}
         aria-invalid={error?.field === name || undefined}
         value={values[name]}
@@ -68,20 +72,22 @@ function PasswordForm({ onChanged }) {
 
   const inputProps = { values, setValues, error: change.error };
   return (
+    // The whole form is the region "Passwort ändern", the button included.
     <form
       className="stack stack--tight"
+      aria-labelledby="password-title"
       onSubmit={(event) => {
         event.preventDefault();
         change.run();
       }}
     >
-      <section className="section" aria-labelledby="password-title">
+      <section className="section">
         <h2 className="section__title" id="password-title">Passwort ändern</h2>
         <FormError message={change.error && errorMessage(change.error)} />
         <div className="fields">
-          <PasswordInput label="Bisheriges" name="currentPassword" autoComplete="current-password" {...inputProps} />
-          <PasswordInput label="Neues" name="newPassword" autoComplete="new-password" {...inputProps} />
-          <PasswordInput label="Noch einmal" name="repeat" autoComplete="new-password" {...inputProps} />
+          <PasswordInput label="Bisheriges" fullName="Bisheriges Passwort" name="currentPassword" autoComplete="current-password" {...inputProps} />
+          <PasswordInput label="Neues" fullName="Neues Passwort" name="newPassword" autoComplete="new-password" {...inputProps} />
+          <PasswordInput label="Noch einmal" fullName="Neues Passwort noch einmal" name="repeat" autoComplete="new-password" {...inputProps} />
         </div>
         <p className="fields__footer">Mindestens 10 Zeichen. Ein kurzer Satz lässt sich gut merken.</p>
       </section>

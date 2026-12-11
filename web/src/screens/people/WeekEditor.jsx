@@ -36,7 +36,10 @@ function PlanRow({ day, showProblems, onTime }) {
 }
 
 // The section "Feste Arbeitszeiten". days: all seven ScheduleDays; a day off has start and end null.
-export default function WeekEditor({ days, onChange, showProblems = false }) {
+// region: false when a surrounding form is already the region of that name (ScheduleForm).
+export default function WeekEditor({
+  days, onChange, showProblems = false, region = true,
+}) {
   function setTime(weekday, key, value) {
     onChange(days.map((day) => (day.weekday === weekday ? { ...day, [key]: value || null } : day)));
   }
@@ -50,7 +53,7 @@ export default function WeekEditor({ days, onChange, showProblems = false }) {
 
   return (
     <>
-      <section className="section" aria-labelledby="week-section">
+      <section className="section" aria-labelledby={region ? 'week-section' : undefined}>
         <h2 className="section__title" id="week-section">Feste Arbeitszeiten</h2>
         <ul className="group">
           {days.map((day) => (

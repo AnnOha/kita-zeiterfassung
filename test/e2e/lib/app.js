@@ -42,7 +42,9 @@ export async function login(page, username, password = DEMO_PASSWORD) {
   await page.fill('Benutzername', username);
   await page.fill('Passwort', password);
   await page.click({ role: 'button', name: 'Anmelden' });
-  await page.waitFor({ role: 'button', name: 'Abmelden' }, { timeout: 10_000 });
+  // Signed in once the navigation is there. "Abmelden" is not a sign: on the phone it sits on
+  // the account screen, not in the month view (design/mein-monat.html, design/konto.html).
+  await page.waitFor({ role: 'navigation', name: 'Bereiche' }, { timeout: 10_000 });
 }
 
 // The log-out button sits in the navigation (desktop) or on the account screen (phone).
