@@ -12,7 +12,7 @@ test('login sets a protected cookie and never returns the password hash', async 
   assert.equal(response.status, 200);
   assert.deepEqual(Object.keys(response.body.user), [
     'id', 'username', 'displayName', 'role', 'active', 'vacationDays', 'startDate',
-    'openingBalanceMin',
+    'openingBalanceMin', 'endDate',
   ]);
   const cookie = response.headers.get('set-cookie');
   assert.match(cookie, /^kita_session=[\w-]{43}; HttpOnly; SameSite=Strict; Path=\/$/);

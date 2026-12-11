@@ -63,6 +63,8 @@ test('seed refuses to overwrite and creates the expected test data', (t) => {
     .flatMap((month) => overviewRows(db, month, { today, state: STATE }))
     .reduce((total, row) => total + row.missingDays, 0);
   const [earliest] = column('SELECT MIN(date) AS value FROM entries');
+  const onReformationDay = entriesOn('2025-10-31');
+  const onThursdayBefore = entriesOn('2025-10-30');
   // Windows cannot delete the temporary folder while the database is open.
   db.close();
 
@@ -80,8 +82,8 @@ test('seed refuses to overwrite and creates the expected test data', (t) => {
   // Friday 31 October 2025 is Reformationstag in Lower Saxony (not in North Rhine-Westphalia):
   // nobody works or takes a day off on it, unlike on the Thursday before.
   assert.equal(holidayName('2025-10-31', STATE), 'Reformationstag');
-  assert.deepEqual(entriesOn('2025-10-31'), []);
-  assert.ok(entriesOn('2025-10-30').length >= 3);
+  assert.deepEqual(onReformationDay, []);
+  assert.ok(onThursdayBefore.length >= 3);
 });
 
 test('seed --reset keeps the old database under a dated name', (t) => {

@@ -224,8 +224,12 @@ test('an entry is not saved if its log record cannot be written', async (t) => {
 });
 
 test('the Leitung books the summer closure for all active staff', async (t) => {
-  const { login, users, add } = await setup(t);
-  await add({ date: '2026-08-03' });
+  const { db, login, users } = await setup(t);
+  // Work cannot be entered for future days through the API, so this one goes straight in.
+  addWorkEntry(db, {
+    actorId: users.anna.id, userId: users.anna.id, now: new Date(),
+    fields: { date: '2026-08-03', start: '08:00', end: '16:30', breakMin: 30, note: '' },
+  });
   const leitung = await login('leitung');
   await leitung('PATCH', `/api/users/${users.ben.id}`, { active: false });
   const response = await leitung('POST', '/api/closures',
@@ -265,6 +269,7 @@ test('month and overview have the agreed shape and numbers', async (t) => {
   assert.deepEqual(rows[0], {
     userId: users.anna.id,
     displayName: 'anna',
+    active: true,
     targetMin: result.totals.targetMin,
     creditedMin: 540,
     balanceMin: result.totals.balanceMin,
@@ -283,7 +288,9 @@ test('deactivated people stay in the overview of months they have entries in', a
   const names = async (month) => (await leitung('GET', `/api/overview?month=${month}`))
     .body.rows.map((row) => row.displayName);
   assert.ok((await names('2026-02')).includes('anna'));
-  assert.ok(!(await names('2026-03')).includes('anna'));
+  // Deactivated on 18 March, so anna still has a target in March but none from April on.
+  assert.ok((await names('2026-03')).includes('anna'));
+  assert.ok(!(await names('2026-04')).includes('anna'));
 });
 
 test('there is no target after the day of deactivation', async (t) => {
@@ -310,8 +317,12 @@ test('there is no target after the day of deactivation', async (t) => {
   assert.equal(april.totals.plannedTargetMin, 0);
   assert.equal(april.carryOutMin, march.carryOutMin);
 
+  // Reactivating keeps the end date unless endDate: null is sent with it (docs/SPEC.md).
   const reactivated = await leitung('PATCH', account, { active: true });
-  assert.ok(!('endDate' in reactivated.body.user));
+  assert.equal(reactivated.body.user.endDate, '2026-03-18');
+  assert.equal(await plannedTarget('2026-04'), 0);
+  const reopened = await leitung('PATCH', account, { endDate: null });
+  assert.equal(reopened.body.user.endDate, null);
   assert.equal(await plannedTarget('2026-03'), 22 * 480);
   assert.equal(await plannedTarget('2026-04'), 22 * 480);
 });
@@ -451,7 +462,7 @@ test('errors name the request field they are about', async (t) => {
   assert.equal(await field(add({ date: '2026-03-09' })), 'date');
   await add({});
   const overlap = await add({});
-  assert.deepEqual([overlap.status, overlap.body.field], [409, undefined]);
+  assert.deepEqual([overlap.status, overlap.body.field], [409, 'start']);
 
   const password = (body) => anna('POST', '/api/password', body);
   assert.equal(await field(password({ currentPassword: 'falsch', newPassword: 'x'.repeat(12) })),
