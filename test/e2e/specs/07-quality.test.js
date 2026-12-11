@@ -48,7 +48,7 @@ const DIALOGS = {
     { button: { role: 'button', name: /^(Zeit|Weitere Zeit|Andere Zeit)\b.*eintragen$/, nth: 0 } },
   ],
   Personen: [{ button: { role: 'button', name: 'Zeitraum eintragen' } }],
-  'Person Anna': [{ button: { role: 'button', name: 'Deaktivieren' } }],
+  'Person Anna': [{ button: { role: 'button', name: 'Konto deaktivieren' } }],
 };
 
 async function visitAll(ctx, username, role, viewport) {

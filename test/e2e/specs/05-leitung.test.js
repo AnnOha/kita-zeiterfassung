@@ -89,7 +89,7 @@ journey('Leitung verwaltet Personen', (ctx) => {
     const [year, month] = nextMonthStart.split('-').map(Number);
     const monthName = new Intl.DateTimeFormat('de-DE', { month: 'long', timeZone: 'UTC' })
       .format(new Date(Date.UTC(year, month - 1, 1)));
-    const upcoming = new RegExp(`Ab .*1\\. ${monthName} ${year}`);
+    const upcoming = new RegExp(`Gilt erst ab .*1\\. ${monthName} ${year}`);
     await page.waitForText(upcoming, { within: schedule });
 
     await page.reload();
@@ -113,7 +113,7 @@ journey('Leitung verwaltet Personen', (ctx) => {
 
     const page = await ctx.signIn('leitung');
     await openPerson(page, 'Mehmet Kaya');
-    await page.click({ role: 'button', name: 'Deaktivieren' });
+    await page.click({ role: 'button', name: 'Konto deaktivieren' });
     const confirm = { role: 'dialog', name: /deaktivieren\?/ };
     await page.waitFor(confirm);
     await page.click({ role: 'button', name: 'Deaktivieren', within: confirm });
@@ -162,17 +162,24 @@ journey('Leitung verwaltet Personen', (ctx) => {
     const api = await ctx.stack.api('leitung');
     const { users } = await api.get('/users');
     const staff = users.filter((user) => user.active && user.role !== 'traeger');
+    // The period can reach into the next month (e.g. 26 July to 6 August), so both are read.
+    const months = [...new Set([from.slice(0, 7), to.slice(0, 7)])];
+    async function vacationDays(user) {
+      let count = 0;
+      for (const month of months) {
+        const data = await api.get(`/users/${user.id}/month/${month}`);
+        count += data.days.filter((day) => day.date >= from && day.date <= to && day.status === 'vacation').length;
+      }
+      return count;
+    }
     let total = 0;
     for (const user of staff) {
-      const data = await api.get(`/users/${user.id}/month/${from.slice(0, 7)}`);
-      const booked = data.days.filter((day) => day.date >= from && day.date <= to && day.status === 'vacation');
-      assert.ok(booked.length > 0, `${user.displayName}: kein Urlaub gebucht`);
-      total += booked.length;
+      const booked = await vacationDays(user);
+      assert.ok(booked > 0, `${user.displayName}: kein Urlaub gebucht`);
+      total += booked;
     }
     const inactive = users.find((user) => user.username === 'mehmet');
-    const data = await api.get(`/users/${inactive.id}/month/${from.slice(0, 7)}`);
-    assert.equal(data.days.filter((day) => day.status === 'vacation' && day.date >= from && day.date <= to).length, 0,
-      'deaktivierte Person bekommt keinen Urlaub');
+    assert.equal(await vacationDays(inactive), 0, 'deaktivierte Person bekommt keinen Urlaub');
     await page.waitForText(`${total} Tage Urlaub eingetragen`);
     await expectNoConsoleProblems(page, 'Sommerschließzeit');
     await page.close();

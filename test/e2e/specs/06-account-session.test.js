@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  addMonths, expectNoConsoleProblems, journey, localToday, login, logout, monthOf, PHONE,
+  addMonths, expectNoConsoleProblems, isFaviconProblem, journey, localToday, login, logout, monthOf,
+  PHONE,
 } from '../lib/app.js';
 import { stepToMonth, waitForMonth } from '../lib/month.js';
 
@@ -32,7 +33,7 @@ journey('Konto und Sitzung', (ctx) => {
     await page.fill({ name: 'Neues Passwort', within: form }, 'kurz');
     await page.fill({ name: 'Neues Passwort noch einmal', within: form }, 'kurz');
     await page.click({ role: 'button', name: 'Passwort ändern', within: form });
-    await page.waitForText(/10 Zeichen/, { within: { role: 'alert' } });
+    await page.waitForText(/10 bis 200 Zeichen/, { within: { role: 'alert' } });
 
     await page.fill({ name: 'Bisheriges Passwort', within: form }, 'falsch-falsch-falsch');
     await page.fill({ name: 'Neues Passwort', within: form }, 'Neues-Passwort-2027');
@@ -92,6 +93,12 @@ journey('Konto und Sitzung', (ctx) => {
 
     await page.click({ role: 'link', name: new RegExp(`^${new Intl.DateTimeFormat('de-DE', { month: 'long', timeZone: 'UTC' }).format(new Date(`${previous}-01T00:00:00Z`))}`), within: { role: 'navigation', name: 'Monat wechseln' } });
     await page.waitFor(LOGIN_BUTTON);
+    // The server answers the month request with the 401 the spec asks for, and the browser logs
+    // every 4xx answer itself; no page can prevent that. This one request is the trigger of the
+    // test, so it is expected here. Any other problem still fails.
+    const expected401 = /status of 401 .*\/api\/users\/\d+\/month\//;
+    const unexpected = page.takeConsoleProblems().filter((problem) => !expected401.test(problem.text) && !isFaviconProblem(problem));
+    assert.deepEqual(unexpected.map((problem) => `${problem.kind}: ${problem.text}`), [], 'Konsolenfehler beim Ablaufen');
     await page.waitForText(/abgemeldet/);
     assert.ok(!(await page.visibleText()).includes('Julia Sommer'));
 

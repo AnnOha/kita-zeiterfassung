@@ -23,7 +23,7 @@ function PeriodSheet({ period, setPeriod, error, onNext, onClose }) {
       onSubmit={onNext}
       footer={(
         <>
-          <button type="submit" className="btn btn--primary btn--large">Für alle eintragen</button>
+          <button type="submit" className="btn btn--primary btn--large">Weiter</button>
           <button type="button" className="btn btn--plain sheet__cancel" onClick={onClose}>Abbrechen</button>
         </>
       )}

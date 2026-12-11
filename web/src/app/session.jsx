@@ -46,7 +46,10 @@ export function SessionProvider({ children }) {
 
   const login = useCallback(async (username, password) => {
     const { user } = await api.post('/login', { username, password }, { allowUnauthorized: true });
-    if (expiredUserId.current !== null && expiredUserId.current !== user.id) {
+    // Only the person whose session just expired returns to her address. Anyone else starts on
+    // her own month: an address left over in the history (Back after signing out, a reload)
+    // belongs to the previous person on this shared PC.
+    if (expiredUserId.current !== user.id) {
       history.replaceState(null, '', location.pathname);
     }
     expiredUserId.current = null;

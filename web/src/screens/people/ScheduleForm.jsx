@@ -37,15 +37,22 @@ export default function ScheduleForm({ userId, schedule, onSaved }) {
   });
 
   return (
+    // The whole form is the region "Feste Arbeitszeiten": the date and the save button belong to it.
     <form
       className="stack"
+      aria-labelledby="week-section"
       onSubmit={(event) => {
         event.preventDefault();
         save.run();
       }}
     >
       <FormError message={save.error && errorMessage(save.error)} />
-      <WeekEditor days={days} onChange={setDays} showProblems={save.error?.field === 'days'} />
+      <WeekEditor
+        days={days}
+        onChange={setDays}
+        showProblems={save.error?.field === 'days'}
+        region={false}
+      />
       <section className="section">
         <div className="fields">
           <FieldRow label="Gilt ab" id="schedule-validFrom">
