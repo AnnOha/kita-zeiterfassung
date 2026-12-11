@@ -140,7 +140,6 @@ web/               React-Oberfläche (Quelltext)
 test/              Tests (node --test), test/web/ für Funktionen der Oberfläche
 docs/              Spezifikation, Gestaltung, Kurzdokumentation
 design/            statische Entwürfe der Ansichten (HTML)
-public/            älterer Oberflächenstand ohne React, wird vom Server nicht ausgeliefert
 dist/              gebaute Oberfläche (entsteht mit npm run build, nicht im Git)
 data/              Datenbankdatei kita.db (nicht im Git)
 ```
