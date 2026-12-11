@@ -1,6 +1,6 @@
 # Kurzdokumentation: Arbeitszeiterfassung Kita „Sonnenschein“
 
-LF10a/LF11a · Klasse WIT3E/C · Team: Anna, Daria, Alex · Arbeitspaket 1.5.1 · Stand: [Datum]
+LF10a/LF11a · Klasse WIT3E/C · Team: Anna, Daria, Alex · Arbeitspaket 1.5.1 · Stand: 11.12.2026
 
 ## 1. Ziel und Ausgangslage
 
@@ -180,8 +180,19 @@ Beginn +1:40.
 
 ## 8. Tests
 
-Automatische Tests mit `node --test` (Befehl `npm test`). Letzter Lauf: **86 Tests, alle bestanden**
-(Node.js 26.13.1, [Datum des Laufs eintragen]).
+Automatische Tests mit `node --test` (Befehl `npm test`). Letzter Lauf am 11.12.2026 mit Node.js
+24.24.0: **93 Tests, davon 86 bestanden und 7 fehlgeschlagen.** Die 7 Fehler kommen aus Änderungen,
+die beim Umbau auf React noch nicht fertig sind (Code und Tests passen dort noch nicht zusammen):
+
+| Test | Was nicht stimmt |
+|---|---|
+| `auth.test.js`: Anmeldung setzt geschütztes Cookie | Antwort enthält zusätzlich `endDate` |
+| `entries.test.js`: Sommerschließzeit für alle | Ein Tag mit eingetragener Arbeitszeit wird nicht übersprungen |
+| `entries.test.js`: Monat und Übersicht | Übersicht enthält zusätzlich `active` |
+| `entries.test.js`: Deaktivierte bleiben in der Übersicht | Deaktivierte Person fehlt in der Übersicht |
+| `entries.test.js`: Kein Soll nach dem Deaktivieren | Soll nach dem Enddatum ist nicht 0 |
+| `entries.test.js`: Fehler nennen das Feld | Feld `start` wird nicht genannt |
+| `scripts.test.js`: `npm run seed` | Datenbank ist im Test schon geschlossen |
 
 | Datei | Was geprüft wird |
 |---|---|
@@ -193,9 +204,18 @@ Automatische Tests mit `node --test` (Befehl `npm test`). Letzter Lauf: **86 Tes
 | `scripts.test.js`, `static.test.js` | `npm run seed`, `npm run setup`, Auslieferung der Oberfläche |
 | `web/*.test.js` | Zeit- und Datumsformate der Oberfläche |
 
-Die Oberfläche selbst ist nicht automatisch getestet. Manueller Test mit den Demodaten
-(`npm run seed`): [Team: Ablauf und Ergebnis des Tests aus 1.3.7 eintragen, z. B. welche Rolle
-welche Schritte durchgespielt hat und welche Fehler gefunden und behoben wurden.]
+Die Oberfläche wird zusätzlich im Browser getestet (`npm run test:e2e`, 31 Abläufe in
+`test/e2e/specs/`: Tag eintragen, Zeitblöcke und Verlauf, Abwesenheiten, Rechte der Rollen,
+Leitung, Konto und Sitzung, Konsolenfehler und Handy-Breite). Vorgesehen ist Microsoft Edge unter
+Windows. Letzter Lauf am 11.12.2026 mit Chromium unter Linux: **31 Abläufe, 20 bestanden,
+11 fehlgeschlagen.** Die Fehler liegen alle in Teilen der React-Oberfläche, die noch fehlen: der
+Knopf „Abmelden“ ist auf schmalen Bildschirmen nicht zu finden, und bei „Feste Arbeitszeiten“
+(„Gilt ab“), „Passwort ändern“, „Deaktivieren“ und im Dialog zur Sommerschließzeit fehlen Felder
+oder Knöpfe.
+
+Manueller Test mit den Demodaten (`npm run seed`): [Team: Ablauf und Ergebnis des Tests aus 1.3.7
+eintragen, z. B. welche Rolle welche Schritte durchgespielt hat und welche Fehler gefunden und
+behoben wurden.]
 
 ## 9. Bekannte Grenzen
 
@@ -214,13 +234,24 @@ welche Schritte durchgespielt hat und welche Fehler gefunden und behoben wurden.
 
 ## 10. Abweichungen vom Plan
 
-[Team ausfüllen, ehrlich und konkret. Vorschläge für Punkte, die wir prüfen sollten:]
+Was sich am Code ablesen lässt:
+
+- **Oberfläche zweimal gebaut.** Die erste Oberfläche war ohne Framework (reines JavaScript). Danach
+  haben wir sie mit React und Vite neu gebaut. Die alte Oberfläche wird nicht mehr verwendet und ist
+  entfernt.
+- **Umbau noch nicht fertig.** Zum Stand 11.12.2026 fehlen in der React-Oberfläche noch einige
+  Teile (Abmelden auf dem Handy, Gilt-ab-Datum der festen Zeiten, Passwort ändern, Deaktivieren,
+  Dialog zur Sommerschließzeit). 7 von 93 automatischen Tests und 11 von 31 Browser-Tests schlagen
+  deshalb fehl (siehe Abschnitt 8).
+- **Über den Plan hinaus:** Sommerschließzeit für alle, Team-Übersicht mit Ausdruck, Feiertage aller
+  16 Bundesländer, automatische Browser-Tests.
+- **Nicht umgesetzt:** Eintragen von zu Hause (Kann-Anforderung, siehe Abschnitt 9).
+
+Was nur das Team weiß, bitte ergänzen:
 
 - Zeitbedarf je Arbeitspaket: geplant laut Arbeitsplan / tatsächlich: [ ]
 - Meilensteine M1, M2, M3 erreicht am: [ ] / [ ] / [ ]
 - Muss-Anforderungen zu M2 fertig und getestet: [ja / nein, was fehlte]
-- Funktionen, die verschoben oder vereinfacht wurden: [ ]
-- Funktionen, die über den Plan hinausgehen (z. B. Sommerschließzeit, Team-Übersicht): [ ]
 - Änderungen an Zuständigkeiten: [ ]
 - Wurde der Puffer (Reserve, Hausarbeit) gebraucht? [ ]
 
@@ -228,7 +259,9 @@ welche Schritte durchgespielt hat und welche Fehler gefunden und behoben wurden.
 
 Die App (Server, Oberfläche, Tests), die Gestaltung und die Entwürfe dieser Dokumentation und der
 README wurden mit Claude (KI, Anthropic) erstellt. Auch der Entwurf des Arbeitsplans,
-Projektstrukturplans und Netzplans entstand mit Claude.
+Projektstrukturplans und Netzplans entstand mit Claude. Die Aktualisierung dieser Dokumentation am
+11.12.2026 (Testzahlen in Abschnitt 8, Abschnitt 10) wurde ebenfalls mit Claude gemacht. Die Testzahlen in Abschnitt 8 stammen aus echten Testläufen, nicht
+aus Schätzungen.
 
 Vom Team geprüft bzw. geändert:
 
